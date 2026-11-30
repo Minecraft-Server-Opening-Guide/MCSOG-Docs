@@ -224,9 +224,12 @@ done
 
 [google-link]: https://www.google.com "Google 搜索"
 
-图片示例（使用占位图）：
+图片示例（站内图片，带标题）：
 
-![示例图片](https://via.placeholder.com/300x100?text=Markdown+Test+Image "示例图片标题")
+![示例图片](/assets/img/icon-192.png "示例图片标题")
+
+> 站点的 CSP 只允许白名单里的图片域名。站内图片、`data:` 和 GitHub / jsDelivr / Modrinth
+> 等已列入白名单的域名可以直接用；其他外部图床会被拦截，需要先上传到站内。
 
 ---
 
