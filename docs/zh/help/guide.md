@@ -429,4 +429,5 @@ Fork [MCSOG-Docs](https://github.com/Minecraft-Server-Opening-Guide/MCSOG-Docs) 
 
 ## Markdown渲染测试
 [Markdown渲染测试](https://mcsog.ndpreforged.com/help/markdown-test "Markdown渲染测试")
-写作与引用规范见[贡献与规范](/help/contribute)。
+
+> 写作与引用规范见[贡献与规范](/help/contribute)。
