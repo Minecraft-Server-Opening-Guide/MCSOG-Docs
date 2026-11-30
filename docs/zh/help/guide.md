@@ -1,7 +1,7 @@
 ---
 title: 编辑指南
 slug: guide
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 本站内容以 Markdown 形式存储，全部放在公开仓库 [MCSOG-Docs](https://github.com/Minecraft-Server-Opening-Guide/MCSOG-Docs) 里，任何人都可以提交修改喵。
@@ -427,4 +427,6 @@ Fork [MCSOG-Docs](https://github.com/Minecraft-Server-Opening-Guide/MCSOG-Docs) 
 合并进 `main` 后自动生效：30 分钟内同步进主仓库，2 小时内上线。
 :::
 
+## Markdown渲染测试
+[Markdown渲染测试](https://mcsog.ndpreforged.com/help/markdown-test "Markdown渲染测试")
 写作与引用规范见[贡献与规范](/help/contribute)。
