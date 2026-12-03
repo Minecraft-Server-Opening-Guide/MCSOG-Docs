@@ -252,7 +252,7 @@ api.storage.remove('theme')
 
 | 成员 | 说明 |
 |---|---|
-| `api.ui.toast(msg, kind)` | 站点提示，`kind` 可为 `ok`/`warn` |
+| `api.ui.toast(msg, kind)` | 站点提示，`kind` 可为 `success`/`warn`/`error` |
 | `api.i18n.locale()` | 当前语言，如 `zh`、`en` |
 | `api.i18n.pick(map, fallback)` | 从 7 语言对象里挑当前语言 |
 | `api.http.get(path)` | 同源 GET，返回 JSON |
@@ -262,10 +262,21 @@ api.storage.remove('theme')
 | `api.config.get(key)` | 读本插件登记的配置项（见 2.1） |
 | `api.dev.info/warn/error(msg)` | 带包名与时间的控制台日志输出（见 4.9） |
 
-### 4.6 弹窗
+### 4.6 弹窗与提示
+
+提示（toast）三档，对应三种图标与颜色：
+
+| kind | 用在哪 |
+|---|---|
+| `success` | 做成了某件事（默认，不写就是这个） |
+| `warn` | 没做成，但还能继续 |
+| `error` | 失败了，需要读者处理 |
 
 ```js
-api.ui.toast('已复制', 'ok')
+api.ui.toast('已复制')                    // 不写就是 success
+api.ui.toast('已复制', 'success')
+api.ui.toast('部分文件没同步成功', 'warn')
+api.ui.toast('请求失败', 'error')
 
 api.ui.modal({
   title: '标题',
