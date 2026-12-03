@@ -247,6 +247,7 @@ api.storage.remove('theme')
 | `api.dom.el(tag, cls, text)` | 建元素 |
 | `api.dom.on(node, evt, fn)` | 绑事件，返回解绑函数 |
 | `api.config.get(key)` | 读本插件登记的配置项（见 2.1） |
+| `api.dev.info/warn/error(msg)` | 带包名与时间的控制台日志（见 4.9） |
 
 ### 4.6 弹窗
 
@@ -360,6 +361,35 @@ api.nav.topbar({
 （带文字标签），而不是把搜索框和头像挤出去；装得下就不变。
 
 图标名取自 `assets/icons/icon.svg` 里的 symbol 名（`sparkle`、`clock`、`book-open`、`settings` 等）。
+
+
+### 4.9 调试日志
+
+```js
+api.dev.log('info', '插件启动了')
+api.dev.log('warn', '配置文件缺失，用默认值')
+api.dev.log('error', '请求失败', { status: 500 })
+
+// 等价写法
+api.dev.info('插件启动了')
+api.dev.warn('配置文件缺失，用默认值')
+api.dev.error('请求失败')
+```
+
+控制台里是这样一行：
+
+```
+[21-24-19][cn.example.pkg][ INFO ] 插件启动了
+[21-24-19][cn.example.pkg][ WARN ] 配置文件缺失，用默认值
+[21-24-19][cn.example.pkg][ ERROR ] 请求失败 {status: 500}
+```
+
+三段固定内容：本地时间（时-分-秒）、插件的**包名**、日志等级。时间与包名让你在一屏几十条
+日志里一眼认出是哪条、哪个插件打的；等级决定用 `console.info` / `warn` / `error`，所以浏览器
+自己会给它们上色，出问题的那几条是黄的和红的。
+
+多给的参数按 `console` 的规矩并列打印，对象保持可展开，不是先转成字符串。等级写错了（比如
+`'debug'`）会按 `info` 处理，不会静默丢掉这条日志。
 
 ---
 
