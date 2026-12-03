@@ -16,11 +16,17 @@ plugins/
     ├── meta.json      元文件（必须）
     ├── index.js       入口点（必须）
     ├── src/           可选
-    └── public/        可选
+    ├── public/        可选
+    ├── page.html      可选，设置页「插件页面」打开的就是它（见 2.1）
+    ├── GUIDE.md       可选，设置页「更多 → 使用指南」
+    └── README.md      可选，设置页「更多 → 关于」
 ```
 
 `public/` 里的文件通过 `api.asset('public/icon.svg')` 取地址，实际路径是
 `/assets/plugins/<Id>/public/icon.svg`。
+
+`page.html` / `GUIDE.md` / `README.md` 三个文件都**不需要在 meta.json 里声明**，放在包根即可
+（`page.html` 若要换名字，在 `settings.page` 里写那个名字）。
 
 ---
 
@@ -52,9 +58,102 @@ plugins/
   "author": "",  //作者
   "link": "",  //链接（可选）
   "dependencies": { //依赖，可选如"com.example.base": ">=1.0.0"（可选）
+  },
+  "settings": { //设置页「更多」菜单，可选，见 2.1
+    "page": "page.html",
+    "config": []
   }
 }
 ```
+
+### 2.1 settings：设置页的「更多」菜单
+
+设置页每张插件卡片的右下角有一个「更多」。它**只在插件登记了东西时出现**：登记了配置项、
+登记了插件页面，或者包根目录里有 `GUIDE.md` / `README.md`。什么都没登记的插件不会多出这颗按钮。
+
+点开「更多」是四项，各自按条件出现：
+
+| 菜单项 | 出现条件 | 点了做什么 |
+|---|---|---|
+| 配置 | `settings.config` 至少一项 | 弹窗，逐项渲染控件 |
+| 插件页面 | `settings.page` 指向包内的 HTML | 跳到 `/settings/plugins/pages/<包名>` |
+| 使用指南 | 包根有 `GUIDE.md` | 弹窗，渲染成 HTML |
+| 关于 | 包根有 `README.md` | 弹窗，渲染成 HTML |
+
+`settings` 整块可选；四项互不依赖，只登记配置项、不提供页面也完全可以。
+
+#### 插件页面
+
+```json
+"settings": { "page": "page.html" }
+```
+
+写 `true` 等价于 `page.html`。文件必须真的在包里，否则这一项不会出现——入口点开是 404 比
+入口不存在更糟。
+
+地址是 `/settings/plugins/pages/<packagename>`，**按包名走**，所以同一个链接在哪台设备上都
+指向同一个插件。页面在站内用 iframe 打开（同一个标签页，不新开），插件自己决定里面怎么排。
+插件没启用时这个地址会显示「插件未启用」，不会渲染包里的代码——否则关掉插件就等于没关。
+
+#### 配置项
+
+```json
+"settings": {
+  "config": [
+    {
+      "key": "badge",
+      "type": "switch",
+      "name": { "zh": "显示角标", "en": "Show badge", "zh-TW": "…", "ja-JP": "…", "ru-RU": "…", "ar": "…", "vi": "…" },
+      "desc": { "zh": "在页脚加一个小标记", "en": "Adds a small mark in the footer" },
+      "default": true
+    }
+  ]
+}
+```
+
+每个配置项三个必填：
+
+| 字段 | 说明 |
+|---|---|
+| `key` | 字母开头，`A-Z a-z 0-9 _ -`，最长 48 字符，插件内唯一 |
+| `name` | 名称，7 语言对象 |
+| `default` | 默认值，类型要和对得上 |
+
+`desc`（简介，同样是 7 语言对象）建议写上：弹窗里控件旁边那一行小字就是它。
+
+`name` / `desc` 是 7 语言对象，缺的语言按 当前语言 → 语言主码 → `en` → `zh` 回退，所以中文站
+至少写 `zh` 与 `en`。
+
+可用的 `type`：
+
+| type | 控件 | 额外字段 |
+|---|---|---|
+| `switch` | 滑动开关 | — |
+| `select` | 下拉选择 | `options: [{value, label}]`，`label` 是 7 语言对象 |
+| `text` | 单行文本 | `placeholder`（7 语言对象，可选） |
+| `textarea` | 多行文本 | `placeholder`、`rows` |
+| `number` | 数字 | `min`、`max`、`step` |
+| `color` | 取色器 | — |
+
+值存在读者浏览器的 `mcsog_plugin_config:<id>` 里，**跟着浏览器走，不跨设备**（和
+`api.storage` 一样）。读者点「保存」才写入；「恢复默认」只改表单，不点保存就不生效。
+
+读值：
+
+```js
+const badge = api.config.get('badge')      // 没有这一项时返回 undefined
+const all = api.config.all()               // { badge: true, mode: 'normal' }
+const off = api.config.onChange((values) => {
+  // 读者在设置页改了配置，不需要重新加载插件
+})
+```
+
+#### 指南与关于
+
+包根放 `GUIDE.md`（使用指南）和 `README.md`（关于）即可，无需在 meta 里声明。两份都由服务端
+用站点的 Markdown 渲染器转成 HTML，和文档页面是同一套方言；开头的 YAML front matter 会被去掉。
+
+---
 
 ---
 
@@ -147,6 +246,120 @@ api.storage.remove('theme')
 | `api.http.post(path, body)` | 同源 POST JSON |
 | `api.dom.el(tag, cls, text)` | 建元素 |
 | `api.dom.on(node, evt, fn)` | 绑事件，返回解绑函数 |
+| `api.config.get(key)` | 读本插件登记的配置项（见 2.1） |
+
+### 4.6 弹窗
+
+```js
+api.ui.toast('已复制', 'ok')
+
+api.ui.modal({
+  title: '标题',
+  body: '<p class="mcsog-modal__lead">正文可以是 HTML</p>',
+  footer: '<div class="mcsog-modal__actions">'
+    + '<button class="mcsog-btn mcsog-btn--primary" type="button" data-mcsog-modal-close>好</button>'
+    + '</div>'
+})
+
+api.ui.closeModal()
+```
+
+`body` / `footer` 是 HTML 字符串，和站点自己的弹窗同一套样式（`.mcsog-btn`、
+`.mcsog-modal__actions` 等）。`data-mcsog-modal-close` 是关闭按钮的约定标记，遮罩点击与 Esc
+也都会关闭。
+
+需要「是 / 否」时用 `confirm`，它返回 `Promise<boolean>`：
+
+```js
+const ok = await api.ui.confirm({
+  title: '删除这个文件？',
+  body: '删除后无法恢复。',
+  confirmText: '删除',
+  cancelText: '取消'
+})
+if (ok) { /* … */ }
+```
+
+关掉弹窗等同「否」——没点确认就不算同意，不需要调用方再判断一次。
+
+### 4.7 样式
+
+插件要贴合站点换肤时，**不要往页面里注自己的样式表**：主题一切换它就成一块不听话的色块。
+改用 CSS 变量：
+
+```js
+api.style.set({
+  '--mcsog-plugin-accent': '#3E7BFA',
+  '--mcsog-plugin-radius': '12px'
+})
+```
+
+变量名必须以 `--mcsog-plugin` 开头（防止覆盖站点的排版变量把整页搞乱）。值写在
+`document.documentElement` 上，插件关闭时自动还原成设置前的值。
+
+插件自己的样式表里这样用：
+
+```css
+.my-badge {
+  background: var(--mcsog-plugin-accent, #3E7BFA);
+  border-radius: var(--mcsog-plugin-radius, 8px);
+}
+```
+
+### 4.8 导航
+
+插件可以往站内导航里加三样东西。全部按插件归属记账，**关闭插件时一并撤掉**，不会留下点不动
+的条目。插件只能动自己加的，站内既有分组不在此列。
+
+#### 分组（带条目）
+
+```js
+api.nav.group({
+  key: 'my-group',                       // 分组唯一标识，别和站内的重名
+  label: { zh: '我的工具', en: 'My tools' },
+  items: [
+    {
+      key: 'my-page',                    // 条目唯一标识
+      icon: 'sparkle',                   // 图标名，见 assets/icons/icon.svg
+      path: '/settings/plugins/pages/cn.example.pkg',  // 站内路径，不带语言前缀
+      label: { zh: '打开面板', en: 'Open panel' },
+      sub: { zh: 'PANEL', en: '打开面板' }              // 第二行小字，可选
+    }
+  ]
+})
+```
+
+渲染出来的就是侧栏里一个可折叠的分组，和「开服教程」「资源下载」同形。
+
+#### 无分类条目
+
+```js
+api.nav.item({
+  key: 'my-entry',
+  icon: 'clock',
+  path: '/recent',
+  label: { zh: '我的入口', en: 'My entry' },
+  sub: { zh: 'ENTRY', en: '我的入口' }
+})
+```
+
+不进任何分组，排在所有分组之后、设置入口之前。
+
+#### 顶栏按钮
+
+```js
+api.nav.topbar({
+  key: 'my-bar',
+  icon: 'sparkle',
+  label: { zh: '快速操作', en: 'Quick action' },
+  path: '/tools/regex'              // 或者 onClick: () => { … }
+})
+```
+
+按钮排在顶栏右侧、主题切换之前。**窗口窄到放不下时**，插件按钮会整组收进一个「更多」下拉
+（带文字标签），而不是把搜索框和头像挤出去；装得下就不变。
+
+图标名取自 `assets/icons/icon.svg` 里的 symbol 名（`sparkle`、`clock`、`book-open`、`settings` 等）。
 
 ---
 
