@@ -128,12 +128,25 @@ plugins/
 
 | type | 控件 | 额外字段 |
 |---|---|---|
-| `switch` | 滑动开关 | — |
+| `switch` | 开关 | — |
 | `select` | 下拉选择 | `options: [{value, label}]`，`label` 是 7 语言对象 |
 | `text` | 单行文本 | `placeholder`（7 语言对象，可选） |
 | `textarea` | 多行文本 | `placeholder`、`rows` |
 | `number` | 数字 | `min`、`max`、`step` |
+| `range` | 两点式范围（一条轨道两个把手，返回 `[低, 高]`） | `min`、`max`、`step`，`default` 写成 `[低, 高]` |
 | `color` | 取色器 | — |
+
+`range` 的 `default` 是一对数：
+
+```json
+{ "key": "size", "type": "range", "min": 8, "max": 64, "step": 2,
+  "name": { "zh": "卡片宽度", "en": "Card width" },
+  "desc": { "zh": "最小与最大之间的一个区间", "en": "A range between min and max" },
+  "default": [16, 48] }
+```
+
+读出来是 `api.config.get('size')` → `[16, 48]`，始终是 `低 ≤ 高`；写成反的、超边界的、或只给一个
+数字，都会被夹回合法范围，不会把画不出来的值交到插件手上。`dual` 是 `range` 的别名，写哪个都行。
 
 值存在读者浏览器的 `mcsog_plugin_config:<id>` 里，**跟着浏览器走，不跨设备**（和
 `api.storage` 一样）。读者点「保存」才写入；「恢复默认」只改表单，不点保存就不生效。
@@ -247,7 +260,7 @@ api.storage.remove('theme')
 | `api.dom.el(tag, cls, text)` | 建元素 |
 | `api.dom.on(node, evt, fn)` | 绑事件，返回解绑函数 |
 | `api.config.get(key)` | 读本插件登记的配置项（见 2.1） |
-| `api.dev.info/warn/error(msg)` | 带包名与时间的控制台日志（见 4.9） |
+| `api.dev.info/warn/error(msg)` | 带包名与时间的控制台日志输出（见 4.9） |
 
 ### 4.6 弹窗
 
@@ -363,7 +376,7 @@ api.nav.topbar({
 图标名取自 `assets/icons/icon.svg` 里的 symbol 名（`sparkle`、`clock`、`book-open`、`settings` 等）。
 
 
-### 4.9 调试日志
+### 4.9 日志输出
 
 ```js
 api.dev.log('info', '插件启动了')
@@ -379,12 +392,12 @@ api.dev.error('请求失败')
 控制台里是这样一行：
 
 ```
-[21-24-19][cn.example.pkg][ INFO ] 插件启动了
-[21-24-19][cn.example.pkg][ WARN ] 配置文件缺失，用默认值
-[21-24-19][cn.example.pkg][ ERROR ] 请求失败 {status: 500}
+[21:24:19][cn.example.pkg][ INFO ] 插件启动了
+[21:24:19][cn.example.pkg][ WARN ] 配置文件缺失，用默认值
+[21:24:19][cn.example.pkg][ ERROR ] 请求失败 {status: 500}
 ```
 
-三段固定内容：本地时间（时-分-秒）、插件的**包名**、日志等级。时间与包名让你在一屏几十条
+三段固定内容：本地时间（时:分:秒）、插件的**包名**、日志等级。时间与包名让你在一屏几十条
 日志里一眼认出是哪条、哪个插件打的；等级决定用 `console.info` / `warn` / `error`，所以浏览器
 自己会给它们上色，出问题的那几条是黄的和红的。
 
