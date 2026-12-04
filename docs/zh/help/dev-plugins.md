@@ -217,6 +217,36 @@ off()                            // 取消订阅
 |---|---|---|
 | `page:ready` | 页面渲染完成（含路由切换） | `{ path }` |
 
+
+#### 生命周期与站点事件
+
+除了插件自己的事件，宿主还会往每个活跃插件的频道里送两类事件：
+
+| 事件 | 何时 | 载荷 |
+|---|---|---|
+| `lifecycle:loaded` | 本插件激活完成 | `{ id, ms }`，`ms` 含模块拉取与 activate |
+| `lifecycle:unloaded` | 本插件注销，清理之前 | `{ id }` |
+| `lifecycle:failed` | 激活过程中抛错 | `{ id, error }` |
+| `site:locale` | 语言切换 | `{ locale }` |
+| `site:auth` | 登录状态变化 | `{ session, user, authenticated }` |
+| `site:theme` | 主题切换 | `{ mode, preference }` |
+| `site:route` | 进入新路由 | `{ path, toPath, from, fromPath }` |
+| `site:route-leave` | 离开当前路由 | `{ from, fromPath }` |
+
+```js
+export function activate(api) {
+  api.on('lifecycle:loaded', ({ ms }) => api.dev.log('info', 'Done！(' + (ms / 1000).toFixed(3) + 's)'))
+  api.on('lifecycle:unloaded', () => api.dev.log('info', 'Unloading...'))
+  api.on('site:locale', ({ locale }) => api.dev.log('info', '语言切换 → ' + locale))
+  api.on('site:auth', ({ authenticated, user }) => {
+    api.dev.log('info', '登录状态 → ' + (authenticated ? (user && user.name) || '已登录' : '未登录'))
+  })
+}
+```
+
+`lifecycle:loaded` 在 `activate` 返回之后才发，所以你在 `activate` 里注册的监听收得到它。
+`site:` 开头的是站级事件，由宿主从站点总线转发；插件自己的事件（`api.emit`）不带这个前缀，
+两套不会撞名。插件停掉时，宿主会连同它的全部监听一起清掉。
 ### 4.3 注册页面
 
 ```js
