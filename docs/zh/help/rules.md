@@ -4,11 +4,9 @@ slug: rules
 level: 1
 minutes: 5
 tags: [社区, 规范, 守则]
-updated: 2026-10-04
 draft: false
+updated: 2026-12-09
 ---
-
-本页适用于本站的评论、交流群与任何以 MCSOG 名义进行的交流。目标是让提问的人得到答案，让回答的人愿意继续回答。
 
 ## 基本准则
 
