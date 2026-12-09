@@ -8,7 +8,6 @@ updated: 2026-10-04
 draft: false
 ---
 
-Trang này áp dụng cho phần bình luận của trang, nhóm giao lưu và mọi trao đổi nhân danh MCSOG. Mục tiêu là để người đặt câu hỏi có được câu trả lời, và người trả lời vẫn sẵn lòng trả lời tiếp.
 
 ## Nguyên tắc cơ bản
 
@@ -50,3 +49,4 @@ Quy định sẽ được điều chỉnh theo tình hình thực tế, sau khi 
 **Nhóm giao lưu chính thức duy nhất** của trang này là nhóm QQ [1083430859](https://qm.qq.com/q/nRsqCiwHMm), quy định cũng áp dụng trong nhóm đó. Ngoài nhóm đó không có nhóm WeChat, Discord hay Telegram; bất kỳ ai nhân danh trang này mời bạn vào nhóm khác, đòi tài khoản hoặc thu phí mở máy chủ hộ, đều không liên quan đến trang này, xin đừng nhẹ dạ tin theo.
 
 Nếu không đồng ý với kết quả xử lý, có thể trình bày tình hình trong nhóm.
+

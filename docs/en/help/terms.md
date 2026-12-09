@@ -4,11 +4,10 @@ slug: terms
 updated: 2026-10-03
 ---
 
-By accessing or using this site you agree to the terms below. If you disagree, please stop using the site.
 
 ## The service
 
-This site provides Minecraft server guides and a resource index. Guides are provided "as is". We try hard to keep them accurate but cannot guarantee they fit your exact environment; always back up before changing a production server.
+This site provides Minecraft server tutorials and a resource index. We try to keep it accurate but cannot promise it fits your specific environment; back up before changing anything in production.
 
 ## Acceptable use
 
@@ -31,3 +30,4 @@ This site is maintained by the community and is not affiliated with Mojang Studi
 ## Changes
 
 Any update to these terms is published on this page with a new date. Continued use means you accept the new version.
+

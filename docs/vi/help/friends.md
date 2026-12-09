@@ -5,7 +5,7 @@ tags: [liên kết bạn bè, cộng đồng, tài nguyên]
 updated: 2026-10-11
 ---
 
-Nơi đây tập hợp các trang và cộng đồng có quan hệ trích dẫn lẫn nhau lâu dài với MCSOG. Mọi liên kết đều là trang bên ngoài, nội dung do chính họ duy trì.
+Nơi đây tập hợp các trang và cộng đồng có quan hệ trích dẫn lẫn nhau lâu dài với MCSOG.
 
 ## Trang chính thức và trang công cụ
 
@@ -31,7 +31,6 @@ Bản quyền tài nguyên mỹ thuật, nhãn hiệu và mã liên quan thuộc
 
 ## Nguồn tư liệu hướng dẫn
 
-Hướng dẫn mở máy chủ Java Edition của trang này khi biên soạn có tham khảo dự án tài liệu mã nguồn mở dưới đây, **và viết lại theo cấu trúc cùng hành văn của trang này**, không phải đăng lại trực tiếp:
 
 - [NitWikit (Cubic Wiki)](https://nitwikit.8aka.org/): tài liệu cộng đồng hướng tới việc mở máy chủ Minecraft, bao gồm cấu trúc máy chủ, cấu hình, plugin, kỹ thuật redstone và vận hành nâng cao
 
@@ -41,11 +40,6 @@ Phần dịch giới thiệu tài nguyên plugin của trang này do đơn vị 
 
 - [Deepseek](https://deepseek.com): giới thiệu tài nguyên của trang này được thực hiện bằng DeepseekAPI kết hợp mô-đun dịch LLM
 
-:::note Về việc trích dẫn
-Các chương như "Cấu trúc máy chủ", "Cấu hình máy chủ", "Lệnh máy chủ thường dùng", "Plugin", "Kỹ thuật redstone", "Proxy đa máy chủ", "Quản lý vận hành" có tham khảo các tư liệu trên về mặt **kiểm chứng sự kiện và tổ chức cấu trúc**; cách diễn đạt cụ thể, ví dụ và bố cục đều do trang này tự biên soạn.
-
-Nếu không khớp với nội dung mới nhất ở nguồn, **lấy nguồn làm chuẩn**; phát hiện lỗi trên trang này cũng hoan nghênh thông báo.
-:::
 
 ## Trao đổi liên kết bạn bè
 

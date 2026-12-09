@@ -4,16 +4,15 @@ slug: privacy
 updated: 2026-10-18
 ---
 
-Trang này giải thích trang thu thập những dữ liệu nào, vì sao thu thập, chia sẻ với ai, lưu trong bao lâu, và bạn thực hiện quyền của mình như thế nào. Danh mục chi tiết từng mục về cookie và lưu trữ cục bộ nằm ở [Tình hình sử dụng Cookie](/help/cookies).
 
 ## Chúng tôi là ai
 
-MCSOG (mcsog.ndpreforged.com) là trang hướng dẫn mở máy chủ và chỉ mục tài nguyên Minecraft phi chính thức do cộng đồng người chơi duy trì, không cung cấp dịch vụ khách hàng chính thức của Minecraft, cũng không xử lý các việc chính thức như khóa tài khoản hay xác thực bản quyền. Chính sách này đồng thời áp dụng cho trang tiếng Trung và trang tiếng Anh dưới `/en`.
+MCSOG (mcsog.ndpreforged.com) là trang hướng dẫn mở máy chủ và tài nguyên Minecraft phi chính thức do cộng đồng người chơi duy trì.
 
 ## Chúng tôi thu thập gì
 
 :::step Thông tin đăng nhập
-Khi đăng nhập bằng tài khoản bên thứ ba, nhà cung cấp xác thực sẽ trả về định danh người dùng, biệt danh, địa chỉ ảnh đại diện và token truy cập, trang này ghi chúng vào phiên trên máy chủ để duy trì trạng thái đăng nhập ở các yêu cầu tiếp theo. Phiên bị hủy khi đăng xuất hoặc hết hạn, trang này **không lập thêm cơ sở dữ liệu tài khoản**, cũng **không lưu mật khẩu của bạn**, càng không thể truy cập dữ liệu khác của bạn tại nhà cung cấp.
+Khi đăng nhập, trang ghi định danh người dùng, biệt danh, địa chỉ ảnh đại diện và token truy cập vào phiên máy chủ để các yêu cầu sau vẫn duy trì đăng nhập.
 :::
 
 :::step Nội dung bạn chủ động gửi cho chúng tôi
@@ -41,8 +40,7 @@ Trang này dùng ba loại cookie: **cơ bản** (phiên, trạng thái đồng 
 
 ## Chia sẻ và bên thứ ba
 
-- **BuilddreamsAuth**: phụ trách xác thực tài khoản, chính sách quyền riêng tư của họ do nhà cung cấp đó công bố;
-- **Lưu trữ đối tượng / CDN**: chỉ chịu trách nhiệm tải tệp, không nhận thông tin tài khoản của bạn;
+- **BuilddreamsAuth**: phụ trách xác thực tài khoản, dịch thuật và dịch vụ đám mây; chính sách riêng tư do nhà cung cấp đó công bố;
 - **Dịch vụ thống kê bên thứ ba**: cung cấp thống kê truy cập trang và phân tích hiệu năng trang, dùng cookie và lưu trữ cục bộ để phân biệt người truy cập; **chỉ tải sau khi đồng ý "cookie bên thứ ba"**, bạn có thể rút lại sự đồng ý đó trong tùy chọn cookie bất cứ lúc nào;
 - **Bong bóng AI**: nếu trang bật tính năng này, tiện ích đó được cung cấp bởi dịch vụ triển khai riêng, hành vi dữ liệu của nó tuân theo hướng dẫn của chính dịch vụ đó.
 
@@ -64,7 +62,3 @@ Bạn có thể yêu cầu tra cứu, chỉnh sửa hoặc xóa dữ liệu gắ
 ## Thay đổi chính sách
 
 Khi chính sách này được cập nhật, ngày cập nhật ở đầu trang sẽ thay đổi; với thay đổi lớn về phạm vi thu thập hoặc đối tượng chia sẻ, chúng tôi sẽ nêu riêng trong "Thông báo". Tiếp tục sử dụng trang này tức là bạn chấp nhận phiên bản đã cập nhật.
-
-## Liên hệ với chúng tôi
-
-Email [mcsog@ndpreforged.com](mailto:mcsog@ndpreforged.com); cũng có thể xem kênh khác ở trang [Liên hệ với chúng tôi](/contact). Báo cáo vi phạm bản quyền vui lòng kèm bằng chứng về quyền và đường dẫn cụ thể.

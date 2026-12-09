@@ -4,16 +4,15 @@ slug: privacy
 updated: 2026-10-18
 ---
 
-This page explains what data this site collects, why, who it is shared with, how long it is kept, and how you can exercise your rights. The itemised list of cookies and browser storage entries is on the [Cookie Usage](/en/help/cookies) page.
 
 ## Who we are
 
-MCSOG (mcsog.ndpreforged.com) is a community-maintained, unofficial Minecraft server tutorial and resource index. It does not provide official Minecraft support and cannot handle account bans or ownership verification. This policy covers both the Chinese site and the English site under `/en`.
+MCSOG (mcsog.ndpreforged.com) is a community-maintained, unofficial Minecraft server tutorial and resource site.
 
 ## What we collect
 
 :::step Sign-in information
-When you sign in with a third-party account, the authentication provider returns a user identifier, display name, avatar URL and access token. We keep them in the server session so later requests stay signed in. The session is destroyed when you sign out or when it expires, we keep **no separate account database**, we **never store your password**, and we cannot reach your other data at the provider.
+On sign-in we store the user identifier, display name, avatar URL and access token in the server session so later requests stay signed in.
 :::
 
 :::step Content you send us
@@ -41,8 +40,7 @@ The site uses three categories of cookies: **essential** (session, consent state
 
 ## Sharing and third parties
 
-- **BuilddreamsAuth**: handles authentication under its own privacy policy;
-- **Object storage / CDN**: serves downloads only and never receives your account data;
+- **BuilddreamsAuth**: handles account authentication, translation and cloud services; its privacy policy is published by that provider;
 - **Third-party analytics**: provides traffic statistics and page performance analysis, and sets cookies and local storage to tell visitors apart; **it only loads after you accept third-party cookies**, and you can withdraw that consent at any time from cookie preferences;
 - **AI chat widget**: if enabled, it is provided by a separately deployed service whose own notice applies.
 
@@ -64,7 +62,3 @@ You may request access to, correction of or deletion of data linked to your acco
 ## Changes to this policy
 
 When this policy changes we update the date at the top of the page; material changes to what we collect or who we share it with are also announced in the news section. Continuing to use the site means you accept the updated version.
-
-## Contact
-
-Email [mcsog@ndpreforged.com](mailto:mcsog@ndpreforged.com), or see the [contact page](/en/contact) for other channels. For copyright complaints, include proof of ownership and the exact link.

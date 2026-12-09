@@ -5,7 +5,7 @@ tags: [links, community, resources]
 updated: 2026-10-11
 ---
 
-This page collects the sites and communities that have linked to MCSOG over the long term. Every link points to an external site whose content is maintained by its own operators.
+This page collects the sites and communities that have linked to MCSOG over the long term.
 
 ## Official and tool sites
 
@@ -31,7 +31,6 @@ Artwork, trademarks and code remain the property of their respective owners. If 
 
 ## Sources for the guides
 
-The Java server guides on this site were written with reference to the open-source documentation project below, **rewritten to fit this site's structure and wording** rather than copied:
 
 - [NitWikit (Cubic Wiki)](https://nitwikit.8aka.org/): a community documentation project for running Minecraft servers, covering server structure, configuration, plugins, technical play and advanced operations
 
@@ -41,11 +40,6 @@ Plugin resource descriptions on this site are translated by the following:
 
 - [Deepseek](https://deepseek.com): resource descriptions on this site are produced by the DeepSeek API together with an LLM translation module
 
-:::note On attribution
-Chapters such as "Server Structure", "Configuring the Server", "Common Server Commands", "Plugins", "Technical Play", "Proxies" and "Operations and Management" drew on the sources above for **fact-checking and structural organisation**; the exact wording, examples and layout are our own.
-
-Where this site disagrees with the latest upstream content, **upstream takes precedence**; please tell us if you spot an error here as well.
-:::
 
 ## Link exchange
 
