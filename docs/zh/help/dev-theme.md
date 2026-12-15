@@ -334,6 +334,39 @@ v1.0.0  name
 本地导入的版本只在你自己浏览器里，管理员需要重新放一份到站点目录，这一步由管理员完成。
 
 
+### 9.7 站内信组件
+
+站内信（顶栏信封图标、下拉消息盒、消息页、设置页的插件通知区、发送消息工具）的样式同样走主题覆盖：`theme/Default/css/components.css` 先加载，主题自己的 `css/components.css` 后加载。组件里没有用固定颜色或 `!important` 压住主题令牌，换配色优先改 `tokens.css`；要改形状或尺寸，在主题的 `components.css` 里写同名选择器即可，不需要提高优先级。
+
+| 位置 | 可覆盖的类名 |
+|---|---|
+| 顶栏入口 | `.mcsog-topbar__messages`、`.mcsog-topbar__messages-icon`、`.mcsog-topbar__messages-badge` |
+| 下拉消息盒 | `.mcsog-msgbox`、`.mcsog-msgbox__list`、`.mcsog-msgbox__item`、`.mcsog-msgbox__main`、`.mcsog-msgbox__row`、`.mcsog-msgbox__item-title`、`.mcsog-msgbox__item-time`、`.mcsog-msgbox__item-body`、`.mcsog-msgbox__empty`、`.mcsog-msgbox__foot`、`.mcsog-msgbox__all`、`.mcsog-msgbox__clear` |
+| 消息状态 | `.mcsog-is-unread`（未读项）、`.mcsog-is-active`（当前选中项、信封高亮）、`.mcsog-msgbox__dot` |
+| 消息页 | `.mcsog-messages`、`.mcsog-messages__layout`、`.mcsog-messages__list-pane`、`.mcsog-messages__list`、`.mcsog-messages__item`、`.mcsog-messages__content-pane`、`.mcsog-messages__detail-title`、`.mcsog-messages__detail-meta`、`.mcsog-messages__detail-body`、`.mcsog-messages__state` |
+| 设置页插件通知 | `.mcsog-settings__plugin-notify`、`.mcsog-settings__plugin-empty` |
+| 发送消息工具 | `.mcsog-tool-messages` 及其 `__form` / `__input` / `__textarea` / `__result` |
+
+除通用令牌（`--mcsog-bg-card`、`--mcsog-text-1`…、`--mcsog-line-1`、`--mcsog-brand-lime`、`--mcsog-tint-lime`、`--mcsog-state-danger`、字号与圆角等）外，下拉盒还有自己的局部变量：
+
+| 变量 | 默认 | 作用 |
+|---|---|---|
+| `--mcsog-msgbox-item-h` | `68px` | 单条消息的高度；列表高度固定为 3 条（`calc(变量 × 3)`） |
+
+```css
+/* theme/MyTheme/css/components.css —— 只写要改的部分 */
+.mcsog-msgbox {
+  --mcsog-msgbox-item-h: 76px;
+  border-radius: var(--mcsog-r-8);
+}
+.mcsog-topbar__messages-badge {
+  background-color: var(--mcsog-brand-orange);
+  color: #fff;
+}
+```
+
+展开/收起用 `.mcsog-is-open`、清空用 `.mcsog-is-clearing`、查看全部的离场用 `.mcsog-is-leaving` 做状态切换，过渡由 `--mcsog-dur-base`、`--mcsog-dur-fast`、`--mcsog-ease-out` 控制。主题若改这几个动效令牌，下拉盒、清空与查看全部的动画会一起变化；若要关闭动画，可覆盖这三个状态规则或直接设置 `transition: none`。
+
 ## 10. 调试
 
 | 现象 | 原因 | 处理 |
