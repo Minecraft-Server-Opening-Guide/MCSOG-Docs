@@ -39,8 +39,19 @@ Không có `Authorization`, endpoint công khai được xử lý ẩn danh. Key
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | Quản lý webhook của chính bạn |
 | `jobs:read` | Theo dõi tác vụ dài |
-| `admin:read` | Đọc `/api/v1/admin/*` |
-| `admin:write` | Ghi `/api/v1/admin/*`, gửi thông báo trong site |
+| `admin:docs:read` | Đọc tài liệu và xem trước |
+| `admin:docs:write` | Tạo, sửa, sắp xếp và xóa tài liệu |
+| `admin:state` | Đọc trạng thái biên tập |
+| `admin:i18n` | Đọc nội dung giao diện |
+| `admin:config` | Quản lý cấu hình nội dung site (điều hướng / chân trang / quảng cáo / khối / văn bản) |
+| `admin:images` | Tải lên và quản lý ảnh |
+| `admin:covers` | Quản lý ảnh bìa |
+| `admin:timeline` | Quản lý dòng thời gian phiên bản |
+| `admin:themes` | Quản lý giao diện |
+| `admin:plugins` | Quản lý plugin |
+| `admin:crawler` | Quản lý tác vụ thu thập |
+| `admin:jobs` | Xem tác vụ quản trị |
+| `admin:notify` | Gửi thông báo trên site |
 
 ## Phong bì phản hồi và lỗi
 
@@ -74,7 +85,7 @@ Phản hồi danh sách có `items`, `total`, `nextOffset` trong `data`; `nextOf
 | `manage` | 120 | Key có `webhooks:manage` |
 | `jobs` | 120 | Key có `jobs:read` |
 | `admin_read` | 300 | GET với key `admin:*`, GET phiên quản trị |
-| `admin_write` | 120 | Non-GET với `admin:write`, non-GET phiên quản trị |
+| `admin_write` | 120 | Non-GET với `admin:*`, non-GET phiên quản trị |
 
 Vượt giới hạn trả `429` (`code: "rate_limited"`) kèm `Retry-After` (giây). Endpoint đọc công khai trả `Cache-Control: public, max-age=…` và `ETag` (docs/downloads/search 300 giây, stats 60, timeline 3600, contributors 600, meta 600, feeds 300, OpenAPI 3600). Gửi `If-None-Match: "<etag>"` để nhận `304`. Lỗi và ghi dùng `no-store`.
 
@@ -98,9 +109,9 @@ Vượt giới hạn trả `429` (`code: "rate_limited"`) kèm `Retry-After` (gi
 | `POST /api/v1/webhooks` | `webhooks:manage` | Tạo webhook |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | Xem webhook thuộc sở hữu |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | Xóa webhook thuộc sở hữu |
-| `GET /api/v1/jobs/{id}` | bất kỳ `jobs:read` / `admin:read` / `admin:write` | Trạng thái tác vụ dài |
-| `POST /api/v1/notify` | `admin:write` | Gửi thông báo trong site |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | Cổng quản trị |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | Trạng thái tác vụ dài |
+| `POST /api/v1/notify` | `admin:notify` | Gửi thông báo trong site |
+| `ANY /api/v1/admin/*` | `admin:*` | Cổng quản trị |
 | `/api/v1/api-keys*` | Phiên đăng nhập site | Quản lý API key của bạn |
 
 ## Tài liệu
@@ -229,7 +240,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-Yêu cầu bất kỳ `jobs:read`, `admin:read`, `admin:write`. `id` có dạng `job_<16 hex>`; id không tồn tại trả `404 not_found`.
+Yêu cầu bất kỳ `jobs:read` / `admin:jobs`. `id` có dạng `job_<16 hex>`; id không tồn tại trả `404 not_found`.
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -240,7 +251,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-Yêu cầu key Bearer `admin:write` hoặc phiên quản trị. Body: `to` (bắt buộc; chuỗi hoặc mảng uid / tên BuildDreamsAuth, tối đa 100), `title` (bắt buộc, ≤120), `body` (bắt buộc, ≤5000), `from` (tùy chọn, ≤64, mặc định `MCSOG 系统`).
+Yêu cầu key Bearer `admin:notify` hoặc phiên quản trị. Body: `to` (bắt buộc; chuỗi hoặc mảng uid / tên BuildDreamsAuth, tối đa 100), `title` (bắt buộc, ≤120), `body` (bắt buộc, ≤5000), `from` (tùy chọn, ≤64, mặc định `MCSOG 系统`).
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -252,7 +263,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## Cổng quản trị
 
-`/api/v1/admin/*` là cổng JSON của trình biên tập: `GET` cần `admin:read` (hoặc `admin:write`), ghi cần `admin:write`; cũng chấp nhận cookie phiên quản trị viên vượt kiểm tra quyền chỉnh sửa. Ghi hỗ trợ `Idempotency-Key` tùy chọn (phát lại cùng phản hồi trong 24 giờ; cùng key khác body trả `409 idempotency_key_reused`), phản hồi có `X-Request-Id`.
+`/api/v1/admin/*` là cổng JSON của trình biên tập: `GET` cần scope đọc của khu vực tương ứng (ví dụ `admin:docs:read`), ghi cần scope ghi của khu vực (ví dụ `admin:docs:write`); cũng chấp nhận cookie phiên quản trị viên vượt kiểm tra quyền chỉnh sửa. Ghi hỗ trợ `Idempotency-Key` tùy chọn (phát lại cùng phản hồi trong 24 giờ; cùng key khác body trả `409 idempotency_key_reused`), phản hồi có `X-Request-Id`.
 
 Nhóm tuyến: `state`, `i18n`, `text`, `docs` (`source`, `preview`, tạo/sửa/xóa, `flag`, `order`, `conflicts`), `themes`, `plugins`, `nav`, `footer`, `image`, `cover`, `blocks`, `ads`, `timeline`, `crawler` (`status`, `run`, `translate`, `stream`) và `POST /api/v1/notify`. Xem `/api/v1/openapi.json` cho toàn bộ body và trường phản hồi.
 

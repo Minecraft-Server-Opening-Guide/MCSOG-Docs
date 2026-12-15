@@ -39,8 +39,19 @@ Accept: application/json
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | 管理自己的 Webhook 訂閱 |
 | `jobs:read` | 查詢長任務狀態 |
-| `admin:read` | 讀取 `/api/v1/admin/*` |
-| `admin:write` | 寫入 `/api/v1/admin/*`、發送站內通知 |
+| `admin:docs:read` | 讀取文件與預覽 |
+| `admin:docs:write` | 建立、修改、排序與刪除文件 |
+| `admin:state` | 讀取編輯狀態 |
+| `admin:i18n` | 讀取介面文案 |
+| `admin:config` | 管理站點內容設定（導覽 / 頁尾 / 廣告 / 區塊 / 文字） |
+| `admin:images` | 上傳管理圖片 |
+| `admin:covers` | 管理封面 |
+| `admin:timeline` | 管理版本時間線 |
+| `admin:themes` | 管理主題 |
+| `admin:plugins` | 管理外掛 |
+| `admin:crawler` | 管理爬蟲任務 |
+| `admin:jobs` | 檢視管理任務 |
+| `admin:notify` | 傳送站內通知 |
 
 ## 回應信封與錯誤
 
@@ -74,7 +85,7 @@ Accept: application/json
 | `manage` | 120 | 含 `webhooks:manage` 的 Key |
 | `jobs` | 120 | 含 `jobs:read` 的 Key |
 | `admin_read` | 300 | 含 `admin:*` 的 Key GET、管理員工作階段 GET |
-| `admin_write` | 120 | `admin:write` Key 的非 GET、管理員工作階段非 GET |
+| `admin_write` | 120 | `admin:*` Key 的非 GET、管理員工作階段非 GET |
 
 超限回傳 `429`（`code: "rate_limited"`）並附 `Retry-After` 秒數。唯讀公開介面帶 `Cache-Control: public, max-age=…` 與 `ETag`（docs/downloads/search 300 秒、stats 60、timeline 3600、contributors 600、meta 600、feeds 300、OpenAPI 3600）；`If-None-Match` 可取得 `304`。錯誤與寫入回應為 `no-store`。
 
@@ -98,9 +109,9 @@ Accept: application/json
 | `POST /api/v1/webhooks` | `webhooks:manage` | 建立 Webhook |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | 查看自己的 Webhook |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | 刪除自己的 Webhook |
-| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:read` / `admin:write` 任一 | 長任務狀態 |
-| `POST /api/v1/notify` | `admin:write` | 發送站內通知 |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | 管理閘道 |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | 長任務狀態 |
+| `POST /api/v1/notify` | `admin:notify` | 發送站內通知 |
+| `ANY /api/v1/admin/*` | `admin:*` | 管理閘道 |
 | `/api/v1/api-keys*` | 站點登入工作階段 | 管理自己的 API Key |
 
 ## 文件
@@ -229,7 +240,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-需要 `jobs:read`、`admin:read`、`admin:write` 任一。`id` 形如 `job_<16 位十六進位>`。
+需要 `jobs:read` / `admin:jobs` 任一。`id` 形如 `job_<16 位十六進位>`。
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -240,7 +251,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-需要 `admin:write` Bearer Key 或管理員站點工作階段。請求體：`to`（必填，字串或陣列，uid 或 BuildDreamsAuth 使用者名稱，最多 100 個）、`title`（必填，≤120 字元）、`body`（必填，≤5000 字元）、`from`（選填，≤64 字元，預設 `MCSOG 系统`）。
+需要 `admin:notify` Bearer Key 或管理員站點工作階段。請求體：`to`（必填，字串或陣列，uid 或 BuildDreamsAuth 使用者名稱，最多 100 個）、`title`（必填，≤120 字元）、`body`（必填，≤5000 字元）、`from`（選填，≤64 字元，預設 `MCSOG 系统`）。
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -252,7 +263,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## 管理介面
 
-`/api/v1/admin/*` 為編輯後台 JSON 閘道：`GET` 需要 `admin:read`（或 `admin:write`），寫入需要 `admin:write`；也可使用通過編輯權限檢查的管理員站點工作階段 Cookie。寫入支援選填 `Idempotency-Key`（24 小時重放相同結果；同 Key 不同請求回 `409 idempotency_key_reused`），回應標頭含 `X-Request-Id`。
+`/api/v1/admin/*` 為編輯後台 JSON 閘道：`GET` 需要對應功能區域的讀取 scope（例如 `admin:docs:read`），寫入需要對應區域的寫入 scope（例如 `admin:docs:write`）；也可使用通過編輯權限檢查的管理員站點工作階段 Cookie。寫入支援選填 `Idempotency-Key`（24 小時重放相同結果；同 Key 不同請求回 `409 idempotency_key_reused`），回應標頭含 `X-Request-Id`。
 
 路由群組：`state`、`i18n`、`text`、`docs`（`source`、`preview`、增刪改、`flag`、`order`、`conflicts`）、`themes`、`plugins`、`nav`、`footer`、`image`、`cover`、`blocks`、`ads`、`timeline`、`crawler`（`status`、`run`、`translate`、`stream`）與 `POST /api/v1/notify`。完整請求體與回應欄位見 `/api/v1/openapi.json`。
 

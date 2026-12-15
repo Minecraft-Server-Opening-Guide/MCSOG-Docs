@@ -39,8 +39,19 @@ Accept: application/json
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | 自分の Webhook 購読を管理 |
 | `jobs:read` | 長時間ジョブの状態照会 |
-| `admin:read` | `/api/v1/admin/*` の読み取り |
-| `admin:write` | `/api/v1/admin/*` の書き込み、サイト内通知の送信 |
+| `admin:docs:read` | ドキュメントとプレビューを読み取る |
+| `admin:docs:write` | ドキュメントの作成・編集・並べ替え・削除 |
+| `admin:state` | 編集状態を読み取る |
+| `admin:i18n` | 表示テキストを読み取る |
+| `admin:config` | サイトコンテンツ設定を管理（ナビ / フッター / 広告 / ブロック / テキスト） |
+| `admin:images` | 画像のアップロードと管理 |
+| `admin:covers` | カバーを管理 |
+| `admin:timeline` | バージョンタイムラインを管理 |
+| `admin:themes` | テーマを管理 |
+| `admin:plugins` | プラグインを管理 |
+| `admin:crawler` | クローラータスクを管理 |
+| `admin:jobs` | 管理ジョブを表示 |
+| `admin:notify` | サイト内通知を送信 |
 
 ## エンベロープとエラー
 
@@ -74,7 +85,7 @@ Accept: application/json
 | `manage` | 120 | `webhooks:manage` を含むキー |
 | `jobs` | 120 | `jobs:read` を含むキー |
 | `admin_read` | 300 | `admin:*` キーの GET、管理者セッションの GET |
-| `admin_write` | 120 | `admin:write` キーの非 GET、管理者セッションの非 GET |
+| `admin_write` | 120 | `admin:*` キーの非 GET、管理者セッションの非 GET |
 
 超過時は `429`（`code: "rate_limited"`）と `Retry-After`（秒）を返します。公開の読み取り API は `Cache-Control: public, max-age=…` と `ETag` を返します（docs/downloads/search 300 秒、stats 60、timeline 3600、contributors 600、meta 600、feeds 300、OpenAPI 3600）。`If-None-Match` で `304` を得られます。エラーと書き込みは `no-store` です。
 
@@ -98,9 +109,9 @@ Accept: application/json
 | `POST /api/v1/webhooks` | `webhooks:manage` | Webhook 作成 |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | 自分の Webhook を取得 |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | 自分の Webhook を削除 |
-| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:read` / `admin:write` のいずれか | 長時間ジョブの状態 |
-| `POST /api/v1/notify` | `admin:write` | サイト内通知を送信 |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | 管理ゲートウェイ |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | 長時間ジョブの状態 |
+| `POST /api/v1/notify` | `admin:notify` | サイト内通知を送信 |
+| `ANY /api/v1/admin/*` | `admin:*` | 管理ゲートウェイ |
 | `/api/v1/api-keys*` | サイトのログインセッション | 自分の API キーを管理 |
 
 ## ドキュメント
@@ -229,7 +240,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-`jobs:read`、`admin:read`、`admin:write` のいずれかが必要です。`id` は `job_<16 桁の 16 進数>` 形式です。
+`jobs:read` / `admin:jobs` のいずれかが必要です。`id` は `job_<16 桁の 16 進数>` 形式です。
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -240,7 +251,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-`admin:write` の Bearer キーまたは管理者サイトセッションが必要です。ボディ：`to`（必須、uid または BuildDreamsAuth ユーザー名の文字列/配列、最大 100）、`title`（必須、120 文字以内）、`body`（必須、5000 文字以内）、`from`（任意、64 文字以内、既定 `MCSOG 系统`）。
+`admin:notify` の Bearer キーまたは管理者サイトセッションが必要です。ボディ：`to`（必須、uid または BuildDreamsAuth ユーザー名の文字列/配列、最大 100）、`title`（必須、120 文字以内）、`body`（必須、5000 文字以内）、`from`（任意、64 文字以内、既定 `MCSOG 系统`）。
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -252,7 +263,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## 管理ゲートウェイ
 
-`/api/v1/admin/*` は編集バックエンドへの JSON ゲートウェイです。`GET` は `admin:read`（または `admin:write`）、書き込みは `admin:write` が必要で、編集権限チェックを通る管理者サイトセッション Cookie も利用できます。書き込みは任意の `Idempotency-Key` に対応し（24 時間同じ結果を再生、同じキーで異なる内容は `409 idempotency_key_reused`）、レスポンスに `X-Request-Id` を含みます。
+`/api/v1/admin/*` は編集バックエンドへの JSON ゲートウェイです。`GET` には対象エリアの読み取り scope（例：`admin:docs:read`）、書き込みには対象エリアの書き込み scope（例：`admin:docs:write`）が必要です）、書き込みは `admin:notify` が必要で、編集権限チェックを通る管理者サイトセッション Cookie も利用できます。書き込みは任意の `Idempotency-Key` に対応し（24 時間同じ結果を再生、同じキーで異なる内容は `409 idempotency_key_reused`）、レスポンスに `X-Request-Id` を含みます。
 
 ルートグループ：`state`、`i18n`、`text`、`docs`（`source`、`preview`、作成・更新・削除、`flag`、`order`、`conflicts`）、`themes`、`plugins`、`nav`、`footer`、`image`、`cover`、`blocks`、`ads`、`timeline`、`crawler`（`status`、`run`、`translate`、`stream`）、および `POST /api/v1/notify`。各リクエストボディとレスポンスは `/api/v1/openapi.json` を参照してください。
 

@@ -39,8 +39,19 @@ Accept: application/json
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | إدارة اشتراكات Webhook الخاصة بك |
 | `jobs:read` | متابعة المهام الطويلة |
-| `admin:read` | قراءة `/api/v1/admin/*` |
-| `admin:write` | الكتابة إلى `/api/v1/admin/*` وإرسال إشعارات الموقع |
+| `admin:docs:read` | قراءة المستندات والمعاينة |
+| `admin:docs:write` | إنشاء المستندات وتعديلها وترتيبها وحذفها |
+| `admin:state` | قراءة حالة المحرر |
+| `admin:i18n` | قراءة نصوص الواجهة |
+| `admin:config` | إدارة إعدادات محتوى الموقع (التنقل / التذييل / الإعلانات / الكتل / النصوص) |
+| `admin:images` | رفع الصور وإدارتها |
+| `admin:covers` | إدارة الأغلفة |
+| `admin:timeline` | إدارة المخطط الزمني للإصدارات |
+| `admin:themes` | إدارة القوالب |
+| `admin:plugins` | إدارة الإضافات |
+| `admin:crawler` | إدارة مهام الزاحف |
+| `admin:jobs` | عرض مهام الإدارة |
+| `admin:notify` | إرسال إشعارات الموقع |
 
 ## الغلاف والأخطاء
 
@@ -74,7 +85,7 @@ Accept: application/json
 | `manage` | 120 | مفاتيح تحمل `webhooks:manage` |
 | `jobs` | 120 | مفاتيح تحمل `jobs:read` |
 | `admin_read` | 300 | GET بمفتاح `admin:*` وGET جلسة المشرف |
-| `admin_write` | 120 | الطلبات غير GET بمفتاح `admin:write` أو جلسة المشرف |
+| `admin_write` | 120 | الطلبات غير GET بمفتاح `admin:*` أو جلسة المشرف |
 
 عند التجاوز يعيد `429` (`code: "rate_limited"`) مع ترويسة `Retry-After` بالثواني. ترسل نقاط القراءة العامة `Cache-Control: public, max-age=…` و`ETag` (docs/downloads/search 300 ثانية، stats 60، timeline 3600، contributors 600، meta 600، feeds 300، OpenAPI 3600). أرسل `If-None-Match: "<etag>"` للحصول على `304`. الأخطاء والكتابة تستخدم `no-store`.
 
@@ -98,9 +109,9 @@ Accept: application/json
 | `POST /api/v1/webhooks` | `webhooks:manage` | إنشاء Webhook |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | قراءة Webhook تملكه |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | حذف Webhook تملكه |
-| `GET /api/v1/jobs/{id}` | أي من `jobs:read` أو `admin:read` أو `admin:write` | حالة مهمة طويلة |
-| `POST /api/v1/notify` | `admin:write` | إرسال إشعار داخل الموقع |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | بوابة الإدارة |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | حالة مهمة طويلة |
+| `POST /api/v1/notify` | `admin:notify` | إرسال إشعار داخل الموقع |
+| `ANY /api/v1/admin/*` | `admin:*` | بوابة الإدارة |
 | `/api/v1/api-keys*` | جلسة الموقع | إدارة مفاتيح API الخاصة بك |
 
 ## الوثائق
@@ -229,7 +240,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-يتطلب أيًا من `jobs:read` أو `admin:read` أو `admin:write`. صيغة `id` هي `job_<16 hex>`؛ والمعرّف غير الموجود يعيد `404 not_found`.
+يتطلب أيًا من `jobs:read` / `admin:jobs`. صيغة `id` هي `job_<16 hex>`؛ والمعرّف غير الموجود يعيد `404 not_found`.
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -240,7 +251,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-يتطلب مفتاح Bearer بصلاحية `admin:write` أو جلسة مشرف. الجسم: `to` (مطلوب؛ نص أو مصفوفة من uid أو أسماء BuildDreamsAuth، حتى 100)، `title` (مطلوب، ≤120)، `body` (مطلوب، ≤5000)، `from` (اختياري، ≤64، الافتراضي `MCSOG 系统`).
+يتطلب مفتاح Bearer بصلاحية `admin:notify` أو جلسة مشرف. الجسم: `to` (مطلوب؛ نص أو مصفوفة من uid أو أسماء BuildDreamsAuth، حتى 100)، `title` (مطلوب، ≤120)، `body` (مطلوب، ≤5000)، `from` (اختياري، ≤64، الافتراضي `MCSOG 系统`).
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -252,7 +263,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## بوابة الإدارة
 
-`/api/v1/admin/*` بوابة JSON لواجهة التحرير: `GET` يحتاج `admin:read` (أو `admin:write`)، والكتابة تحتاج `admin:write`؛ كما تُقبل جلسة مشرف بكوكيز تجتاز فحص صلاحية التحرير. تدعم الكتابات `Idempotency-Key` اختياريًا (إعادة نفس الاستجابة 24 ساعة؛ إعادة استخدام المفتاح بجسم مختلف تعيد `409 idempotency_key_reused`)، وتحتوي الاستجابات على `X-Request-Id`.
+`/api/v1/admin/*` بوابة JSON لواجهة التحرير: `GET` يتطلب scope القراءة للمنطقة المعنية (مثل `admin:docs:read`)، والكتابة تتطلب scope الكتابة للمنطقة (مثل `admin:docs:write`))، والكتابة تحتاج `admin:notify`؛ كما تُقبل جلسة مشرف بكوكيز تجتاز فحص صلاحية التحرير. تدعم الكتابات `Idempotency-Key` اختياريًا (إعادة نفس الاستجابة 24 ساعة؛ إعادة استخدام المفتاح بجسم مختلف تعيد `409 idempotency_key_reused`)، وتحتوي الاستجابات على `X-Request-Id`.
 
 مجموعات المسارات: `state`، `i18n`، `text`، `docs` (`source`، `preview`، إنشاء/تحديث/حذف، `flag`، `order`، `conflicts`)، `themes`، `plugins`، `nav`، `footer`، `image`، `cover`، `blocks`، `ads`، `timeline`، `crawler` (`status`، `run`، `translate`، `stream`)، إضافة إلى `POST /api/v1/notify`. راجع `/api/v1/openapi.json` لكل أجسام الطلبات والحقول.
 

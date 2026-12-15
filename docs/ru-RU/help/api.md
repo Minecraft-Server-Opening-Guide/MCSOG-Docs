@@ -39,8 +39,19 @@ Accept: application/json
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | Управление своими вебхуками |
 | `jobs:read` | Опрос длительных заданий |
-| `admin:read` | Чтение `/api/v1/admin/*` |
-| `admin:write` | Запись `/api/v1/admin/*`, отправка уведомлений |
+| `admin:docs:read` | Читать документы и предпросмотр |
+| `admin:docs:write` | Создавать, изменять, сортировать и удалять документы |
+| `admin:state` | Читать состояние редактора |
+| `admin:i18n` | Читать тексты интерфейса |
+| `admin:config` | Управлять настройками контента сайта (навигация / подвал / реклама / блоки / тексты) |
+| `admin:images` | Загружать и управлять изображениями |
+| `admin:covers` | Управлять обложками |
+| `admin:timeline` | Управлять хронологией версий |
+| `admin:themes` | Управлять темами |
+| `admin:plugins` | Управлять плагинами |
+| `admin:crawler` | Управлять задачами краулера |
+| `admin:jobs` | Просматривать задачи администратора |
+| `admin:notify` | Отправлять уведомления на сайте |
 
 ## Обёртка и ошибки
 
@@ -74,7 +85,7 @@ Accept: application/json
 | `manage` | 120 | Ключи с `webhooks:manage` |
 | `jobs` | 120 | Ключи с `jobs:read` |
 | `admin_read` | 300 | GET с ключом `admin:*`, GET сессии администратора |
-| `admin_write` | 120 | Не-GET с `admin:write`, не-GET сессии администратора |
+| `admin_write` | 120 | Не-GET с `admin:*`, не-GET сессии администратора |
 
 При превышении возвращается `429` (`code: "rate_limited"`) и `Retry-After` в секундах. Публичные чтения отдают `Cache-Control: public, max-age=…` и `ETag` (docs/downloads/search 300 с, stats 60, timeline 3600, contributors 600, meta 600, feeds 300, OpenAPI 3600). С `If-None-Match: "<etag>"` можно получить `304`. Ошибки и записи — `no-store`.
 
@@ -98,9 +109,9 @@ Accept: application/json
 | `POST /api/v1/webhooks` | `webhooks:manage` | Создать вебхук |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | Получить свой вебхук |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | Удалить свой вебхук |
-| `GET /api/v1/jobs/{id}` | любой из `jobs:read`, `admin:read`, `admin:write` | Статус задания |
-| `POST /api/v1/notify` | `admin:write` | Внутренние уведомления |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | Административный шлюз |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | Статус задания |
+| `POST /api/v1/notify` | `admin:notify` | Внутренние уведомления |
+| `ANY /api/v1/admin/*` | `admin:*` | Административный шлюз |
 | `/api/v1/api-keys*` | Сессия сайта | Управление своими API-ключами |
 
 ## Документация
@@ -229,7 +240,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-Нужен любой из `jobs:read`, `admin:read`, `admin:write`. `id` формата `job_<16 hex>`; неизвестный id — `404 not_found`.
+Нужен любой из `jobs:read` / `admin:jobs`. `id` формата `job_<16 hex>`; неизвестный id — `404 not_found`.
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -240,7 +251,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-Нужен Bearer-ключ `admin:write` или сессия администратора. Тело: `to` (обязательно; строка или массив uid / имён BuildDreamsAuth, до 100), `title` (обязательно, ≤120), `body` (обязательно, ≤5000), `from` (необязательно, ≤64, по умолчанию `MCSOG 系统`).
+Нужен Bearer-ключ `admin:notify` или сессия администратора. Тело: `to` (обязательно; строка или массив uid / имён BuildDreamsAuth, до 100), `title` (обязательно, ≤120), `body` (обязательно, ≤5000), `from` (необязательно, ≤64, по умолчанию `MCSOG 系统`).
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -252,7 +263,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## Административный шлюз
 
-`/api/v1/admin/*` — JSON-шлюз к редактору: `GET` требует `admin:read` (или `admin:write`), запись — `admin:write`; также принимается cookie-сессия администратора с правом редактирования. Записи поддерживают необязательный `Idempotency-Key` (повтор того же ответа 24 часа; тот же ключ с другим телом — `409 idempotency_key_reused`), ответы содержат `X-Request-Id`.
+`/api/v1/admin/*` — JSON-шлюз к редактору: `GET` требует scope чтения соответствующей области (например, `admin:docs:read`), запись — scope записи области (например, `admin:docs:write`); также принимается cookie-сессия администратора с правом редактирования. Записи поддерживают необязательный `Idempotency-Key` (повтор того же ответа 24 часа; тот же ключ с другим телом — `409 idempotency_key_reused`), ответы содержат `X-Request-Id`.
 
 Группы маршрутов: `state`, `i18n`, `text`, `docs` (`source`, `preview`, создание/обновление/удаление, `flag`, `order`, `conflicts`), `themes`, `plugins`, `nav`, `footer`, `image`, `cover`, `blocks`, `ads`, `timeline`, `crawler` (`status`, `run`, `translate`, `stream`) и `POST /api/v1/notify`. Полные тела запросов и ответы — в `/api/v1/openapi.json`.
 

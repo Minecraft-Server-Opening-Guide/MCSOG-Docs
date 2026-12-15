@@ -43,8 +43,19 @@ Accept: application/json
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | 管理自己的 Webhook 订阅 |
 | `jobs:read` | 查询长任务状态 |
-| `admin:read` | 读取 `/api/v1/admin/*` |
-| `admin:write` | 写入 `/api/v1/admin/*`、发送站内通知 |
+| `admin:docs:read` | 读取文档与预览 |
+| `admin:docs:write` | 创建、修改、排序与删除文档 |
+| `admin:state` | 读取编辑状态 |
+| `admin:i18n` | 读取界面文案 |
+| `admin:config` | 管理站点内容配置（导航 / 页脚 / 广告 / 区块 / 文本） |
+| `admin:images` | 上传管理图片 |
+| `admin:covers` | 管理封面 |
+| `admin:timeline` | 管理版本时间线 |
+| `admin:themes` | 管理主题 |
+| `admin:plugins` | 管理插件 |
+| `admin:crawler` | 管理爬虫任务 |
+| `admin:jobs` | 查看管理任务 |
+| `admin:notify` | 发送站内通知 |
 
 ## 响应信封与错误
 
@@ -86,7 +97,7 @@ Accept: application/json
 | `manage` | 120 | 含 `webhooks:manage` 的 Key |
 | `jobs` | 120 | 含 `jobs:read` 的 Key |
 | `admin_read` | 300 | 含 `admin:*` 的 Key 的 GET 请求、管理员会话 GET |
-| `admin_write` | 120 | 含 `admin:write` 的 Key 的非 GET 请求、管理员会话非 GET |
+| `admin_write` | 120 | 含 `admin:*` 的 Key 的非 GET 请求、管理员会话非 GET |
 
 超出限制返回 `429`，Body 的 `code` 为 `rate_limited`，响应头带 `Retry-After`（秒）。
 
@@ -112,9 +123,9 @@ Accept: application/json
 | `POST /api/v1/webhooks` | `webhooks:manage` | 创建 Webhook |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | 查看自己的 Webhook |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | 删除自己的 Webhook |
-| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:read` / `admin:write` 任一 | 长任务状态 |
-| `POST /api/v1/notify` | `admin:write` | 发送站内通知 |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | 管理网关 |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | 长任务状态 |
+| `POST /api/v1/notify` | `admin:notify` | 发送站内通知 |
+| `ANY /api/v1/admin/*` | `admin:*` | 管理网关 |
 | `/api/v1/api-keys*` | 站点登录会话 | 管理自己的 API Key |
 
 ## 文档
@@ -263,7 +274,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-需要 `jobs:read`、`admin:read`、`admin:write` 任一。`id` 形如 `job_<16 位十六进制>`；不存在返回 `404 not_found`。
+需要 `jobs:read` / `admin:jobs` 任一。`id` 形如 `job_<16 位十六进制>`；不存在返回 `404 not_found`。
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -274,7 +285,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-需要 `admin:write` Bearer Key 或管理员站点会话。
+需要 `admin:notify` Bearer Key 或管理员站点会话。
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -286,7 +297,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## 管理接口
 
-`/api/v1/admin/*` 是编辑后台的 JSON 网关：`GET` 需要 `admin:read`（或 `admin:write`），写请求需要 `admin:write`；也可使用通过编辑权限校验的管理员站点会话 Cookie。写请求支持可选 `Idempotency-Key`（24 小时内重放相同结果；同 Key 不同请求返回 `409 idempotency_key_reused`），响应头带 `X-Request-Id`。
+`/api/v1/admin/*` 是编辑后台的 JSON 网关：`GET` 需要对应功能区域的读取 scope（如 `admin:docs:read`），写请求需要对应区域的写入 scope（如 `admin:docs:write`）；也可使用通过编辑权限校验的管理员站点会话 Cookie。写请求支持可选 `Idempotency-Key`（24 小时内重放相同结果；同 Key 不同请求返回 `409 idempotency_key_reused`），响应头带 `X-Request-Id`。
 
 路由分组：`state`、`i18n`、`text`、`docs`（`source`、`preview`、增删改、`flag`、`order`、`conflicts`）、`themes`、`plugins`、`nav`、`footer`、`image`、`cover`、`blocks`、`ads`、`timeline`、`crawler`（`status`、`run`、`translate`、`stream`），以及 `POST /api/v1/notify`。各路由的请求体与响应字段以 `/api/v1/openapi.json` 为准。
 

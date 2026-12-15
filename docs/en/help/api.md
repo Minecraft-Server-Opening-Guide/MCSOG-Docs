@@ -39,8 +39,19 @@ Without `Authorization`, a public endpoint is treated as anonymous. An invalid, 
 | `feeds:read` | JSON Feed |
 | `webhooks:manage` | Manage your own webhook subscriptions |
 | `jobs:read` | Poll long-running jobs |
-| `admin:read` | Read `/api/v1/admin/*` |
-| `admin:write` | Write `/api/v1/admin/*` and send in-site notifications |
+| `admin:docs:read` | Read docs and previews |
+| `admin:docs:write` | Create, edit, reorder and delete docs |
+| `admin:state` | Read editor state |
+| `admin:i18n` | Read interface strings |
+| `admin:config` | Manage site content config (nav / footer / ads / blocks / text) |
+| `admin:images` | Upload and manage images |
+| `admin:covers` | Manage covers |
+| `admin:timeline` | Manage release timeline |
+| `admin:themes` | Manage themes |
+| `admin:plugins` | Manage plugins |
+| `admin:crawler` | Manage crawler tasks |
+| `admin:jobs` | View admin jobs |
+| `admin:notify` | Send in-site notifications |
 
 ## Envelope and errors
 
@@ -74,7 +85,7 @@ List responses carry `items`, `total` and `nextOffset` in `data`; `nextOffset: n
 | `manage` | 120 | Keys with `webhooks:manage` |
 | `jobs` | 120 | Keys with `jobs:read` |
 | `admin_read` | 300 | GET with an `admin:*` key, admin session GET |
-| `admin_write` | 120 | Non-GET with `admin:write`, admin session non-GET |
+| `admin_write` | 120 | Non-GET with `admin:*`, admin session non-GET |
 
 Exceeding a limit returns `429` with `code: "rate_limited"` and a `Retry-After` header in seconds. Public read endpoints send `Cache-Control: public, max-age=…` and `ETag` (docs/downloads/search 300s, stats 60s, timeline 3600s, contributors 600s, meta 600s, feeds 300s, OpenAPI 3600s). Send `If-None-Match: "<etag>"` to receive `304`. Errors and writes are `Cache-Control: no-store`.
 
@@ -98,9 +109,9 @@ Exceeding a limit returns `429` with `code: "rate_limited"` and a `Retry-After` 
 | `POST /api/v1/webhooks` | `webhooks:manage` | Create a webhook |
 | `GET /api/v1/webhooks/{id}` | `webhooks:manage` | Read an owned webhook |
 | `DELETE /api/v1/webhooks/{id}` | `webhooks:manage` | Delete an owned webhook |
-| `GET /api/v1/jobs/{id}` | any of `jobs:read`, `admin:read`, `admin:write` | Long-running job status |
-| `POST /api/v1/notify` | `admin:write` | Send in-site notifications |
-| `ANY /api/v1/admin/*` | `admin:read` / `admin:write` | Admin gateway |
+| `GET /api/v1/jobs/{id}` | `jobs:read` / `admin:jobs` | Long-running job status |
+| `POST /api/v1/notify` | `admin:notify` | Send in-site notifications |
+| `ANY /api/v1/admin/*` | `admin:*` | Admin gateway |
 | `/api/v1/api-keys*` | Site session cookie | Manage your own API keys |
 
 ## Documentation
@@ -233,7 +244,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/webhooks" \
 
 ### GET /api/v1/jobs/{id}
 
-Requires any of `jobs:read`, `admin:read`, `admin:write`. `id` looks like `job_<16 hex>`; unknown ids return `404 not_found`.
+Requires any of `jobs:read` / `admin:jobs`. `id` looks like `job_<16 hex>`; unknown ids return `404 not_found`.
 
 ```bash
 curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
@@ -244,7 +255,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-Requires an `admin:write` Bearer key or an administrator site session. Body: `to` (required string or array of uids / BuildDreamsAuth usernames, max 100), `title` (required, ≤120 chars), `body` (required, ≤5000 chars), `from` (optional, ≤64 chars, default `MCSOG 系统`).
+Requires an `admin:notify` Bearer key or an administrator site session. Body: `to` (required string or array of uids / BuildDreamsAuth usernames, max 100), `title` (required, ≤120 chars), `body` (required, ≤5000 chars), `from` (optional, ≤64 chars, default `MCSOG 系统`).
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -256,7 +267,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## Admin gateway
 
-`/api/v1/admin/*` is the JSON gateway over the editor backend: `GET` requires `admin:read` (or `admin:write`), writes require `admin:write`; an administrator site-session cookie passing the edit-permission check is also accepted. Writes accept an optional `Idempotency-Key` (replays the same response for 24 hours; reuse with a different payload returns `409 idempotency_key_reused`) and responses include `X-Request-Id`.
+`/api/v1/admin/*` is the JSON gateway over the editor backend: `GET` requires the read scope of the area (e.g. `admin:docs:read`) and writes require the write scope of the area (e.g. `admin:docs:write`); an administrator site-session cookie passing the edit-permission check is also accepted. Writes accept an optional `Idempotency-Key` (replays the same response for 24 hours; reuse with a different payload returns `409 idempotency_key_reused`) and responses include `X-Request-Id`.
 
 Route groups: `state`, `i18n`, `text`, `docs` (`source`, `preview`, create/update/delete, `flag`, `order`, `conflicts`), `themes`, `plugins`, `nav`, `footer`, `image`, `cover`, `blocks`, `ads`, `timeline`, `crawler` (`status`, `run`, `translate`, `stream`), plus `POST /api/v1/notify`. See `/api/v1/openapi.json` for every request body and response field.
 
