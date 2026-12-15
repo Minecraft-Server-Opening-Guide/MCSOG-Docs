@@ -30,4 +30,3 @@ Trang này do cộng đồng người chơi duy trì, không có bất kỳ liê
 ## Thay đổi điều khoản
 
 Điều khoản nếu có cập nhật sẽ được đăng và cập nhật ngày trên trang này, tiếp tục sử dụng tức là chấp nhận phiên bản mới.
-

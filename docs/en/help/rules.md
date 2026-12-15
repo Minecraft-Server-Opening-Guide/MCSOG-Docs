@@ -49,4 +49,3 @@ These rules are adjusted as circumstances require, and the latest version on thi
 The **only official chat group** for this site is the QQ group [1083430859](https://qm.qq.com/q/nRsqCiwHMm), and these rules apply there as well. There is no WeChat group, Discord or Telegram group. Anyone who invites you to another group in this site's name, asks for your account or offers paid hosting is unconnected to us; do not trust them.
 
 If you disagree with a moderation decision, you can explain your case in the group.
-

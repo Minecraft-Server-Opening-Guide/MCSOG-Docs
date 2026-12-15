@@ -30,4 +30,3 @@ This site is maintained by the community and is not affiliated with Mojang Studi
 ## Changes
 
 Any update to these terms is published on this page with a new date. Continued use means you accept the new version.
-
