@@ -61,6 +61,7 @@ plugins/
   },
   "settings": { //设置页「更多」菜单，可选，见 2.1
     "page": "page.html",
+    "page_header": false, //页面版式开关：true 时插件页整块自定义，见 2.1 / 4.3
     "config": []
   }
 }
@@ -94,6 +95,30 @@ plugins/
 地址是 `/settings/plugins/pages/<packagename>`，**按包名走**，所以同一个链接在哪台设备上都
 指向同一个插件。页面在站内用 iframe 打开（同一个标签页，不新开），插件自己决定里面怎么排。
 插件没启用时这个地址会显示「插件未启用」，不会渲染包里的代码——否则关掉插件就等于没关。
+
+#### 自定义页面版式 `page_header`
+
+```json
+"settings": { "page": "page.html", "page_header": true }
+```
+
+`page_header` 默认 `false`，只认布尔值 `true`。写法与 `page` 一样有两个位置：放在
+`settings` 里（推荐），或放在 `meta.json` 顶层；两处都写时以 `settings` 里的为准。
+`page` 与 `page_header` 是两个独立开关：前者决定页面是否存在、`registerPage()` 是否生效，
+后者只决定版式。同理，`page` 也可以写在顶层（`"page": true`）。
+
+`page_header: true` 时，`#mcsog-view` 整块交给插件自己的页面决定，站点不再套固有格式：
+
+- **约定式 HTML 页面**（`settings.page` 写 `true` 或文件名）：不再输出 `.mcsog-page-body`、
+  `.mcsog-section-head` 标题和带边框的 iframe 框；视图去掉内边距，`<iframe>` 直接作为视图的
+  唯一子节点铺满区域。页面文档里需要自己处理标题与排版。
+- **`registerPage()` 注册的页面**：`render()` 返回的 HTML 原样成为 `#mcsog-view` 的内容，不加
+  包裹、不改写标题；同时视图带上 `mcsog-view--plugin-free` 类，站点的默认内边距清零，整块
+  区域由插件自己负责。路由离开后该类自动移除。
+
+没有写或写 `false` 时行为完全不变。版式样式使用站点变量（`--mcsog-bg-page`、
+`--mcsog-topbar-h`、`--mcsog-bottomnav-h`、`--mcsog-sp-48` 等）；主题可在自己的
+`components.css` 覆盖 `.mcsog-view.mcsog-view--plugin-free` 与 `.mcsog-plugin-frame--free`。
 
 #### 配置项
 
@@ -266,6 +291,15 @@ api.registerPage({
 ```
 
 `path` 会覆盖同名静态路由——所以**不要注册站内已有的路径**。`render()` 返回 HTML 字符串。
+
+`registerPage()` 受 `meta.json` 的 `page` 开关约束：没写、写 `false` 时调用被忽略并返回
+`false`，控制台会留下 `[plugin] <包名> registerPage ignored: meta.settings.page is not enabled`。
+`settings.page` 写 `true`、非空文件名，或顶层 `page` 写 `true` 都算开启。
+
+在 `meta.json` 里写 `"page_header": true`（`settings.page_header` 或顶层均可）后，这个页面
+进入完全自定义版式：`render()` 返回的 HTML 就是 `#mcsog-view` 的全部内容，站点不额外包裹、
+不加标题，并给视图加 `mcsog-view--plugin-free` 清掉默认内边距。未设置或 `false` 时保持上面的
+默认渲染方式。`mounted(rootEl)` 拿到的 `rootEl` 仍是视图里的第一个元素（即你返回的根节点）。
 
 ### 4.4 存储
 
