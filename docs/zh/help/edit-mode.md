@@ -29,7 +29,7 @@ updated: 2026-10-03
 :::
 
 :::step 消息
-「消息」在弹层里打开与 `/tools/messages` 相同的发送表单，可向全部用户或指定用户发送消息（提交到 `POST /api/messages/send`）。
+「消息」在弹层里打开发送表单，可向全部用户或指定用户发送消息（提交到 `POST /api/messages/send`）。
 :::
 
 :::warn
