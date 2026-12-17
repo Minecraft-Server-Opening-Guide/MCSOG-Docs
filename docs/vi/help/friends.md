@@ -2,7 +2,7 @@
 title: Liên kết bạn bè
 slug: friends
 tags: [liên kết bạn bè, cộng đồng, tài nguyên]
-updated: 2026-10-11
+updated: 2026-12-17
 ---
 
 Nơi đây tập hợp các trang và cộng đồng có quan hệ trích dẫn lẫn nhau lâu dài với MCSOG.
@@ -23,23 +23,25 @@ Những trang chính thức dùng nhiều nhất trong quá trình mở máy ch�
 
 ## Giao diện và nguồn chất liệu
 
-Hiệu ứng hoạt hình trang tải của trang này tham khảo cách triển khai frontend của trang dưới đây, chỉ nhằm mục đích học hỏi và ghi nhận, không có bất kỳ quan hệ trực thuộc nào với họ:
+Hiệu ứng spflash của trang này được tham khảo từ trang bên dưới, chỉ nhằm mục đích học hỏi và tri ân, không có bất kỳ quan hệ trực thuộc nào:
 
-- [Trang chủ "Arknights: Endfield"](https://endfield.hypergryph.com/): nguồn tham khảo cho hoạt hình tải trang (spflash) của trang này
+- [Trang chủ "Arknights: Endfield"](https://endfield.hypergryph.com/)
 
 Bản quyền tài nguyên mỹ thuật, nhãn hiệu và mã liên quan thuộc về chủ sở hữu quyền gốc. Nếu chủ sở hữu quyền cho rằng cách sử dụng của trang này không thỏa đáng, vui lòng thông báo qua kênh liên hệ ở chân trang, chúng tôi sẽ gỡ bỏ ngay.
 
 ## Nguồn tư liệu hướng dẫn
 
-
 - [NitWikit (Cubic Wiki)](https://nitwikit.8aka.org/): tài liệu cộng đồng hướng tới việc mở máy chủ Minecraft, bao gồm cấu trúc máy chủ, cấu hình, plugin, kỹ thuật redstone và vận hành nâng cao
 
-## Dịch phần giới thiệu tài nguyên
+## Dịch thuật
 
-Phần dịch giới thiệu tài nguyên plugin của trang này do đơn vị sau cung cấp
+Phần giới thiệu tài nguyên plugin của trang này được dịch bởi
 
-- [Deepseek](https://deepseek.com): giới thiệu tài nguyên của trang này được thực hiện bằng DeepseekAPI kết hợp mô-đun dịch LLM
+- [BuildDreamsTranslator](https://auth.builddreams.cn/translator)
 
+## Một số dự án mã nguồn mở được sử dụng
+
+- [Spark-viewer](https://github.com/lucko/spark-viewer)
 
 ## Trao đổi liên kết bạn bè
 
@@ -56,4 +58,4 @@ Chúng tôi sẽ xem nội dung trang thủ công rồi quyết định có đư
 
 ## Ghi chú
 
-Trang này không chịu trách nhiệm về nội dung, khả năng truy cập và tính bảo mật của trang bên thứ ba. Nếu một liên kết đã hết hiệu lực hoặc nội dung không phù hợp, hoan nghênh thông báo, chúng tôi sẽ xử lý sớm nhất.
+Trang này không chịu trách nhiệm về nội dung, khả năng truy cập và tính bảo mật của trang bên thứ ba. Nếu một liên kết đã hết hiệu lực hoặc nội dung không phù hợp, chúng tôi sẽ xử lý sớm nhất.

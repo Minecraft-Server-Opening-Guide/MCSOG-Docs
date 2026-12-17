@@ -2,17 +2,17 @@
 title: Friends and Links
 slug: friends
 tags: [links, community, resources]
-updated: 2026-10-11
+updated: 2026-12-17
 ---
 
 This page collects the sites and communities that have linked to MCSOG over the long term.
 
 ## Official and tool sites
 
-The official sites you will reach for most often while running a server, and worth bookmarking:
+The official sites you reach for most often while running a server, and worth bookmarking:
 
 - [Minecraft official site](https://www.minecraft.net/): release announcements, official accounts and server software downloads
-- [PaperMC](https://papermc.io/): Paper and Velocity servers plus documentation
+- [PaperMC](https://papermc.io/): Paper / Velocity servers and documentation
 - [Purpur](https://purpurmc.org/): the Purpur server and its configuration reference
 - [Fabric](https://fabricmc.net/): the Fabric loader and server
 - [NeoForge](https://neoforged.net/): the NeoForge loader and documentation
@@ -23,23 +23,25 @@ The official sites you will reach for most often while running a server, and wor
 
 ## Interface and asset sources
 
-The loading screen on this site takes its animation cues from the front-end of the site below, purely as a study and a nod of respect. There is no affiliation of any kind:
+The spflash effect on this site draws on the site below, purely for study and as a tribute, with no affiliation of any kind:
 
-- [Arknights: Endfield official site](https://endfield.hypergryph.com/): the reference for this site's loading animation (spflash)
+- [Arknights: Endfield official site](https://endfield.hypergryph.com/)
 
 Artwork, trademarks and code remain the property of their respective owners. If a rights holder objects to how this site uses them, contact us through the footer and we will remove it promptly.
 
 ## Sources for the guides
 
-
 - [NitWikit (Cubic Wiki)](https://nitwikit.8aka.org/): a community documentation project for running Minecraft servers, covering server structure, configuration, plugins, technical play and advanced operations
 
-## Resource description translations
+## Translation
 
-Plugin resource descriptions on this site are translated by the following:
+Plugin resource descriptions on this site are translated by:
 
-- [Deepseek](https://deepseek.com): resource descriptions on this site are produced by the DeepSeek API together with an LLM translation module
+- [BuildDreamsTranslator](https://auth.builddreams.cn/translator)
 
+## Open-source projects used
+
+- [Spark-viewer](https://github.com/lucko/spark-viewer)
 
 ## Link exchange
 
@@ -50,7 +52,7 @@ Sites with related content that are updated regularly are welcome to exchange li
 
 We review each site by hand before deciding whether to list it. The following are not accepted:
 
-- content that involves piracy, cheating tools, cracks or copyright infringement
+- content that involves piracy, cheats, cracks or copyright infringement
 - sites that are unreachable for long periods, or whose main content is aggregated advertising
 - commercial promotion unrelated to Minecraft servers
 
