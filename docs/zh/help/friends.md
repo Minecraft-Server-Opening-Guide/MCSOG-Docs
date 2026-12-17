@@ -2,7 +2,7 @@
 title: 友情链接
 slug: friends
 tags: [友情链接, 社区, 资源]
-updated: 2026-12-09
+updated: 2026-12-17
 ---
 
 这里收录与 MCSOG 长期互相引用的站点与社区。
@@ -38,6 +38,10 @@ updated: 2026-12-09
 本站插件资源简介翻译由以下提供
 
 - [BuildDreamsTranslator](https://auth.builddreams.cn/translator)
+
+## 部分所使用到的开源项目
+
+- [Spark-viewer](https://github.com/lucko/spark-viewer)
 
 ## 交换友链
 
