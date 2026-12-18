@@ -1,7 +1,7 @@
 ---
 title: MCSOG主题开发
 slug: dev-theme
-updated: 2026-12-02
+updated: 2026-12-18
 ---
 
 # 主题设计
@@ -13,6 +13,7 @@ updated: 2026-12-02
 theme/
 └── 主题ID/                  ← 文件夹名就是主题 ID，只能用 A-Z a-z 0-9 _ -
     ├── theme.json           ← 必需。元信息
+    ├── motion.json          ← 可选。注册 / 覆盖各部分动效（见第 10 节）
     ├── css/                 ← 必需。样式表
     │   ├── tokens.css
     │   ├── base.css
@@ -70,6 +71,7 @@ theme/
 | 9 | `container.css` | 容器宽度 |
 | 10 | `doc-rich.css` | 文档富文本（表格、代码块、步骤块…） |
 | 11 | `doc-callout.css` | 文档提示块 |
+| 12 | `ui-enhance.css` | UI 增强动效、磨砂表面与 LiquidGlass 轻提示（主题同名文件后加载，可整段覆盖） |
 
 另有一个按需加载的文件：
 
@@ -367,7 +369,158 @@ v1.0.0  name
 
 展开/收起用 `.mcsog-is-open`、清空用 `.mcsog-is-clearing`、查看全部的离场用 `.mcsog-is-leaving` 做状态切换，过渡由 `--mcsog-dur-base`、`--mcsog-dur-fast`、`--mcsog-ease-out` 控制。主题若改这几个动效令牌，下拉盒、清空与查看全部的动画会一起变化；若要关闭动画，可覆盖这三个状态规则或直接设置 `transition: none`。
 
-## 10. 调试
+## 10. 主题包注册 / 覆盖动效（motion.json）
+
+站点的 UI 增强动效（下拉菜单、弹窗、消息盒、选择器、复选框、开关、标签页、轻提示、按钮、底部导航）**可以由主题包改写**。最省事的方式是在主题根目录放一个可选的 `motion.json`，按「部分 → 字段」声明动效参数；站点会把它变成 `:root` 上的一组 CSS 变量，增强样式表（`Default/css/ui-enhance.css`，每套主题都会加载）用 `var(--mcsog-ue-…, 内置默认值)` 读取。**没写的字段保持默认主题的动效**，所以只声明想改的部分即可。
+
+### 10.1 文件位置
+
+```
+theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
+```
+
+本地导入的主题（开发者选项 → 本地主题包）同样支持：包里带 `motion.json` 时，在浏览器里预览也会立即套用，不需要部署。
+
+### 10.2 格式
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "下拉部分名": { "字段": "值" }
+  }
+}
+```
+
+`version` 仅为记录，可省略；`parts` 也可省略，直接把部分名写在顶层。未知的部分或字段会被忽略，值不合法（类型不对）的字段也会被忽略并沿用默认，不会影响页面其它部分。
+
+### 10.3 可覆盖的部分与字段
+
+| 部分（`parts` 键） | 作用位置 | 可用字段（默认值） |
+|---|---|---|
+| `dropdown` | 下拉菜单：语言切换、用户菜单、插件菜单、顶栏「更多」菜单及菜单项错峰浮现 | `duration` `0.44s` 展开时长（顶栏更多 `0.34s`、插件菜单 `0.36s`）· `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `offset` `-8px` 收起位移（用户菜单 `-10px`）· `scale` `0.82` 收起缩放 · `itemDuration` `0.2s` 菜单项浮现时长 · `stagger` `22ms` 相邻菜单项延迟 · `enter` `mcsog-ue-menu-in` · `leave` `mcsog-ue-menu-out` · `leaveDuration` `0.2s`（用户菜单 `0.22s`、更多菜单 `0.16s`） |
+| `msgbox` | 顶栏消息盒（信封）展开 / 收起、消息项错峰 | `duration` `0.44s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `leaveDuration` `0.22s`（离场收起 `0.16s`）· `offset` `-10px` · `scale` `0.86` · `itemDuration` `0.2s` · `stagger` `22ms` |
+| `dialog` | 弹窗（模态框）入场 / 退场 | `duration` `0.44s` · `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `leaveDuration` `0.24s` · `enter` `mcsog-ue-dialog-in` · `leave` `mcsog-ue-dialog-out` |
+| `toast` | 轻提示入场 / 离场（包含 `toast.promise` 的 loading → ok / err 切换） | `duration` `0.56s` · `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `leaveDuration` `0.2s` · `enter` `mcsog-ue-toast-in` · `leave` `mcsog-ue-toast-out` |
+| `select` | 原生 `<select>` 的可定制选择器下拉（Chrome 等支持 `appearance: base-select` 的浏览器） | `duration` `0.4s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `leaveDuration` `0.2s` · `offset` `-8px` · `scale` `0.92` |
+| `checkbox` | 复选框按下回缩、勾选弹跳 | `duration` `0.34s`（勾选弹跳）· `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `pressDuration` `0.22s` · `pressEasing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `pressScale` `0.86` · `pop` `mcsog-ue-check-pop` |
+| `switch` | 设置页开关滑块 | `duration` `0.42s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `tabs` | 分段标签的高亮指示条 | `duration` `0.5s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `button` | 按钮 / 图标按钮的悬停与按压反馈 | `duration` `0.32s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `pressDuration` `0.1s` · `hoverLift` `1px` · `hoverScale` `1.02`（图标按钮 `1.04`） · `pressScale` `0.95`（图标按钮 `0.9`） |
+| `bottomNav` | 底部导航：原版窄屏进出场动画（UI 增强关闭时）；UI 增强开启且液态玻璃关闭（磨砂底栏）时的滑块 `.bar-glide`、融球 `.bar-goo` 与栏高过渡。WebGL 液态玻璃的透镜 / 融球由组件内部的渲染引擎驱动，不走 CSS 变量 | `duration`（滑块 / 原版进出场）· `easing` · `gooDuration`（融球分离 / 合体，默认 `0.5s` / `0.4s`）· `heightDuration`（栏高 `0.16s`） |
+
+**取值类型**（不合法会被忽略）：
+
+| 类型 | 写法 | 示例 |
+|---|---|---|
+| 时长（`*Duration`、`duration`、`stagger`） | 数字 + `ms` 或 `s` | `"460ms"`、`"0.44s"` |
+| 缓动（`easing`、`*Easing`） | `ease` / `ease-in` / `ease-out` / `ease-in-out` / `linear` / `cubic-bezier(x1, y1, x2, y2)` | `"cubic-bezier(.34,1.56,.64,1)"` |
+| 长度（`offset`、`hoverLift`） | 数字 + `px` / `rem` / `em` / `%`，可为负 | `"-14px"`、`"8px"` |
+| 缩放（`scale`、`pressScale`、`hoverScale`） | 数字（或数字字符串），绝对值 ≤ 20 | `0.9`、`1.04` |
+| 关键帧名（`enter`、`leave`、`pop`） | 字母 / 下划线开头，仅 `A-Z a-z 0-9 _ -` | `"my-drop-in"` |
+
+### 10.4 示例：给某个主题换一套下拉动画
+
+`theme/MyTheme/motion.json`：
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "dropdown": {
+      "duration": "560ms",
+      "easing": "cubic-bezier(0.22, 1.4, 0.36, 1)",
+      "offset": "-16px",
+      "scale": 0.92,
+      "stagger": "36ms",
+      "itemDuration": "260ms"
+    },
+    "checkbox": { "pressScale": 0.78, "duration": "420ms" },
+    "toast": { "duration": "0.72s", "leaveDuration": "260ms" }
+  }
+}
+```
+
+效果：切到这个主题（cookie `mcsog_theme=MyTheme`）后，语言 / 用户 / 插件 / 顶栏更多菜单展开用 560ms 的过冲缓动、从 -16px / 0.92 缩放弹入（原先 0.44s、-8px、0.82），菜单项每项间隔 36ms 浮现；复选框按下缩到 0.78、勾选弹跳 420ms；轻提示入场 0.72s、离场 260ms。切回 `Default` 立即恢复默认动效，互不影响。
+
+### 10.5 自定义关键帧（enter / leave / pop）
+
+`enter`、`leave`、`pop` 只接受**关键帧名字**，`@keyframes` 由主题自己在任意一份样式表里定义（推荐 `css/motion.css`，它和主题其它样式一样后加载）。例如让下拉菜单用主题自己的「从左滑入 + 回弹」：
+
+```css
+/* theme/MyTheme/css/motion.css */
+@keyframes my-drop-in {
+  0%   { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.94); }
+  60%  { opacity: 1; transform: translate3d(4px, 0, 0) scale(1.02); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+```
+
+```json
+{
+  "parts": {
+    "dropdown": { "enter": "my-drop-in", "duration": "0.5s" }
+  }
+}
+```
+
+`enter` / `leave` 目前作用于顶栏「更多」菜单与插件菜单的 `animation`；语言切换、用户菜单、消息盒是 `transition` 驱动（没有独立关键帧名），用 `duration` / `easing` / `offset` / `scale` 调整。关键帧若没有定义，相应元素的入场动画不会播放（内容仍会正常显示）；用 `prefers-reduced-motion` 关闭动画的设置照常优先于这些值。
+
+### 10.6 等价的 CSS 变量（进阶）
+
+`motion.json` 的每个字段就是一条 CSS 自定义属性，命名规则：`--mcsog-ue-<部分>-<字段>`，**部分名与字段名由驼峰转短横线**（`itemDuration` → `item-duration`，`bottomNav` → `bottom-nav`）：
+
+```
+--mcsog-ue-dropdown-duration: 560ms;
+--mcsog-ue-dropdown-easing: cubic-bezier(0.22, 1.4, 0.36, 1);
+--mcsog-ue-dropdown-item-duration: 260ms;
+--mcsog-ue-msgbox-offset: -14px;
+--mcsog-ue-checkbox-press-scale: 0.78;
+--mcsog-ue-bottom-nav-goo-duration: 0.6s;
+```
+
+非 `bottomNav` 的变量也可以直接写在主题的 `css/tokens.css` 里（`:root { … }`）；`bottomNav` 的覆盖规则只在主题带 `motion.json` 时激活（站点会在 `<html>` 上加 `data-mcsog-motion="1"`），避免误伤主题自己在 `motion.css` 里写的底栏动画。主题声明了 `motion.json` 后，站点会在 HTML 里输出：
+
+```html
+<html … data-mcsog-motion="1">
+<style data-mcsog-motion="1">:root{--mcsog-ue-dropdown-duration:560ms;…}</style>
+```
+
+`motion.json` 更新后，带 `?v=` 的页面 HTML 缓存键会随文件指纹（修改时间 + 大小）变化，无需手清 shell 缓存；主题自己的 CSS 文件仍是 immutable 长缓存，改 `@keyframes` 所在文件时请清一次 `var/cache/shell-*.html*` 或等缓存过期（本地主题预览无缓存，保存后重导入即可）。
+
+### 10.7 主题包覆盖轻提示 / 磨砂表面
+
+UI 增强开启后，下拉菜单、消息盒、弹窗、选择器表面统一为磨砂玻璃（半透明卡片底 + 背景模糊 + 内圈高光），轻提示完整移植 LiquidGlass-Vue 的 `GlassToaster`（`https://www.shenduzhiyou.com/components/toast`）：
+
+- **外观**：360px 白色磨砂圆角卡片（22px）、20px 线性图标、15px/600 标题 + 14px/70% 说明；深色模式为深色磨砂卡片。
+- **堆叠**：多条提示时只完整显示最新一条（front），更早的收在它后面；最多同时保留 3 条。
+- **展开 / 收纳**：多于一条时点一下提示区（或键盘聚焦）展开整叠，顶部出现「通知」标题与「收起」「清空」按钮；点「收起」、按 Esc 或点外部收回；「清空」逐条播放离场动画后全部移除。
+- **其它行为**：悬停 / 聚焦暂停自动消失倒计时；每条左上角悬停显示圆形关闭钮；可左右 / 上下轻扫滑走；`toast.promise(promise, { loading, success, error })` 把等待态（旋转指示、`aria-busy`）原地切换为成功（✓）或失败（×、`role=alert`），返回原 Promise 的链。
+
+液态玻璃开关只决定底栏是否上 WebGL 液态玻璃，关闭时所有表面是磨砂，动效不变。要换掉这些外观，在主题里放一份 `css/ui-enhance.css`（它排在默认主题的同名文件之后加载），用相同选择器覆盖即可，例如：
+
+```css
+/* theme/MyTheme/css/ui-enhance.css */
+html[data-mcsog-ui-enhance="1"] {
+  --mcsog-ue-frost-bg: color-mix(in srgb, #1a1d24 72%, transparent);
+  --mcsog-ue-frost-ring: rgba(255, 255, 255, 0.18);
+}
+html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster .mcsog-toast {
+  border-radius: 14px;
+  background-color: rgba(20, 22, 28, 0.72);
+  color: #f5f7fb;
+}
+html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster__less,
+html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster__clear {
+  border-radius: 8px;
+}
+```
+
+轻提示动画本身（入场 / 离场 / 等待旋转）仍可用 `motion.json` 的 `toast.*` 覆盖。动效与外观都只影响当前主题，切回 `Default` 即恢复。
+
+---
+
+## 11. 调试
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
@@ -388,13 +541,14 @@ curl -s -H "Cookie: mcsog_theme=MyTheme" https://mcsog.ndpreforged.com/ \
 
 ---
 
-## 11. 检查清单
+## 12. 检查清单
 
 发布一个主题前逐条确认：
 
 - [ ] 文件夹名与 `theme.json` 的 `id` 一致
 - [ ] `name` 和 `description` 七种语言齐全
 - [ ] `tokens.css` 同时有 `:root` 和 `[data-theme="dark"]`
+- [ ] 若带 `motion.json`：字段名、取值类型合法；用到的 `enter` / `leave` / `pop` 关键帧已在主题自己的 CSS 里定义；切回 `Default` 后动效恢复默认
 - [ ] `fonts.css` 用相对路径 `url('../fonts/...')`
 - [ ] 用到的图标在 `icons/hmos.svg` 里都有对应 `symbol`
 - [ ] 在**浅色**和**深色**两种模式下都看过：首页、文档页、下载页、设置页、工具页
