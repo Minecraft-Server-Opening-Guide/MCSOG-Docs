@@ -401,13 +401,15 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 | `dropdown` | 下拉菜单：语言切换、用户菜单、插件菜单、顶栏「更多」菜单及菜单项错峰浮现 | `duration` `0.44s` 展开时长（顶栏更多 `0.34s`、插件菜单 `0.36s`）· `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `offset` `-8px` 收起位移（用户菜单 `-10px`）· `scale` `0.82` 收起缩放 · `itemDuration` `0.2s` 菜单项浮现时长 · `stagger` `22ms` 相邻菜单项延迟 · `enter` `mcsog-ue-menu-in` · `leave` `mcsog-ue-menu-out` · `leaveDuration` `0.2s`（用户菜单 `0.22s`、更多菜单 `0.16s`） |
 | `msgbox` | 顶栏消息盒（信封）展开 / 收起、消息项错峰 | `duration` `0.44s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `leaveDuration` `0.22s`（离场收起 `0.16s`）· `offset` `-10px` · `scale` `0.86` · `itemDuration` `0.2s` · `stagger` `22ms` |
 | `dialog` | 弹窗（模态框）入场 / 退场 | `duration` `0.44s` · `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `leaveDuration` `0.24s` · `enter` `mcsog-ue-dialog-in` · `leave` `mcsog-ue-dialog-out` |
-| `toast` | 轻提示入场 / 离场（包含 `toast.promise` 的 loading → ok / err 切换） | `duration` `0.56s` · `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `leaveDuration` `0.2s` · `enter` `mcsog-ue-toast-in` · `leave` `mcsog-ue-toast-out` |
+| `toast` | 回退用站点手写轻提示（UI 增强关闭 / vendor 加载失败时）的入场 / 离场。UI 增强开启后的轻提示是官方 `GlassToaster`，其到达 / 离场 / 展开由组件自己的 spring / transition 驱动，不走这些 CSS 变量 | `duration` `0.56s` · `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `leaveDuration` `0.2s` · `enter` `mcsog-ue-toast-in` · `leave` `mcsog-ue-toast-out` |
 | `select` | 原生 `<select>` 的可定制选择器下拉（Chrome 等支持 `appearance: base-select` 的浏览器） | `duration` `0.4s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `leaveDuration` `0.2s` · `offset` `-8px` · `scale` `0.92` |
 | `checkbox` | 复选框按下回缩、勾选弹跳 | `duration` `0.34s`（勾选弹跳）· `easing` `cubic-bezier(0.22, 1, 0.36, 1)` · `pressDuration` `0.22s` · `pressEasing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `pressScale` `0.86` · `pop` `mcsog-ue-check-pop` |
-| `switch` | 设置页开关滑块 | `duration` `0.42s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `switch` | 设置页开关滑块的 CSS 过渡（液态玻璃关闭时的原生开关）。液态玻璃开启时改用官方 `GlassSwitch`，其弹性由画布组件的 spring 驱动 | `duration` `0.42s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` |
 | `tabs` | 分段标签的高亮指示条 | `duration` `0.5s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` |
 | `button` | 按钮 / 图标按钮的悬停与按压反馈 | `duration` `0.32s` · `easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` · `pressDuration` `0.1s` · `hoverLift` `1px` · `hoverScale` `1.02`（图标按钮 `1.04`） · `pressScale` `0.95`（图标按钮 `0.9`） |
 | `bottomNav` | 底部导航：原版窄屏进出场动画（UI 增强关闭时）；UI 增强开启且液态玻璃关闭（磨砂底栏）时的滑块 `.bar-glide`、融球 `.bar-goo` 与栏高过渡。WebGL 液态玻璃的透镜 / 融球由组件内部的渲染引擎驱动，不走 CSS 变量 | `duration`（滑块 / 原版进出场）· `easing` · `gooDuration`（融球分离 / 合体，默认 `0.5s` / `0.4s`）· `heightDuration`（栏高 `0.16s`） |
+
+| `glass` | 液态玻璃组件（官方 `GlassToaster` / `GlassTabBar` 及主题可调的光学参数）：toast 的 `tint` / `blur` / `darkBorderAlpha`；其余为折射 / 色散 / 磨砂配比 | `tint` `0.6`（0–1 色罩）· `blur` `10.25`（px，磨砂模糊）· `refraction` `1` · `dispersion` `0.12`（toast 默认按组件用 `0`，此处为统一变量）· `bendDepth` `0.7` · `bendCurve` `12` · `saturation` `1.5` · `frostMix` `0.89` · `frostEdge` `1.15` · `darkBorderAlpha` `0.22`（深色玻璃内缘线透明度，站点把上游 `.79` 降到 `.22`，避免深色堆叠露出亮白细线） |
 
 **取值类型**（不合法会被忽略）：
 
@@ -488,35 +490,52 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 
 `motion.json` 更新后，带 `?v=` 的页面 HTML 缓存键会随文件指纹（修改时间 + 大小）变化，无需手清 shell 缓存；主题自己的 CSS 文件仍是 immutable 长缓存，改 `@keyframes` 所在文件时请清一次 `var/cache/shell-*.html*` 或等缓存过期（本地主题预览无缓存，保存后重导入即可）。
 
-### 10.7 主题包覆盖轻提示 / 磨砂表面
+### 10.7 主题包覆盖液态玻璃组件、下拉表面与设置控件
 
-UI 增强开启后，下拉菜单、消息盒、弹窗、选择器表面统一为磨砂玻璃（半透明卡片底 + 背景模糊 + 内圈高光），轻提示完整移植 LiquidGlass-Vue 的 `GlassToaster`（`https://www.shenduzhiyou.com/components/toast`）：
+**默认行为（UI 增强开启）**
 
-- **外观**：360px 白色磨砂圆角卡片（22px）、20px 线性图标、15px/600 标题 + 14px/70% 说明；深色模式为深色磨砂卡片。
-- **堆叠**：多条提示时只完整显示最新一条（front），更早的收在它后面；最多同时保留 3 条。
-- **展开 / 收纳**：多于一条时点一下提示区（或键盘聚焦）展开整叠，顶部出现「通知」标题与「收起」「清空」按钮；点「收起」、按 Esc 或点外部收回；「清空」逐条播放离场动画后全部移除。
-- **其它行为**：悬停 / 聚焦暂停自动消失倒计时；每条左上角悬停显示圆形关闭钮；可左右 / 上下轻扫滑走；`toast.promise(promise, { loading, success, error })` 把等待态（旋转指示、`aria-busy`）原地切换为成功（✓）或失败（×、`role=alert`），返回原 Promise 的链。
+| 组件 | 液态玻璃开启（`html[data-mcsog-ui-glass="1"]`） | 液态玻璃关闭 |
+|---|---|---|
+| 顶栏下拉菜单（语言 / 主题 / 用户 / 更多 / 插件）与消息盒 | **实色主题卡片底** `var(--mcsog-bg-card)`，不透明、无 `backdrop-filter`；保留 UI 增强的全部展开 / 收起 / 错峰动效 | UI 增强的磨砂底（`--mcsog-ue-frost-bg` + `blur(18px) saturate(1.5)`） |
+| 轻提示（toast） | 官方 LiquidGlass-Vue `GlassToaster`（`https://www.shenduzhiyou.com/components/toast`）：每条的 `GlassLayer` 走 WebGL 折射 / 色散；前导状态图标改用站点 `icon.js` 的 `mcsog-icon` sprite（成功 `check`、失败 `x`、警告 `alert-circle`、信息 `info`；加载态用站点 `.mcsog-toast__spinner`），颜色取状态 token | 同一个官方 `GlassToaster` 的磨砂回落（`blur(10.25px) saturate(1.5)`，不建 WebGL） |
+| 云同步「备份周期」（`.mcsog-cloud-cycles`） | 改为官方横向 `GlassTabs`（`SegmentedControl` + `GlassTravelLens`，同一份 vendor / 同一 `GlassEngine`）；选中项高亮 = `--mcsog-brand-lime`、文字取 `--mcsog-on-lime`（回退 `#1B1B1B`） | 保持站点原按钮组（不改 DOM） |
+| 设置页开关 `.mcsog-settings__switch`（外观 / 插件 / AI / 开发者 / 历史 / 通知 / 云同步 / 插件配置弹窗） | 改为官方 `GlassSwitch`（`@ui-sdk/vue/switch` + 共享控件渲染器），强调色由 `--mcsog-ue-switch-accent` 决定。原按钮留在 DOM 中（`.mcsog-ue-control-original`，隐藏）承担站点状态与 click 入口，属性变化自动同步回玻璃控件 | 保持站点原生开关（CSS 过渡走 `motion.json` 的 `switch.*`） |
+| 滑块 `#mcsog-ue-opacity-range`（底栏透明度）及 `.mcsog-preview__dual`（插件配置两点式范围） | 改为官方 `GlassSlider`（`@ui-sdk/vue/slider` + 透镜画布，默认光学参数 `refraction 37` / `dispersion 0.12` / `rimIntensity 0.55` 等照搬原版），强调色由 `--mcsog-ue-slider-accent` 决定；dual 渲染为上下两条 GlassSlider（下限 / 上限，保留原读数），拖动即回写隐藏原生 input、派发 `input` 并同步读数 | 保持站点控件：`#mcsog-ue-opacity-range` 是主题色定制原生 range（`appearance:none`，6px 轨道 + 主题绿填充 / 圆形滑块），dual 保持原两点式滑块 |
 
-液态玻璃开关只决定底栏是否上 WebGL 液态玻璃，关闭时所有表面是磨砂，动效不变。要换掉这些外观，在主题里放一份 `css/ui-enhance.css`（它排在默认主题的同名文件之后加载），用相同选择器覆盖即可，例如：
+**主题可覆盖的变量与选择器**（写进 `theme/<ID>/css/ui-enhance.css`，它在默认主题同名文件之后加载；也可在 `css/tokens.css` 写同名变量）：
+
+| 变量 / 选择器 | 默认 | 作用 |
+|---|---|---|
+| `--mcsog-ue-switch-accent` | 浅色 `var(--mcsog-brand-link)`；深色 `var(--mcsog-brand-lime)` | `GlassSwitch` 画布的开启轨道强调色、焦点环、无 WebGL 时 CSS 回退色 |
+| `--mcsog-ue-slider-accent` | 浅色 `var(--mcsog-brand-link)`；深色 `var(--mcsog-brand-lime)` | `GlassSlider`（透明度 + 两点式）的已填充段、焦点环、回退色 |
+| `--mcsog-ue-dropdown-solid-bg` | `var(--mcsog-bg-card)` | 液态玻璃开启时下拉菜单 / 消息盒的实色底；可换成主题自己的不透明卡片色 |
+| `--mcsog-ue-glass-tint` `--mcsog-ue-glass-blur` `--mcsog-ue-glass-refraction` `--mcsog-ue-glass-dispersion` `--mcsog-ue-glass-bend-depth` `--mcsog-ue-glass-bend-curve` `--mcsog-ue-glass-saturation` `--mcsog-ue-glass-frost-mix` `--mcsog-ue-glass-frost-edge` `--mcsog-ue-glass-dark-border-alpha` | 对应 `motion.json` 的 `glass.*`（默认 0.6 / 10.25 / 1 / 0 / 0.7 / 12 / 1.5 / 0.89 / 1.15 / 0.22） | 官方 `GlassLayer` / `GlassToaster` 光学参数（toast 的 tint / blur / 深色内缘线实时读取；菜单玻璃层已撤掉） |
+| `--mcsog-ue-frost-bg` `--mcsog-ue-frost-blur` `--mcsog-ue-frost-ring` | 卡片底 64%（深色 70%）/ 18px / 白 50%（深色 14%） | 液态玻璃关闭时的磨砂菜单 / 消息盒（以及 `select` 下拉）表面 |
+| `.mcsog-ue-switch-host` / `.mcsog-ue-slider-host` / `.mcsog-ue-dual-host` / `.mcsog-ue-dual-row` | — | 包裹官方控件的包装元素；主题可在这里改尺寸、间距、对齐（官方控件内部由 vendor 的 canvas + Tailwind 样式决定） |
+| `.mcsog-ue-toast__icon`（及 `--success/--error/--warning/--info/--loading`） | 站点状态 token `--mcsog-state-ok/warn/danger/info`（警告与 `--mcsog-text-1` 相混提高浅色可读性） | toast 前导图标（站点 sprite）的大小 / 颜色；`loading` 内是 `.mcsog-toast__spinner` |
+| `.mcsog-ue-cloud-tabs` / `.mcsog-ue-cloud-tabs__highlight` | 外壳 `--mcsog-bg-sunk` + `--mcsog-line-2` 内描边；高亮 `--mcsog-brand-lime` | 云同步备份周期的官方 `GlassTabs` 外观；选中文字 `--mcsog-on-lime`（回退 `#1B1B1B`） |
+| `motion.json` `glass.*` | 见 §10.3 | 写入 `:root` 的 `--mcsog-ue-glass-*`（`tint` `blur` `refraction` `dispersion` `bendDepth` `bendCurve` `saturation` `frostMix` `frostEdge` `darkBorderAlpha`），`Theme::motionStyle()` 输出 |
+
+示例：把开关 / 滑块的强调色换成品红、下拉实色卡片改深蓝灰、并压低深色 toast 边缘线：
 
 ```css
 /* theme/MyTheme/css/ui-enhance.css */
 html[data-mcsog-ui-enhance="1"] {
-  --mcsog-ue-frost-bg: color-mix(in srgb, #1a1d24 72%, transparent);
-  --mcsog-ue-frost-ring: rgba(255, 255, 255, 0.18);
+  --mcsog-ue-switch-accent: #e83e8c;
+  --mcsog-ue-slider-accent: #e83e8c;
+  --mcsog-ue-dropdown-solid-bg: #1b2230;
+  --mcsog-ue-glass-dark-border-alpha: 0.16;
 }
-html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster .mcsog-toast {
-  border-radius: 14px;
-  background-color: rgba(20, 22, 28, 0.72);
-  color: #f5f7fb;
-}
-html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster__less,
-html[data-mcsog-ui-enhance="1"] .mcsog-ue-toaster__clear {
-  border-radius: 8px;
-}
+/* 包装层尺寸也可按主题调整 */
+html[data-mcsog-ui-enhance="1"] .mcsog-ue-switch-host { margin-inline-start: 2px; }
+html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 ```
 
-轻提示动画本身（入场 / 离场 / 等待旋转）仍可用 `motion.json` 的 `toast.*` 覆盖。动效与外观都只影响当前主题，切回 `Default` 即恢复。
+说明：
+- 主题切回 `Default` 后，上述变量与包装层都恢复默认；官方组件内部颜色（例如滑块白色透镜、`GlassSwitch` 的玻璃轨道）来自 vendor 内自带的亮 / 暗 token，`color` 由上面的强调色变量注入，**只替换主题色、不改变原版光学参数**。
+- 设置页开关 / 滑块只在 `html[data-mcsog-ui-enhance="1"][data-mcsog-ui-glass="1"]` 同时成立时被替换；液态玻璃关闭会销毁所有 `GlassSwitch` / `GlassSlider` 并还原站点原生控件；UI 增强关闭时连 `glass-controls.js` 都不会加载，站点 0 改动。
+- 旧的 `motion.json` `toast.*` / `switch.*` 仍用于 UI 增强关闭时的手写回退 / 原生开关过渡，不再驱动官方 `GlassToaster` / `GlassSwitch`。
+- 轻提示外观覆盖：现在原生 `#mcsog-lg-toast-host` 内是官方组件，主题可用 CSS 变量 `--mcsog-ue-glass-*` 或针对 `#mcsog-lg-toast-host [data-slot="toast"]` 的 CSS 覆盖；`ui-enhance.css` 的 `.mcsog-ue-toast__icon*` 控制图标颜色大小。
 
 ---
 
