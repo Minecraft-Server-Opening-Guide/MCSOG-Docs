@@ -540,6 +540,34 @@ Notes:
 
 ---
 
+### 10.8 Turning off the built-in motion and using your own (off)
+
+If a theme wants to opt out of the UI-enhance motion for a part entirely and use its own animation, set `"off": true` inside that part:
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "button": { "off": true },
+    "dropdown": { "off": true }
+  }
+}
+```
+
+`off` works for every motion part (`dropdown`, `msgbox`, `dialog`, `toast`, `select`, `checkbox`, `switch`, `tabs`, `button`, `bottomNav`); `glass` holds optical parameters of the liquid glass rather than motion, so `off` there is ignored. For a part marked `off`, the site writes all of that part's motion variables as "no motion" values — durations `0s`, easing `linear`, offsets `0px`, scales `1`, keyframes `none` — so the built-in transition / keyframe animations no longer play; `off` wins over any other fields in the same part.
+
+For the `button` part (hover / press feedback on `.mcsog-btn`, `.mcsog-icon-btn`, `.mcsog-locale-switch__toggle`, `.mcsog-user-menu__trigger`) the site additionally emits `data-mcsog-motion-off="button"` on `<html>`; the button rules in the enhance stylesheet are gated with `:not([data-mcsog-motion-off~="button"])` and no longer match at all, so a theme can write its own button animation without competing with the built-in rules:
+
+```css
+/* theme/MyTheme/css/motion.css */
+.mcsog-btn:active { transform: scale(0.86) rotate(-1deg); }
+.mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
+```
+
+Rules for the other parts (`dropdown`, `dialog`, …) still match but only produce identity values (`transform: scale(1)`, durations 0); to override them from your theme stylesheet, use a selector with the same or higher specificity as the enhance rule, e.g. `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`.
+
+Locally imported themes (Developer options → Local theme packages) support `off` in the browser preview as well; switching back to `Default` or removing `off` restores the built-in motion immediately.
+
 ## 11. Troubleshooting
 
 | Symptom | Cause | Fix |

@@ -539,6 +539,34 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 
 ---
 
+### 10.8 إيقاف الحركة المدمجة واستخدام حركتك الخاصة (off)
+
+إذا أرادت السمة أن تتخلى **تمامًا** عن حركة تحسينات الواجهة لجزء معيّن وتستخدم حركتها الخاصة، فاكتب `"off": true` داخل ذلك الجزء:
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "button": { "off": true },
+    "dropdown": { "off": true }
+  }
+}
+```
+
+يعمل `off` على جميع أجزاء الحركة (`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`)، أما `glass` فهي معلمات بصرية للزجاج السائل وليست حركة، لذلك يُتجاهل `off` فيها. في الجزء المعلَّم بـ `off` يكتب الموقع جميع متغيرات الحركة الخاصة به بقيم «بلا حركة» — المدد `0s`، والتخفيف `linear`، والإزاحة `0px`، والتحجيم `1`، والإطارات المفتاحية `none` — فلا تعمل انتقالات أو حركات الإطارات المفتاحية المدمجة؛ و`off` له الأولوية على أي حقول أخرى في الجزء نفسه.
+
+أما الجزء `button` (تغذية الاستجابة عند التمرير/الضغط لكل من `.mcsog-btn` و`.mcsog-icon-btn` و`.mcsog-locale-switch__toggle` و`.mcsog-user-menu__trigger`) فيضيف الموقع أيضًا `data-mcsog-motion-off="button"` على `<html>`، وتُقيَّد قواعد button في ورقة أنماط التحسين بـ `:not([data-mcsog-motion-off~="button"])` فلا تنطبق **إطلاقًا**، ويمكن للسمة كتابة حركة أزرارها بحرية دون منافسة الأولوية:
+
+```css
+/* theme/MyTheme/css/motion.css */
+.mcsog-btn:active { transform: scale(0.86) rotate(-1deg); }
+.mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
+```
+
+قواعد الأجزاء الأخرى (`dropdown` `dialog` …) ما زالت تنطبق لكنها تعطي قيمًا محايدة فقط (`transform: scale(1)` ومدد 0)؛ لتجاوزها من ورقة أنماط السمة استخدم مُحدِّدًا بنفس أولوية قاعدة التحسين أو أعلى، مثل `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`.
+
+تدعم السمات المستوردة محليًا (خيارات المطور → حزم السمات المحلية) خاصية `off` في المعاينة داخل المتصفح أيضًا، وعند الرجوع إلى `Default` أو حذف `off` تعود الحركة المدمجة فورًا.
+
 ## 11. التصحيح
 
 | العرض | السبب | المعالجة |

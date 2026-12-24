@@ -539,6 +539,34 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 
 ---
 
+### 10.8 組み込みの動きを止めて自前のアニメーションを使う（off）
+
+テーマが UI エンハンスの動きを部分的に**まったく使わず**、独自のアニメーションに差し替えたい場合は、その部分に `"off": true` を書きます：
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "button": { "off": true },
+    "dropdown": { "off": true }
+  }
+}
+```
+
+`off` はすべてのモーション部分に効きます（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）。`glass` はリキッドグラスの光学パラメータでありモーションではないため、`off` は無視されます。`off` を付けた部分では、サイトがその部分のモーション変数をすべて「動きなし」の値（時間 `0s`、イージング `linear`、移動量 `0px`、スケール `1`、キーフレーム `none`）に書き換えるので、組み込みのトランジション / キーフレームアニメーションは再生されません。同じ部分に他のフィールドを書いても `off` が優先されます。
+
+`button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` のホバー / 押下フィードバック）では、上記の無効値に加えて `<html>` に `data-mcsog-motion-off="button"` を出力し、エンハンス用スタイルシートの button ルールを `:not([data-mcsog-motion-off~="button"])` で門付けして**完全に一致しなく**します。テーマは組み込みルールと優先順位を争わずに、自前のボタンアニメーションを書けます：
+
+```css
+/* theme/MyTheme/css/motion.css */
+.mcsog-btn:active { transform: scale(0.86) rotate(-1deg); }
+.mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
+```
+
+その他の部分（`dropdown` `dialog` など）のルールは一致しますが、恒等値（`transform: scale(1)`、時間 0）になるだけです。テーマ側で上書きする場合は、エンハンスのルールと同じかより高い優先順位のセレクタを使ってください。例：`html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`。
+
+ローカルにインポートしたテーマ（開発者オプション → ローカルテーマパッケージ）のブラウザプレビューでも `off` は有効です。`Default` に戻すか `off` を消すと、組み込みの動きがすぐ復元されます。
+
 ## 11. デバッグ
 
 | 現象 | 原因 | 対処 |

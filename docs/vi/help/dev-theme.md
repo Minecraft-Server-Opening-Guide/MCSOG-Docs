@@ -539,6 +539,34 @@ Ghi chú:
 
 ---
 
+### 10.8 Tắt chuyển động dựng sẵn và dùng animation của riêng bạn (off)
+
+Nếu giao diện muốn **bỏ hẳn** chuyển động của phần UI enhance cho một bộ phận và dùng animation của riêng mình, hãy viết `"off": true` trong bộ phận đó:
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "button": { "off": true },
+    "dropdown": { "off": true }
+  }
+}
+```
+
+`off` áp dụng cho mọi bộ phận chuyển động (`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`); `glass` là tham số quang học của kính lỏng chứ không phải chuyển động nên `off` ở đó bị bỏ qua. Với bộ phận được đánh dấu `off`, trang ghi toàn bộ biến chuyển động của bộ phận đó thành giá trị "không chuyển động" — thời lượng `0s`, easing `linear`, độ lệch `0px`, tỉ lệ `1`, keyframe `none` — nên các transition / keyframe dựng sẵn không còn chạy; `off` được ưu tiên hơn mọi trường khác trong cùng bộ phận.
+
+Riêng bộ phận `button` (phản hồi hover / nhấn của `.mcsog-btn`, `.mcsog-icon-btn`, `.mcsog-locale-switch__toggle`, `.mcsog-user-menu__trigger`), ngoài các giá trị trung tính trên, trang còn ghi `data-mcsog-motion-off="button"` lên `<html>`; các quy tắc button trong bảng kiểu enhance được giới hạn bằng `:not([data-mcsog-motion-off~="button"])` nên **không còn khớp nữa**, và giao diện có thể tự viết animation nút của mình mà không phải cạnh tranh độ ưu tiên:
+
+```css
+/* theme/MyTheme/css/motion.css */
+.mcsog-btn:active { transform: scale(0.86) rotate(-1deg); }
+.mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
+```
+
+Các quy tắc của bộ phận khác (`dropdown` `dialog` …) vẫn khớp nhưng chỉ cho giá trị trung tính (`transform: scale(1)`, thời lượng 0); để ghi đè chúng trong bảng kiểu của giao diện, hãy dùng bộ chọn có độ ưu tiên ngang hoặc cao hơn quy tắc enhance, ví dụ `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`.
+
+Giao diện nhập cục bộ (Tùy chọn nhà phát triển → Gói giao diện cục bộ) cũng hỗ trợ `off` khi xem trước trong trình duyệt; quay lại `Default` hoặc xoá `off` sẽ khôi phục chuyển động dựng sẵn ngay lập tức.
+
 ## 11. Gỡ lỗi
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |

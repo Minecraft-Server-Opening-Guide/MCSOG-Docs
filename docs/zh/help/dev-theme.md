@@ -539,6 +539,34 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 
 ---
 
+### 10.8 屏蔽内置动效并使用自己的动画（off）
+
+如果主题想**完全不用**某一部分的 UI 增强动效、改用自己写的动画，就在该部分里写 `"off": true`：
+
+```json
+{
+  "version": 1,
+  "parts": {
+    "button": { "off": true },
+    "dropdown": { "off": true }
+  }
+}
+```
+
+`off` 对全部动效部分生效（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）；`glass` 是液态玻璃的光学参数、不是动效，写 `off` 会被忽略。被标为 `off` 的部分，站点把该部分的动效变量一次性写成「无动效」值——时长 `0s`、缓动 `linear`、位移 `0px`、缩放 `1`、关键帧 `none`——内置的过渡 / 关键帧动画不再播放；同一部分里同时写了其它字段时，`off` 优先。
+
+`button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` 的悬停 / 按压反馈）除了上述中性值，站点还会在 `<html>` 上输出 `data-mcsog-motion-off="button"`，增强样式表里 button 的规则用 `:not([data-mcsog-motion-off~="button"])` 门控、**完全不再命中**，所以主题可以随便写自己的按钮动画，不必和增强规则比优先级：
+
+```css
+/* theme/MyTheme/css/motion.css */
+.mcsog-btn:active { transform: scale(0.86) rotate(-1deg); }
+.mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
+```
+
+其它部分（`dropdown` `dialog` 等）的规则仍会命中但只给出恒等值（`transform: scale(1)` 等、时长为 0），主题要在自己的样式表里覆盖它们时，选择器请写成与增强规则相同或更高的优先级，例如 `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`。
+
+本地导入的主题（开发者选项 → 本地主题包）在浏览器里预览时同样支持 `off`，切回 `Default` 或删除 `off` 后内置动效立即恢复。
+
 ## 11. 调试
 
 | 现象 | 原因 | 处理 |
