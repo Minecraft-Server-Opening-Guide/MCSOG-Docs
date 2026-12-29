@@ -6,7 +6,7 @@ level: 3
 order: 15
 minutes: 16
 tags: [spark, profiler, tps, mspt, performance, diagnostics, lag, java]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -31,6 +31,10 @@ spark is a performance profiler, described officially as a profiler for Minecraf
 | Health Reporting | What do TPS, CPU, memory, and disk look like over time? |
 
 It is also a website. spark.lucko.me is both the project homepage and the online report viewer. After you take a sample in game, the data is uploaded and you are given a link; open it in a browser to explore the call tree, flame graph, and so on.
+
+:::note
+Can't read the English spark report? Try this site's Chinese spark report viewer: [View spark report](https://mcsog.ndpreforged.com/tools/spark)
+:::
 
 A few things worth understanding up front:
 

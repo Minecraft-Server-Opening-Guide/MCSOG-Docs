@@ -6,13 +6,17 @@ level: 2
 order: 3
 minutes: 18
 tags: [java, errors, crash, troubleshooting, plugins, logs, incompatibility]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
 This article is about **how to read an error and how to pin down an incompatibility**. It does not try to catalogue every possible exception. Instead it gives you an order of operations: first decide whether a plugin merely threw an exception while the server kept running, or whether the server actually died; then follow the stack trace to the root cause; then confirm it with a minimal test server.
 
 Incompatibility is the most time-consuming class of failure on a Java Edition server, because it often gives you **no clear message at all**, or points at a class name that has nothing to do with the real problem. Wherever this article is not certain, it says "follow the official documentation" instead of inventing a plausible-sounding explanation.
+
+:::note
+AI-powered log diagnostics: [Log diagnostics](https://mcsog.ndpreforged.com/tools/crash)
+:::
 
 ## 1. How to Read an Error
 

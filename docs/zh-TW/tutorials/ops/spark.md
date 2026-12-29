@@ -6,7 +6,7 @@ level: 3
 order: 15
 minutes: 16
 tags: [spark, profiler, tps, mspt, lag, diagnostics, paper, performance]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -31,6 +31,10 @@ spark 是一個效能分析工具（profiler），官方把它定位為"面向 M
 | Health Reporting（健康度報告） | TPS、CPU、記憶體、磁碟的長期狀態如何？ |
 
 它同時是一個網站：spark.lucko.me 既是官網，也是線上的報告檢視器（viewer）。你在遊戲裡跑完一次取樣，資料會上傳，然後給你一個連結，用瀏覽器開啟就能看呼叫樹、火焰圖等。
+
+:::note
+看不懂英文的 Spark 報告？快試試本站的中文 Spark 報告檢視器 [Spark 報告檢視](https://mcsog.ndpreforged.com/tools/spark)
+:::
 
 幾點需要先建立的認知：
 

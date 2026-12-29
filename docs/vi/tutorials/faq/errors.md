@@ -6,13 +6,17 @@ level: 2
 order: 3
 minutes: 18
 tags: [java, errors, crash, troubleshooting, plugins, logs, compatibility]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
 Bài này nói về **đọc báo lỗi thế nào, định vị không tương thích thế nào**. Nó không nhằm liệt kê hết mọi ngoại lệ, mà đưa cho bạn một thứ tự phán đoán: trước tiên phân biệt "plugin ném ngoại lệ nhưng máy chủ còn sống" với "máy chủ sập luôn", rồi đi theo stack tìm nguyên nhân gốc, cuối cùng dùng kiểm tra tối giản để xác nhận.
 
 Không tương thích là loại sự cố tốn thời gian nhất trong máy chủ Java Edition, vì nó thường **không đưa ra gợi ý rõ ràng**, hoặc tên lớp nó đưa ra chẳng liên quan gì đến nguyên nhân thật. Chỗ nào bài này không chắc, đều sẽ ghi "lấy tài liệu chính thức làm chuẩn", chứ không bịa ra một cách giải thích trông có lý.
+
+:::note
+Công cụ chẩn đoán log ứng dụng AI: [Chẩn đoán log](https://mcsog.ndpreforged.com/tools/crash)
+:::
 
 ## 1. Đọc một bản báo lỗi thế nào
 

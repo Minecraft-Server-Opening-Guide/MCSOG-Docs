@@ -6,13 +6,17 @@ level: 2
 order: 3
 minutes: 18
 tags: [java, errors, crash, troubleshooting, plugins, logs, compatibility]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
 這一篇講的是**報錯怎麼讀、不相容怎麼定位**。它不打算窮舉所有異常，而是給你一套判斷順序：先分清「插件拋了個異常但服務端還活著」和「服務端直接崩了」，再順著堆疊找到根因，最後用最小化測試確認。
 
 不相容是 Java 版服務端裡最費時間的一類故障，因為它經常**不給明確提示**，或者給出的類名和真正的原因毫無關係。凡是本文沒有把握的地方，都會寫「以官方文件為準」，而不是編一個看起來合理的解釋。
+
+:::note
+AI 賦能的日誌診斷工具 [日誌診斷](https://mcsog.ndpreforged.com/tools/crash)
+:::
 
 ## 1. 怎麼讀一份報錯
 

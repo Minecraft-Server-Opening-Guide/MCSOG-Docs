@@ -553,7 +553,7 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 }
 ```
 
-`off` 对全部动效部分生效（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）；`glass` 是液态玻璃的光学参数、不是动效，写 `off` 会被忽略。被标为 `off` 的部分，站点把该部分的动效变量一次性写成「无动效」值——时长 `0s`、缓动 `linear`、位移 `0px`、缩放 `1`、关键帧 `none`——内置的过渡 / 关键帧动画不再播放；同一部分里同时写了其它字段时，`off` 优先。
+`off` 对全部动效部分生效（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）；`glass` 写 `"off": true` 表示**该主题屏蔽液态玻璃**：站点不再启用 WebGL 液态玻璃（底栏、toast、开关 / 滑块、GlassTabs 等全部回落为 CSS 磨砂样式，`<html>` 会带上 `data-mcsog-motion-off="glass"`）；不带 `off` 时 `glass.*` 仍是液态玻璃的光学参数。被标为 `off` 的部分，站点把该部分的动效变量一次性写成「无动效」值——时长 `0s`、缓动 `linear`、位移 `0px`、缩放 `1`、关键帧 `none`——内置的过渡 / 关键帧动画不再播放；同一部分里同时写了其它字段时，`off` 优先。
 
 `button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` 的悬停 / 按压反馈）除了上述中性值，站点还会在 `<html>` 上输出 `data-mcsog-motion-off="button"`，增强样式表里 button 的规则用 `:not([data-mcsog-motion-off~="button"])` 门控、**完全不再命中**，所以主题可以随便写自己的按钮动画，不必和增强规则比优先级：
 

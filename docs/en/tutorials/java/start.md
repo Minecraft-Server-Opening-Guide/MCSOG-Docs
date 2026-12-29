@@ -7,7 +7,7 @@ order: 5
 minutes: 14
 mc: ["26.1+", "1.21.x", "1.20.4", "1.18.2", "1.16.5"]
 tags: [java, startup-script, bat, sh, eula, auto-restart, wildcards]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -15,6 +15,10 @@ The prerequisites are all in place: **Java is installed, the port is open, the d
 
 :::note New Forge and NeoForge can skip this guide
 Once installed with the official **installer**, new versions of **Forge** and **NeoForge** **generate a startup script automatically** in the server directory (`run.bat` / `run.sh`). If you use them, just run that script — there is no need to write a startup script by hand.
+:::
+
+:::note
+Too lazy to write the launch command by hand? Give it your Java version and server core name, and the tool generates it in one click: [Launch command generator](https://mcsog.ndpreforged.com/tools/launcher)
 :::
 
 ## 1. Writing a Startup Script

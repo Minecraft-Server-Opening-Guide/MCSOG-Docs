@@ -6,7 +6,7 @@ level: 3
 order: 15
 minutes: 16
 tags: [spark, profiler, tps, mspt, lag, diagnostics, paper, performance]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -31,6 +31,10 @@ spark là một công cụ phân tích hiệu năng (profiler), tài liệu chí
 | Health Reporting (báo cáo sức khỏe) | TPS, CPU, bộ nhớ, đĩa ở trạng thái dài hạn thế nào? |
 
 Đồng thời nó là một website: spark.lucko.me vừa là trang chính thức, vừa là trình xem báo cáo trực tuyến (viewer). Bạn chạy xong một lần lấy mẫu trong game, dữ liệu sẽ được tải lên, rồi nó cho bạn một liên kết, mở bằng trình duyệt là xem được cây gọi, biểu đồ lửa, v.v.
+
+:::note
+Đọc báo cáo Spark tiếng Anh không nổi? Hãy thử trình xem báo cáo Spark tiếng Trung của trang này: [Xem báo cáo Spark](https://mcsog.ndpreforged.com/tools/spark)
+:::
 
 Mấy nhận thức cần dựng trước:
 

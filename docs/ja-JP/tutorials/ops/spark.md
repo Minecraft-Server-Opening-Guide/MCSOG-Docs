@@ -6,7 +6,7 @@ level: 3
 order: 15
 minutes: 16
 tags: [spark, profiler, tps, mspt, lag, diagnostics, paper, performance]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -31,6 +31,10 @@ spark は性能分析ツール（profiler）で、公式は「Minecraft のク�
 | Health Reporting（健全性レポート） | TPS、CPU、メモリ、ディスクの長期的な状態はどうか？ |
 
 同時に Web サイトでもあります。spark.lucko.me は公式サイトであり、オンラインのレポートビューア（viewer）でもあります。ゲーム内でサンプリングを 1 回走らせるとデータがアップロードされ、リンクが返ってきます。ブラウザで開けばコールツリーやフレイムグラフが見られます。
+
+:::note
+英語の Spark レポートが読みにくい？ 当サイトの中国語 Spark レポートビューアを試してみてください [Spark レポートを見る](https://mcsog.ndpreforged.com/tools/spark)
+:::
 
 まず持っておくべき認識がいくつかあります。
 

@@ -553,7 +553,7 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 }
 ```
 
-`off` はすべてのモーション部分に効きます（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）。`glass` はリキッドグラスの光学パラメータでありモーションではないため、`off` は無視されます。`off` を付けた部分では、サイトがその部分のモーション変数をすべて「動きなし」の値（時間 `0s`、イージング `linear`、移動量 `0px`、スケール `1`、キーフレーム `none`）に書き換えるので、組み込みのトランジション / キーフレームアニメーションは再生されません。同じ部分に他のフィールドを書いても `off` が優先されます。
+`off` はすべてのモーション部分に効きます（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）。`glass` に `"off": true` を書くと**そのテーマではリキッドグラスを無効化**します（WebGL のリキッドグラスを有効にせず、ボトムバー・toast・スイッチ / スライダー・GlassTabs はすべて CSS の磨りガラス表示にフォールバックし、`<html>` に `data-mcsog-motion-off="glass"` が付きます）。`off` がなければ `glass.*` は従来どおりリキッドグラスの光学パラメータです。`off` を付けた部分では、サイトがその部分のモーション変数をすべて「動きなし」の値（時間 `0s`、イージング `linear`、移動量 `0px`、スケール `1`、キーフレーム `none`）に書き換えるので、組み込みのトランジション / キーフレームアニメーションは再生されません。同じ部分に他のフィールドを書いても `off` が優先されます。
 
 `button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` のホバー / 押下フィードバック）では、上記の無効値に加えて `<html>` に `data-mcsog-motion-off="button"` を出力し、エンハンス用スタイルシートの button ルールを `:not([data-mcsog-motion-off~="button"])` で門付けして**完全に一致しなく**します。テーマは組み込みルールと優先順位を争わずに、自前のボタンアニメーションを書けます：
 

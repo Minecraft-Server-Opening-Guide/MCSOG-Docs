@@ -7,7 +7,7 @@ order: 5
 minutes: 14
 mc: ["26.1+", "1.21.x", "1.20.4", "1.18.2", "1.16.5"]
 tags: [java, script khởi động, bat, sh, eula, tự động khởi động lại, ký tự đại diện]
-updated: 2026-10-04
+updated: 2026-12-29
 draft: false
 ---
 
@@ -15,6 +15,10 @@ draft: false
 
 :::note Forge và NeoForge phiên bản mới có thể bỏ qua bài này
 **Forge** và **NeoForge** phiên bản mới sau khi cài bằng **trình cài đặt** chính thức sẽ **tự sinh script khởi động** trong thư mục máy chủ (`run.bat` / `run.sh`). Nếu dùng chúng thì chạy thẳng script đó, không cần tự viết script khởi động.
+:::
+
+:::note
+Lười viết lệnh khởi động bằng tay? Cung cấp phiên bản Java và tên lõi máy chủ, công cụ tạo ngay một cú nhấp: [Công cụ tạo lệnh khởi động](https://mcsog.ndpreforged.com/tools/launcher)
 :::
 
 ## Một, viết script khởi động
