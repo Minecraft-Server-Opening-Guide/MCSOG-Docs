@@ -8,11 +8,15 @@ order: 5
 mc: ["26.1+", 1.21.x, 1.20.4, 1.18.2, 1.16.5]
 tags: [java, 启动脚本, bat, sh, eula, 自动重启, 通配符]
 draft: false
-updated: 2026-11-28
+updated: 2026-12-29
 ---
 
 :::note 新版 Forge 与 NeoForge 可以跳过这一篇
 新版 **Forge** 与 **NeoForge** 用官方**安装器**安装后，会在服务端目录**自动生成启动脚本**（`run.bat` / `run.sh`）。用它们的话直接运行那个脚本即可，不需要手写启动脚本。
+:::
+
+:::note
+懒得手写启动命令？提供java版本，服务器核心名，工具一键生成[启动指令生成工具](https://mcsog.ndpreforged.com/tools/launcher)
 :::
 
 ## 一、编写启动脚本
