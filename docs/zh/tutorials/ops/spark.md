@@ -3,11 +3,11 @@ title: 用 spark 分析服务器性能
 slug: spark
 cat: ops
 level: 3
-order: 15
 minutes: 16
+order: 15
 tags: [spark, profiler, tps, mspt, lag, diagnostics, paper, performance]
-updated: 2026-10-04
 draft: false
+updated: 2026-12-29
 ---
 
 服务器"卡"是一个现象，不是一个原因。玩家说卡，可能是某个插件占满了主线程、可能是实体太多、可能是玩家在跑图导致区块实时生成，也可能是宿主机 CPU 被限流或超售。**spark 的价值在于把"卡"从一种感受变成一份可以指着看的证据**：哪条调用路径、哪个插件、占了多少百分比。
@@ -31,6 +31,10 @@ spark 是一个性能分析工具（profiler），官方把它定位为"面向 M
 | Health Reporting（健康度报告） | TPS、CPU、内存、磁盘的长期状态如何？ |
 
 它同时是一个网站：spark.lucko.me 既是官网，也是在线的报告查看器（viewer）。你在游戏里跑完一次采样，数据会上传，然后给你一个链接，用浏览器打开就能看调用树、火焰图等。
+
+:::note
+看不懂英文的Spark报告？快试试本站的中文Spark报告查看器 [Spark报告查看](https://mcsog.ndpreforged.com/tools/spark)
+:::
 
 几点需要先建立的认知：
 
