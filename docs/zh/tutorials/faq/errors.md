@@ -3,16 +3,20 @@ title: Java 版常见报错与崩溃排查
 slug: errors
 cat: faq
 level: 2
-order: 3
 minutes: 18
+order: 3
 tags: [java, errors, crash, troubleshooting, plugins, logs, compatibility]
-updated: 2026-10-04
 draft: false
+updated: 2026-12-29
 ---
 
 这一篇讲的是**报错怎么读、不兼容怎么定位**。它不打算穷举所有异常，而是给你一套判断顺序：先分清「插件抛了个异常但服务端还活着」和「服务端直接崩了」，再顺着堆栈找到根因，最后用最小化测试确认。
 
 不兼容是 Java 版服务端里最费时间的一类故障，因为它经常**不给明确提示**，或者给出的类名和真正的原因毫无关系。凡是本文没有把握的地方，都会写「以官方文档为准」，而不是编一个看起来合理的解释。
+
+:::note
+AI赋能的日志诊断工具 [日志诊断](https://mcsog.ndpreforged.com/tools/crash)
+:::
 
 ## 1. 怎么读一份报错
 
