@@ -90,7 +90,7 @@ An oversized `-Xmx` for MC has two side effects: ① individual GC pauses get lo
 
 1. **Pick an operating system**: see [Choosing an Operating System](/tutorials/java/os) — Linux is preferable for long-term hosting, while Windows is good enough for playing locally with people you know
 2. **Set up the environment**: see [Environment Setup (Windows and Linux)](/tutorials/java/environment) — install the right Java, open the port, create the directories
-3. **Pick a core**: see [Server Core Comparison](/wiki/compare#mcsog-h-Core%20comparison) — for a first server, Paper is usually the obvious choice
+3. **Pick a core**: see [Server Core Comparison](/wiki/compare#core-comparison) — for a first server, Paper is usually the obvious choice
 
 :::note Summary
 The EULA is accepted, **single-core clock speed outranks core count and memory**, and the SSD and upload bandwidth are up to scratch — meet those three and the machine will host a stable server.

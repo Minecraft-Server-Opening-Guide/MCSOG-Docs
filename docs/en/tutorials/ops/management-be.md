@@ -81,4 +81,4 @@ This point is identical to Java Edition and **worse** for Bedrock:
 
 ## Next Step
 
-For the technical side: [BE] FAQ · [JAVA] Operations & Management · [Server Core Comparison](/wiki/compare#mcsog-h-Core%20comparison)
+For the technical side: [BE] FAQ · [JAVA] Operations & Management · [Server Core Comparison](/wiki/compare#core-comparison)

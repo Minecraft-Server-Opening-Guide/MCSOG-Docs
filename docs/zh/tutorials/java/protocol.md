@@ -86,7 +86,7 @@ Java 版服务端启动时必须同意 [Minecraft 最终用户许可协议（EUL
 
 1. **选操作系统**：见 [操作系统选择](/tutorials/java/os)——长期开服优先 Linux，本地和熟人玩 Windows 也够用
 2. **装环境**：见 [环境准备（Windows 与 Linux）](/tutorials/java/environment)——装对 Java、放行端口、建好目录
-3. **选核心**：见 [服务端核心对比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)——第一次开服通常直接选 Paper
+3. **选核心**：见 [服务端核心对比](/wiki/compare#核心对照)——第一次开服通常直接选 Paper
 :::note 小结
 协议同意到位、**单核频率优先于核心数与内存**、SSD 与上行带宽达标——满足这三点，这台机器就能稳定开服。
 :::

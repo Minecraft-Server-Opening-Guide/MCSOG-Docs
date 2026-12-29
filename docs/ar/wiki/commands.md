@@ -294,7 +294,7 @@ plugins
 
 ## الخطوة التالية
 
-- الإعداد والضبط بعد الأوامر: راجع [إعداد الخادم](/tutorials/java/config) و[مقارنة نوى الخوادم](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- الإعداد والضبط بعد الأوامر: راجع [إعداد الخادم](/tutorials/java/config) و[مقارنة نوى الخوادم](/wiki/compare#مقارنة-النوى)
 - التشغيل الآلي بـ MCDR: راجع [مدير الخادم MCDR](/tutorials/java/mcdr)
 - كيف تقرأ بيانات أوامر الأداء: راجع [تحليل أداء الخادم بـ spark](/tutorials/ops/spark)
 

@@ -66,4 +66,4 @@ draft: false
 | 安卓玩家說很卡 | 某版本起安卓端存在嚴重卡頓，社群長期無解 | [協議版本與版本選擇](/tutorials/bedrock/protocol) |
 | 玩家說光影用不了 | 1.18.30 起客戶端實裝**渲染龍**，傳統光影不可用 | [協議版本與版本選擇](/tutorials/bedrock/protocol) |
 
-> Java 版相關見 [[JAVA] 常見問題](/tutorials/faq/faq-java)；完整的核心對照見 [服務端核心對比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)。
+> Java 版相關見 [[JAVA] 常見問題](/tutorials/faq/faq-java)；完整的核心對照見 [服務端核心對比](/wiki/compare#核心對照)。

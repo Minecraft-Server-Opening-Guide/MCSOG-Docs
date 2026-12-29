@@ -19,7 +19,7 @@ draft: false
 | **PowerNukkitX（PNX）** | Java | 原生 | Nukkit 的现代继承者，**多核优化** |
 | **PocketMine-MP（PMMP）** | PHP | 原生 | 插件生态庞大，用 PHP 写 |
 
-> 完整的逐项对照（性能、插件、生态、适用场景）见 **[服务端核心对比](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94)** 的「基岩版核心对比」一节。
+> 完整的逐项对照（性能、插件、生态、适用场景）见 **[服务端核心对比](/wiki/compare#基岩版核心对比)** 的「基岩版核心对比」一节。
 
 ## 一、BDS（官方）
 

@@ -294,7 +294,7 @@ plugins
 
 ## 次のステップ
 
-- コマンドのあとの設定と調整：[サーバーの設定](/tutorials/java/config) と [サーバーコア比較](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- コマンドのあとの設定と調整：[サーバーの設定](/tutorials/java/config) と [サーバーコア比較](/wiki/compare#コアの対照)
 - MCDR による自動運用：[MCDR サーバーマネージャー](/tutorials/java/mcdr)
 - 性能系コマンドの数値の読み方：[spark でサーバーのパフォーマンスを分析する](/tutorials/ops/spark)
 

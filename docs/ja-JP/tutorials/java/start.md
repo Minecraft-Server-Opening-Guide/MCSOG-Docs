@@ -187,4 +187,4 @@ done
 - **まずディレクトリを理解する**：[サーバーの構成](/tutorials/java/structure)——どのファイルを触ってよく、何をバックアップするか
 - **次に設定を変える**：[サーバーの設定](/tutorials/java/config)——正規アカウント認証、難易度、描画距離はすべてここ
 - **他の人も接続できるようにする**：[外部から接続できる環境へのデプロイ](/tutorials/java/deploy)
-- **コアを替える／比較する**：[サーバーの選択](/tutorials/java/core) と [サーバーコア比較](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- **コアを替える／比較する**：[サーバーの選択](/tutorials/java/core) と [サーバーコア比較](/wiki/compare#コアの対照)

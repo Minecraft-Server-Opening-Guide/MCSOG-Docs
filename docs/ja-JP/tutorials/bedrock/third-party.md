@@ -83,7 +83,7 @@ Java 版と同じく、統合版にも**プロキシ**があります：自分�
 
 ## 次のステップ
 
-全体の選型を振り返る：[統合版のコア選択](/tutorials/bedrock/cores) と [サーバーコア比較](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94) を参照。
+全体の選型を振り返る：[統合版のコア選択](/tutorials/bedrock/cores) と [サーバーコア比較](/wiki/compare#統合版コアの比較) を参照。
 
 ---
 

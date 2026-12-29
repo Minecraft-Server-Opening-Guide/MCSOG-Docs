@@ -19,7 +19,7 @@ Bedrock Edition's core ecosystem is far smaller than Java Edition's; there are f
 | **PowerNukkitX (PNX)** | Java | Native | Nukkit's modern successor, **multi-core optimized** |
 | **PocketMine-MP (PMMP)** | PHP | Native | Huge plugin ecosystem, written in PHP |
 
-> For a full item-by-item comparison (performance, plugins, ecosystem, use cases), see the "Bedrock core comparison" section of **[Server Core Comparison](/wiki/compare#mcsog-h-Bedrock%20core%20comparison)**.
+> For a full item-by-item comparison (performance, plugins, ecosystem, use cases), see the "Bedrock core comparison" section of **[Server Core Comparison](/wiki/compare#bedrock-core-comparison)**.
 
 ## 1. BDS (Official)
 

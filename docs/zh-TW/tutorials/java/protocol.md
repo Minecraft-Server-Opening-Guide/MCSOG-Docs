@@ -87,7 +87,7 @@ Java 版服務端啟動時必須同意 [Minecraft 最終使用者許可協議（
 
 1. **選作業系統**：見 [作業系統選擇](/tutorials/java/os)——長期開服優先 Linux，本地和熟人玩 Windows 也夠用
 2. **裝環境**：見 [環境準備（Windows 與 Linux）](/tutorials/java/environment)——裝對 Java、放行埠、建好目錄
-3. **選核心**：見 [服務端核心對比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)——第一次開服通常直接選 Paper
+3. **選核心**：見 [服務端核心對比](/wiki/compare#核心對照)——第一次開服通常直接選 Paper
 :::note 小結
 協議同意到位、**單核頻率優先於核心數與記憶體**、SSD 與上行頻寬達標——滿足這三點，這台機器就能穩定開服。
 :::

@@ -185,4 +185,4 @@ Once the server is running, continue in this order:
 - **Understand the directory first**: see [Server Directory Structure](/tutorials/java/structure) — which files you can touch and back up
 - **Then change the configuration**: see [Configuring the Server](/tutorials/java/config) — online mode, difficulty and view distance all live here
 - **Let others connect too**: see [Deploying to a Reachable Environment](/tutorials/java/deploy)
-- **Change cores / compare**: see [Choosing a Server Core](/tutorials/java/core) and [Server Core Comparison](/wiki/compare#mcsog-h-Core%20comparison)
+- **Change cores / compare**: see [Choosing a Server Core](/tutorials/java/core) and [Server Core Comparison](/wiki/compare#core-comparison)

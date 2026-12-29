@@ -66,4 +66,4 @@ Running a Bedrock server trips over **very different** pitfalls than Java Editio
 | Android players report heavy lag | Some versions stutter badly on Android and the community has never solved it | [Protocol versions and version choice](/tutorials/bedrock/protocol) |
 | Players say shaders don't work | Since 1.18.30 the client ships **RenderDragon**, so classic shaders no longer work | [Protocol versions and version choice](/tutorials/bedrock/protocol) |
 
-> Java Edition questions: see [[JAVA] Troubleshooting FAQ](/tutorials/faq/faq-java); for a full core comparison see [Server core comparison](/wiki/compare#mcsog-h-Core%20comparison).
+> Java Edition questions: see [[JAVA] Troubleshooting FAQ](/tutorials/faq/faq-java); for a full core comparison see [Server core comparison](/wiki/compare#core-comparison).

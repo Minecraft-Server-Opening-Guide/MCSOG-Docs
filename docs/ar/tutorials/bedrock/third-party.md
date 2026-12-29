@@ -83,7 +83,7 @@ Nukkit هو «Bukkit نسخة Bedrock»: **مكتوب بـ Java**، وله من�
 
 ## الخطوة التالية
 
-للمراجعة الشاملة للاختيار: انظر [اختيار نواة Bedrock](/tutorials/bedrock/cores) و[مقارنة نوى الخادم](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94).
+للمراجعة الشاملة للاختيار: انظر [اختيار نواة Bedrock](/tutorials/bedrock/cores) و[مقارنة نوى الخادم](/wiki/compare#مقارنة-نوى-bedrock).
 
 ---
 

@@ -186,4 +186,4 @@ done
 - **先看懂目录**：见 [服务端结构](/tutorials/java/structure) —— 哪些文件能动能备份
 - **再改配置**：见 [配置服务端](/tutorials/java/config) —— 正版验证、难度、视距都在这里
 - **让别人也能连上**：见 [部署到可访问环境](/tutorials/java/deploy)
-- **换核心 / 对照**：见 [服务端选择](/tutorials/java/core) 与 [服务端核心对比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- **换核心 / 对照**：见 [服务端选择](/tutorials/java/core) 与 [服务端核心对比](/wiki/compare#核心对照)

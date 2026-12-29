@@ -167,7 +167,7 @@ Kết luận: **để phán đoán "có vào được không", luôn xem giao th
 
 Dòng thời gian cho bạn **ngày tháng và thứ tự**, quyết định nâng cấp phải dựa vào nó cộng với "máy chủ của bạn đang chạy gì". Thứ tự đề xuất:
 
-1. **Tra phạm vi hỗ trợ trước, rồi mới xem phiên bản mới**. Lõi, plugin, trình tải mod của bạn mỗi thứ hỗ trợ đến phiên bản nào? Viết ra giao của chúng, đó là mức cao nhất bạn nâng lên được. Ràng buộc phiên bản của trình tải và lõi xem ở [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7).
+1. **Tra phạm vi hỗ trợ trước, rồi mới xem phiên bản mới**. Lõi, plugin, trình tải mod của bạn mỗi thứ hỗ trợ đến phiên bản nào? Viết ra giao của chúng, đó là mức cao nhất bạn nâng lên được. Ràng buộc phiên bản của trình tải và lõi xem ở [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ).
 2. **Xem sau phiên bản mục tiêu có mấy bản sửa đổi**. Phiên bản chính vừa phát hành thường còn đang hoàn thiện; đợi một hai bản sửa đổi ra rồi mới động, rủi ro rõ ràng thấp hơn.
 3. **Xem hệ sinh thái plugin của bạn đã theo kịp chưa**. Lõi hỗ trợ bản mới không có nghĩa là plugin hỗ trợ bản mới.
 4. **Sao lưu, và kiểm chứng bản sao lưu**. Nâng cấp định dạng thế giới cơ bản là một chiều, chỉ đổi lõi mà không đổi thế giới thì không có chuyện quay lui.
@@ -268,6 +268,6 @@ Mục Bedrock đồng thời ghi phiên bản client và số bản dựng BDS, 
 - Giao thức và lựa chọn phiên bản cho Bedrock: xem [Phiên bản giao thức và lựa chọn phiên bản](/tutorials/bedrock/protocol)
 - Giải pháp đa phiên bản cho Java Edition: xem [Tương thích đa phiên bản](/tutorials/java/via)
 - Nâng cấp, hạ cấp và quay lui: xem [Cập nhật và bảo trì máy chủ, plugin, MCDR](/tutorials/ops/updates)
-- Ràng buộc phiên bản của lõi và trình tải: xem [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7) và [Chọn lõi máy chủ](/tutorials/java/core)
+- Ràng buộc phiên bản của lõi và trình tải: xem [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ) và [Chọn lõi máy chủ](/tutorials/java/core)
 
 > Chi tiết lệnh và phiên bản lấy theo tài liệu chính thức của máy chủ và trò chơi tương ứng.

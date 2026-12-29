@@ -66,4 +66,4 @@ Những cái bẫy khi mở máy chủ Bedrock Edition **rất khác** Java Edit
 | Người chơi Android nói rất lag | Từ một phiên bản nào đó phía Android có lag nghiêm trọng, cộng đồng lâu dài không có cách giải | [Giao thức và lựa chọn phiên bản](/tutorials/bedrock/protocol) |
 | Người chơi nói không dùng được shader | Từ 1.18.30 client triển khai **RenderDragon**, shader truyền thống không dùng được | [Giao thức và lựa chọn phiên bản](/tutorials/bedrock/protocol) |
 
-> Liên quan Java Edition xem [[JAVA] Câu hỏi thường gặp](/tutorials/faq/faq-java); đối chiếu lõi đầy đủ xem [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7).
+> Liên quan Java Edition xem [[JAVA] Câu hỏi thường gặp](/tutorials/faq/faq-java); đối chiếu lõi đầy đủ xem [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ).

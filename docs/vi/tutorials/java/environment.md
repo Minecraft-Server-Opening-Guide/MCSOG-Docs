@@ -307,7 +307,7 @@ Cách viết trên nhờ `screen` giữ console, tiện vào gõ lệnh: `sudo a
 Môi trường sẵn sàng là cài được lõi máy chủ:
 
 - **Chọn lõi máy chủ**: xem [Chọn lõi máy chủ](/tutorials/java/core) —— chọn lõi theo phần cứng và lối chơi (nhiều nhân xung thấp chọn Folia, đơn nhân mạnh chọn họ Paper, kỹ thuật redstone chọn Fabric hoặc Leaves)
-- **Đối chiếu từng mục**: xem [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7) —— nhìn qua hiệu năng, plugin, mod, tình huống áp dụng
+- **Đối chiếu từng mục**: xem [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ) —— nhìn qua hiệu năng, plugin, mod, tình huống áp dụng
 
 **Trước khi mở máy xác nhận thêm hai việc**: phiên bản Java khớp phiên bản MC mục tiêu, 25565 đã được mở trên cả nhóm bảo mật và tường lửa hệ thống.
 

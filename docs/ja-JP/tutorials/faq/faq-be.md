@@ -66,4 +66,4 @@ draft: false
 | Android のプレイヤーがとても重いと言う | あるバージョンから Android で深刻なラグがあり、コミュニティでも長期的に解決策なし | [プロトコルのバージョンとバージョン選択](/tutorials/bedrock/protocol) |
 | シェーダーが使えないと言われる | 1.18.30 からクライアントに **RenderDragon** が実装され、従来のシェーダーは使えない | [プロトコルのバージョンとバージョン選択](/tutorials/bedrock/protocol) |
 
-> Java 版については [[JAVA] よくある質問](/tutorials/faq/faq-java)；完全なコアの対照は [サーバーコア比較](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7) を参照。
+> Java 版については [[JAVA] よくある質問](/tutorials/faq/faq-java)；完全なコアの対照は [サーバーコア比較](/wiki/compare#コアの対照) を参照。

@@ -61,7 +61,7 @@ Bukkit（最古のサーバー API）
 
 ルールは**下位互換はあり、上位互換は保証されない**です。Paper 向けに書かれたプラグインは通常 Purpur でも動きます。Folia 向けに書かれたプラグインが Paper 向けに調整されるとは限りません。Spigot しか対応していない古いプラグインは Paper でもおおむね動きますが、「非推奨 API を使用しています」という警告が出ることがあります。
 
-項目ごとの完全な対照と「ハードウェアでどう選ぶか」は[サーバーコア比較](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)を、遊び方とハードウェアからの選型の完全な解説は[サーバーの選択](/tutorials/java/core)を参照してください。
+項目ごとの完全な対照と「ハードウェアでどう選ぶか」は[サーバーコア比較](/wiki/compare#コアの対照)を、遊び方とハードウェアからの選型の完全な解説は[サーバーの選択](/tutorials/java/core)を参照してください。
 
 ## 3. Java 版の MOD ローダー
 
@@ -262,7 +262,7 @@ MOD を入れたい、新しいコンテンツが欲しい
 
 ## 次のステップ
 
-- 選んだあとの導入と調整：[サーバーの選択](/tutorials/java/core) と [サーバーコア比較](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- 選んだあとの導入と調整：[サーバーの選択](/tutorials/java/core) と [サーバーコア比較](/wiki/compare#コアの対照)
 - MOD サーバーの完全ガイド：[MOD サーバーの完全ガイド（Fabric / NeoForge）](/tutorials/java/modded)
 - 統合版のコアとサードパーティコア：[統合版のサーバーコアの選択](/tutorials/bedrock/cores) と [サードパーティコア（Nukkit / PNX / PMMP）](/tutorials/bedrock/third-party)
 

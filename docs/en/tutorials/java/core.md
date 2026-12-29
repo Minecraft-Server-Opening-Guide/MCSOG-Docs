@@ -116,7 +116,7 @@ For performance, the Paper family changes some vanilla behaviour (redstone timin
 
 The above is a quick reference. For an item-by-item comparison (performance, plugins, mods, learning curve, use cases), see:
 
-**→ [Server Core Comparison](/wiki/compare#mcsog-h-Core%20comparison)**
+**→ [Server Core Comparison](/wiki/compare#core-comparison)**
 
 ## 6. Next Step
 

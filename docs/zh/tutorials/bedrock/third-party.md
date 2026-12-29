@@ -83,7 +83,7 @@ Nukkit 是"基岩版的 Bukkit"：**Java 编写**、有原生插件系统、配�
 
 ## 下一步
 
-回看整体选型：见 [基岩版核心选择](/tutorials/bedrock/cores) 与 [服务端核心对比](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94)。
+回看整体选型：见 [基岩版核心选择](/tutorials/bedrock/cores) 与 [服务端核心对比](/wiki/compare#基岩版核心对比)。
 
 ---
 

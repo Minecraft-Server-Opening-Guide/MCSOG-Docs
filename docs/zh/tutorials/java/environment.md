@@ -307,7 +307,7 @@ sudo systemctl status minecraft
 环境就绪后即可安装服务端核心：
 
 - **服务端选择**：见 [服务端选择](/tutorials/java/core) —— 按硬件与玩法挑核心（多核低主频选 Folia、单核强选 Paper 系、生电选 Fabric 或 Leaves）
-- **逐项对照**：见 [服务端核心对比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7) —— 性能、插件、模组、适用场景一览
+- **逐项对照**：见 [服务端核心对比](/wiki/compare#核心对照) —— 性能、插件、模组、适用场景一览
 
 **开机前再确认两件事**：Java 版本与目标 MC 版本匹配、25565 已在安全组与系统防火墙上都放行。
 

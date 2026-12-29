@@ -185,4 +185,4 @@ done
 - **先看懂目錄**：見 [服務端結構](/tutorials/java/structure) —— 哪些檔案能動能備份
 - **再改配置**：見 [配置服務端](/tutorials/java/config) —— 正版驗證、難度、視距都在這裡
 - **讓別人也能連上**：見 [部署到可存取環境](/tutorials/java/deploy)
-- **換核心 / 對照**：見 [服務端選擇](/tutorials/java/core) 與 [服務端核心對比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- **換核心 / 對照**：見 [服務端選擇](/tutorials/java/core) 與 [服務端核心對比](/wiki/compare#核心對照)

@@ -61,7 +61,7 @@ Bukkit（最早的服务端 API）
 
 规则是**向下兼容、向上不保证**：为 Paper 写的插件通常能在 Purpur 上跑；为 Folia 写的插件不一定会为 Paper 适配；只支持 Spigot 的老插件在 Paper 上一般也能跑，但可能报"使用了过时 API"。
 
-完整的逐项对照与"按硬件怎么选"见 [服务端核心对比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)；按玩法与硬件的完整选型讲解见 [服务端选择](/tutorials/java/core)。
+完整的逐项对照与"按硬件怎么选"见 [服务端核心对比](/wiki/compare#核心对照)；按玩法与硬件的完整选型讲解见 [服务端选择](/tutorials/java/core)。
 
 ## 3. Java 版模组加载器
 
@@ -262,7 +262,7 @@ Bukkit（最早的服务端 API）
 
 ## 下一步
 
-- 选好之后怎么装、怎么调：见 [服务端选择](/tutorials/java/core) 与 [服务端核心对比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- 选好之后怎么装、怎么调：见 [服务端选择](/tutorials/java/core) 与 [服务端核心对比](/wiki/compare#核心对照)
 - 模组服完整上手：见 [模组服完整上手（Fabric / NeoForge）](/tutorials/java/modded)
 - 基岩版核心与第三方核心：见 [基岩版核心选择](/tutorials/bedrock/cores) 与 [第三方核心（Nukkit / PNX / PMMP）](/tutorials/bedrock/third-party)
 

@@ -83,7 +83,7 @@ Nukkit — это «Bukkit для Bedrock»: **написан на Java**, им�
 
 ## Что дальше
 
-Вернитесь к общей картине выбора: см. [Выбор ядра сервера для Bedrock](/tutorials/bedrock/cores) и [Сравнение серверных ядер](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94).
+Вернитесь к общей картине выбора: см. [Выбор ядра сервера для Bedrock](/tutorials/bedrock/cores) и [Сравнение серверных ядер](/wiki/compare#сравнение-ядер-bedrock-edition).
 
 ---
 

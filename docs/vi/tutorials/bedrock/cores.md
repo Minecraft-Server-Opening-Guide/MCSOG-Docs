@@ -19,7 +19,7 @@ Hệ sinh thái lõi của Bedrock Edition nhỏ hơn Java Edition nhiều, chí
 | **PowerNukkitX (PNX)** | Java | Gốc | Người kế thừa hiện đại của Nukkit, **tối ưu đa nhân** |
 | **PocketMine-MP (PMMP)** | PHP | Gốc | Hệ sinh thái plugin khổng lồ, viết bằng PHP |
 
-> Bảng đối chiếu từng mục đầy đủ (hiệu năng, plugin, hệ sinh thái, tình huống áp dụng) xem mục "So sánh lõi Bedrock Edition" trong **[So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E5%9F%BA%E5%B2%A9%E7%89%88%E6%A0%B8%E5%BF%83%E5%AF%B9%E6%AF%94)**.
+> Bảng đối chiếu từng mục đầy đủ (hiệu năng, plugin, hệ sinh thái, tình huống áp dụng) xem mục "So sánh lõi Bedrock Edition" trong **[So sánh lõi máy chủ](/wiki/compare#so-sánh-lõi-máy-chủ-bedrock)**.
 
 ## Một, BDS (chính thức)
 

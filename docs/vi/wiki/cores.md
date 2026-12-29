@@ -61,7 +61,7 @@ Bukkit (API máy chủ sớm nhất)
 
 Quy tắc là **tương thích xuống dưới, không bảo đảm lên trên**: plugin viết cho Paper thường chạy được trên Purpur; plugin viết cho Folia không nhất định thích ứng cho Paper; plugin cũ chỉ hỗ trợ Spigot trên Paper nói chung vẫn chạy được, nhưng có thể báo "đã dùng API lỗi thời".
 
-Đối chiếu chi tiết từng mục và "chọn theo phần cứng như thế nào" xem ở [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7); hướng dẫn chọn đầy đủ theo cách chơi và phần cứng xem ở [Chọn lõi máy chủ](/tutorials/java/core).
+Đối chiếu chi tiết từng mục và "chọn theo phần cứng như thế nào" xem ở [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ); hướng dẫn chọn đầy đủ theo cách chơi và phần cứng xem ở [Chọn lõi máy chủ](/tutorials/java/core).
 
 ## 3. Trình tải mod cho Java Edition
 
@@ -262,7 +262,7 @@ Vì vậy "máy này mấy nhân" kém quan trọng hơn nhiều so với "**đ�
 
 ## Bước tiếp theo
 
-- Chọn xong cài và tinh chỉnh thế nào: xem [Chọn lõi máy chủ](/tutorials/java/core) và [So sánh lõi máy chủ](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- Chọn xong cài và tinh chỉnh thế nào: xem [Chọn lõi máy chủ](/tutorials/java/core) và [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ)
 - Bắt đầu đầy đủ với máy chủ mod: xem [Bắt đầu đầy đủ với máy chủ mod (Fabric / NeoForge)](/tutorials/java/modded)
 - Lõi Bedrock và lõi bên thứ ba: xem [Chọn lõi máy chủ Bedrock](/tutorials/bedrock/cores) và [Lõi bên thứ ba (Nukkit / PNX / PMMP)](/tutorials/bedrock/third-party)
 

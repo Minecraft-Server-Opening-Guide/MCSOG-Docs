@@ -294,7 +294,7 @@ plugins
 
 ## 下一步
 
-- 指令之後的配置與調優：見 [服務端配置](/tutorials/java/config) 與 [服務端核心對比](/wiki/compare#mcsog-h-%E6%A0%B8%E5%BF%83%E5%AF%B9%E7%85%A7)
+- 指令之後的配置與調優：見 [服務端配置](/tutorials/java/config) 與 [服務端核心對比](/wiki/compare#核心對照)
 - 用 MCDR 做自動化維運：見 [MCDR 服務端管理器](/tutorials/java/mcdr)
 - 效能類指令看到的資料怎麼讀：見 [用 spark 分析伺服器效能](/tutorials/ops/spark)
 
