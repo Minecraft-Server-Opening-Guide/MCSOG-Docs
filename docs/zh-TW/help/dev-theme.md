@@ -496,7 +496,8 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 
 | 元件 | 液態玻璃開啟（`html[data-mcsog-ui-glass="1"]`） | 液態玻璃關閉 |
 |---|---|---|
-| 頂欄下拉選單（語言 / 主題 / 使用者 / 更多 / 插件）與訊息盒 | **實色主題卡片底** `var(--mcsog-bg-card)`，不透明、無 `backdrop-filter`；保留 UI 增強的全部展開 / 收起 / 錯峰動效 | UI 增強的霧面底（`--mcsog-ue-frost-bg` + `blur(18px) saturate(1.5)`） |
+| 頂欄下拉選單（語言 / 主題 / 使用者 / 更多 / 插件） | **實色主題卡片底** `var(--mcsog-bg-card)`，不透明、無 `backdrop-filter`；保留 UI 增強的全部展開 / 收起 / 錯峰動效 | 同左（與液態玻璃開啟時一致） |
+| 訊息盒 | **實色主題卡片底** `var(--mcsog-bg-card)`，不透明、無 `backdrop-filter`；保留 UI 增強的全部展開 / 收起 / 錯峰動效 | UI 增強的霧面底（`--mcsog-ue-frost-bg` + `blur(18px) saturate(1.5)`） |
 | 輕提示（toast） | 官方 LiquidGlass-Vue `GlassToaster`（`https://www.shenduzhiyou.com/components/toast`）：每條的 `GlassLayer` 走 WebGL 折射 / 色散；前導狀態圖示改用站點 `icon.js` 的 `mcsog-icon` sprite（成功 `check`、失敗 `x`、警告 `alert-circle`、資訊 `info`；載入態用站點 `.mcsog-toast__spinner`），顏色取狀態 Token | 同一個官方 `GlassToaster` 的霧面回退（`blur(10.25px) saturate(1.5)`，不建 WebGL） |
 | 雲端同步「備份週期」（`.mcsog-cloud-cycles`） | 改為官方橫向 `GlassTabs`（`SegmentedControl` + `GlassTravelLens`，同一份 vendor / 同一 `GlassEngine`）；選取項目高亮 = `--mcsog-brand-lime`、文字取 `--mcsog-on-lime`（回退 `#1B1B1B`） | 保持站點原按鈕組（不改 DOM） |
 | 設定頁開關 `.mcsog-settings__switch`（外觀 / 插件 / AI / 開發者 / 歷史 / 通知 / 雲端同步 / 插件設定彈窗） | 改為官方 `GlassSwitch`（`@ui-sdk/vue/switch` + 共用控制項渲染器），強調色由 `--mcsog-ue-switch-accent` 決定。原按鈕留在 DOM 中（`.mcsog-ue-control-original`，隱藏）承擔站點狀態與 click 入口，屬性變化自動同步回玻璃控制項 | 保持站點原生開關（CSS 過渡走 `motion.json` 的 `switch.*`） |
@@ -508,9 +509,9 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 |---|---|---|
 | `--mcsog-ue-switch-accent` | 淺色 / 深色統一 `var(--mcsog-brand-lime, #C8EB21)`（站點主題色 lime） | `GlassSwitch` 畫布的開啟軌道強調色、焦點環、無 WebGL 時 CSS 回退色；主題包可覆蓋本變數（例如 `#e83e8c`），改 `--mcsog-brand-lime` 控制項也會跟隨 |
 | `--mcsog-ue-slider-accent` | 淺色 / 深色統一 `var(--mcsog-brand-lime, #C8EB21)`（站點主題色 lime） | `GlassSlider`（透明度 + 兩點式 + 通用 range）的已填充段、焦點環、無 WebGL 回退色；主題包可覆蓋本變數，改 `--mcsog-brand-lime` 控制項也會跟隨 |
-| `--mcsog-ue-dropdown-solid-bg` | `var(--mcsog-bg-card)` | 液態玻璃開啟時下拉選單 / 訊息盒的實色底；可換成主題自己的不透明卡片色 |
+| `--mcsog-ue-dropdown-solid-bg` | `var(--mcsog-bg-card)` | 頂欄下拉選單（以及液態玻璃開啟時的訊息盒）的實色底；可換成主題自己的不透明卡片色 |
 | `--mcsog-ue-glass-tint` `--mcsog-ue-glass-blur` `--mcsog-ue-glass-refraction` `--mcsog-ue-glass-dispersion` `--mcsog-ue-glass-bend-depth` `--mcsog-ue-glass-bend-curve` `--mcsog-ue-glass-saturation` `--mcsog-ue-glass-frost-mix` `--mcsog-ue-glass-frost-edge` `--mcsog-ue-glass-dark-border-alpha` | 對應 `motion.json` 的 `glass.*`（預設 0.6 / 10.25 / 1 / 0 / 0.7 / 12 / 1.5 / 0.89 / 1.15 / 0.22） | 官方 `GlassLayer` / `GlassToaster` 光學參數（toast 的 tint / blur / 深色內緣線即時讀取；選單玻璃層已撤掉） |
-| `--mcsog-ue-frost-bg` `--mcsog-ue-frost-blur` `--mcsog-ue-frost-ring` | 卡片底 64%（深色 70%）/ 18px / 白 50%（深色 14%） | 液態玻璃關閉時的霧面選單 / 訊息盒（以及 `select` 下拉）表面 |
+| `--mcsog-ue-frost-bg` `--mcsog-ue-frost-blur` `--mcsog-ue-frost-ring` | 卡片底 64%（深色 70%）/ 18px / 白 50%（深色 14%） | 液態玻璃關閉時的訊息盒（以及 `select` 下拉）表面 |
 | `.mcsog-ue-switch-host` / `.mcsog-ue-slider-host` / `.mcsog-ue-range-host` / `.mcsog-ue-dual-host` / `.mcsog-ue-dual-row` | — | 包裹官方控制項的包裝元素（`.mcsog-ue-range-host` 用於其他任意 `input[type=range]`，預設 `flex:1 1 160px; width:100%`）；主題可在這裡改尺寸、間距、對齊（官方控制項內部由 vendor 的 canvas + Tailwind 樣式決定） |
 | `.mcsog-ue-toast__icon`（及 `--success/--error/--warning/--info/--loading`） | 站點狀態 Token `--mcsog-state-ok/warn/danger/info`（警告與 `--mcsog-text-1` 相混提高淺色可讀性） | toast 前導圖示（站點 sprite）的大小 / 顏色；`loading` 內是 `.mcsog-toast__spinner` |
 | `.mcsog-ue-cloud-tabs` / `.mcsog-ue-cloud-tabs__highlight` | 外殼 `--mcsog-bg-sunk` + `--mcsog-line-2` 內描邊；高亮 `--mcsog-brand-lime` | 雲端同步備份週期的官方 `GlassTabs` 外觀；選取文字 `--mcsog-on-lime`（回退 `#1B1B1B`） |

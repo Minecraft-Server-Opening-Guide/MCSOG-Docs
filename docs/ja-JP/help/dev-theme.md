@@ -496,7 +496,8 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 
 | コンポーネント | Liquid Glass 有効（`html[data-mcsog-ui-glass="1"]`） | Liquid Glass 無効 |
 |---|---|---|
-| トップバーのドロップダウンメニュー（言語 / テーマ / ユーザー / その他 / プラグイン）とメッセージボックス | **実色のテーマカード背景** `var(--mcsog-bg-card)`。不透明で `backdrop-filter` なし。UI 強化の展開 / 収納 / スタッガーモーションはすべて維持 | UI 強化のフロステッド背景（`--mcsog-ue-frost-bg` + `blur(18px) saturate(1.5)`） |
+| トップバーのドロップダウンメニュー（言語 / テーマ / ユーザー / その他 / プラグイン） | **実色のテーマカード背景** `var(--mcsog-bg-card)`。不透明で `backdrop-filter` なし。UI 強化の展開 / 収納 / スタッガーモーションはすべて維持 | 左と同じ（Liquid Glass 有効時と一致） |
+| メッセージボックス | **実色のテーマカード背景** `var(--mcsog-bg-card)`。不透明で `backdrop-filter` なし。UI 強化の展開 / 収納 / スタッガーモーションはすべて維持 | UI 強化のフロステッド背景（`--mcsog-ue-frost-bg` + `blur(18px) saturate(1.5)`） |
 | 軽い通知（toast） | 公式 LiquidGlass-Vue `GlassToaster`（`https://www.shenduzhiyou.com/components/toast`）：各 `GlassLayer` は WebGL の屈折 / 分散を使用。先頭のステータスアイコンはサイトの `icon.js` の `mcsog-icon` スプライトに変更（成功 `check`、失敗 `x`、警告 `alert-circle`、情報 `info`；ロード状態はサイトの `.mcsog-toast__spinner`）、色はステータストークンを使用 | 同じ公式 `GlassToaster` のフロストフォールバック（`blur(10.25px) saturate(1.5)`、WebGL を構築しない） |
 | クラウド同期「バックアップ周期」（`.mcsog-cloud-cycles`） | 公式の横型 `GlassTabs` に変更（`SegmentedControl` + `GlassTravelLens`、同一 vendor / 同一 `GlassEngine`）；選択項目のハイライト = `--mcsog-brand-lime`、文字は `--mcsog-on-lime`（フォールバック `#1B1B1B`） | サイト元のボタングループを維持（DOM は変更しない） |
 | 設定ページのスイッチ `.mcsog-settings__switch`（外観 / プラグイン / AI / 開発者 / 履歴 / 通知 / クラウド同期 / プラグイン設定モーダル） | 公式 `GlassSwitch` に変更（`@ui-sdk/vue/switch` + 共有コントロールレンダラー）。強調色は `--mcsog-ue-switch-accent` で決まります。元のボタンは DOM に残り（`.mcsog-ue-control-original`、非表示）、サイトの状態と click 入口を担い、属性の変化は Glass コントロールへ自動同期されます | サイトのネイティブスイッチを維持（CSS 遷移は `motion.json` の `switch.*` を使用） |
@@ -508,9 +509,9 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 |---|---|---|
 | `--mcsog-ue-switch-accent` | ライト / ダーク共通 `var(--mcsog-brand-lime, #C8EB21)`（サイトのテーマカラー lime） | `GlassSwitch` キャンバスのオン時トラック強調色、フォーカスリング、WebGL なし時の CSS フォールバック色。テーマパッケージで本変数を上書き可能（例 `#e83e8c`）。`--mcsog-brand-lime` を変更するとコントロールも追従します |
 | `--mcsog-ue-slider-accent` | ライト / ダーク共通 `var(--mcsog-brand-lime, #C8EB21)`（サイトのテーマカラー lime） | `GlassSlider`（透明度 + 2点式 + 汎用 range）の塗りつぶし区間、フォーカスリング、WebGL なし時のフォールバック色。テーマパッケージで本変数を上書き可能。`--mcsog-brand-lime` を変更するとコントロールも追従します |
-| `--mcsog-ue-dropdown-solid-bg` | `var(--mcsog-bg-card)` | Liquid Glass 有効時のドロップダウンメニュー / メッセージボックスの実色背景。テーマ独自の不透明カード色に変更可能 |
+| `--mcsog-ue-dropdown-solid-bg` | `var(--mcsog-bg-card)` | トップバーのドロップダウンメニュー（および Liquid Glass 有効時のメッセージボックス）の実色背景。テーマ独自の不透明カード色に変更可能 |
 | `--mcsog-ue-glass-tint` `--mcsog-ue-glass-blur` `--mcsog-ue-glass-refraction` `--mcsog-ue-glass-dispersion` `--mcsog-ue-glass-bend-depth` `--mcsog-ue-glass-bend-curve` `--mcsog-ue-glass-saturation` `--mcsog-ue-glass-frost-mix` `--mcsog-ue-glass-frost-edge` `--mcsog-ue-glass-dark-border-alpha` | `motion.json` の `glass.*` に対応（デフォルト 0.6 / 10.25 / 1 / 0 / 0.7 / 12 / 1.5 / 0.89 / 1.15 / 0.22） | 公式 `GlassLayer` / `GlassToaster` の光学パラメータ（toast の tint / blur / ダーク内縁線はリアルタイムに読み取り；メニューのガラスレイヤーは撤去済み） |
-| `--mcsog-ue-frost-bg` `--mcsog-ue-frost-blur` `--mcsog-ue-frost-ring` | カード背景 64%（ダーク 70%）/ 18px / 白 50%（ダーク 14%） | Liquid Glass 無効時のフロステッドメニュー / メッセージボックス（および `select` ドロップダウン）の表面 |
+| `--mcsog-ue-frost-bg` `--mcsog-ue-frost-blur` `--mcsog-ue-frost-ring` | カード背景 64%（ダーク 70%）/ 18px / 白 50%（ダーク 14%） | Liquid Glass 無効時のメッセージボックス（および `select` ドロップダウン）の表面 |
 | `.mcsog-ue-switch-host` / `.mcsog-ue-slider-host` / `.mcsog-ue-range-host` / `.mcsog-ue-dual-host` / `.mcsog-ue-dual-row` | — | 公式コントロールを包むラッパー要素（`.mcsog-ue-range-host` はその他の任意の `input[type=range]` に使用、デフォルト `flex:1 1 160px; width:100%`）。テーマはここでサイズ、間隔、配置を変更可能（公式コントロール内部は vendor のキャンバス + Tailwind スタイルで決まります） |
 | `.mcsog-ue-toast__icon`（および `--success/--error/--warning/--info/--loading`） | サイトのステータストークン `--mcsog-state-ok/warn/danger/info`（警告は `--mcsog-text-1` と混ぜてライトでの可読性を向上） | toast 先頭アイコン（サイトスプライト）のサイズ / 色。`loading` 内は `.mcsog-toast__spinner` |
 | `.mcsog-ue-cloud-tabs` / `.mcsog-ue-cloud-tabs__highlight` | 外殻 `--mcsog-bg-sunk` + `--mcsog-line-2` の内側ストローク；ハイライト `--mcsog-brand-lime` | クラウド同期バックアップ周期の公式 `GlassTabs` 外観。選択文字 `--mcsog-on-lime`（フォールバック `#1B1B1B`） |
