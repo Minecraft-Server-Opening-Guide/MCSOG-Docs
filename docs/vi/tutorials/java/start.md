@@ -185,4 +185,4 @@ Sau khi máy chủ chạy được, nên tiếp tục theo thứ tự này:
 - **Hiểu thư mục trước**: xem [Cấu trúc máy chủ](/tutorials/java/structure) —— tệp nào động được, tệp nào sao lưu được
 - **Rồi sửa cấu hình**: xem [Cấu hình máy chủ](/tutorials/java/config) —— xác thực bản quyền, độ khó, khoảng cách hiển thị đều ở đây
 - **Để người khác cũng kết nối được**: xem [Triển khai tới môi trường truy cập được](/tutorials/java/deploy)
-- **Đổi lõi / đối chiếu**: xem [Chọn lõi máy chủ](/tutorials/java/core) và [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ)
+- **Đổi lõi / đối chiếu**: xem [Chọn lõi máy chủ](/tutorials/java/core) và [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7)

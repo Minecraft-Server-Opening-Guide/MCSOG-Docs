@@ -307,7 +307,7 @@ The unit above uses `screen` to keep the console available so you can type comma
 With the environment ready, you can install the server core:
 
 - **Choosing a server**: see [Choosing a Server Core](/tutorials/java/core) — pick a core by hardware and playstyle (Folia for many slow cores, the Paper family for a strong single core, Fabric or Leaves for technical play)
-- **Item-by-item details**: see [Server Core Comparison](/wiki/compare#core-comparison) — performance, plugins, mods and use cases at a glance
+- **Item-by-item details**: see [Server Core Comparison](/wiki/compare#Core%20comparison) — performance, plugins, mods and use cases at a glance
 
 **Confirm two things before you start**: the Java version matches the target MC version, and 25565 is open in both the security group and the system firewall.
 

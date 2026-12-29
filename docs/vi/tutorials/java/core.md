@@ -116,7 +116,7 @@ Họ Paper đã thay đổi một phần hành vi bản gốc vì hiệu năng (
 
 Trên đây là tra nhanh, đối chiếu từng mục (hiệu năng, plugin, mod, độ khó, tình huống phù hợp) xem ở:
 
-**→ [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ)**
+**→ [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7)**
 
 ## Sáu, bước tiếp theo
 

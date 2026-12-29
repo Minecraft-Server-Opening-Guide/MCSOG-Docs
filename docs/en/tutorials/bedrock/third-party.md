@@ -83,7 +83,7 @@ Like Java Edition, Bedrock has **proxies**: a proxy runs no world itself and onl
 
 ## Next Step
 
-Review the overall selection: see [Choosing a Bedrock Core](/tutorials/bedrock/cores) and [Server Core Comparison](/wiki/compare#bedrock-core-comparison).
+Review the overall selection: see [Choosing a Bedrock Core](/tutorials/bedrock/cores) and [Server Core Comparison](/wiki/compare#Bedrock%20core%20comparison).
 
 ---
 

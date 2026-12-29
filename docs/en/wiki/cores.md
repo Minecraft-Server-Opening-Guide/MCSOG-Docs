@@ -61,7 +61,7 @@ Bukkit (the earliest server API)
 
 The rule is **downward compatible, upward not guaranteed**: a plugin written for Paper usually runs on Purpur; a plugin written for Folia is not necessarily adapted for Paper; an older Spigot-only plugin generally still runs on Paper, though it may warn about deprecated APIs.
 
-The full side-by-side comparison and the hardware-based selection guide are in [Server Core Comparison](/wiki/compare#core-comparison); the complete walkthrough is in [Choosing a Server Core](/tutorials/java/core).
+The full side-by-side comparison and the hardware-based selection guide are in [Server Core Comparison](/wiki/compare#Core%20comparison); the complete walkthrough is in [Choosing a Server Core](/tutorials/java/core).
 
 ## 3. Java Edition Mod Loaders
 
@@ -262,7 +262,7 @@ So "how many cores does this machine have" matters far less than "**how fast is 
 
 ## Next Steps
 
-- How to install and tune once chosen: see [Choosing a Server Core](/tutorials/java/core) and [Server Core Comparison](/wiki/compare#core-comparison)
+- How to install and tune once chosen: see [Choosing a Server Core](/tutorials/java/core) and [Server Core Comparison](/wiki/compare#Core%20comparison)
 - The full modded-server walkthrough: see [Getting Started with a Modded Server (Fabric / NeoForge)](/tutorials/java/modded)
 - Bedrock cores and third-party cores: see [Choosing a Bedrock Core](/tutorials/bedrock/cores) and [Third-Party Cores (Nukkit / PNX / PMMP)](/tutorials/bedrock/third-party)
 

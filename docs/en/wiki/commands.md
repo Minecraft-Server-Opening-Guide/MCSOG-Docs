@@ -294,7 +294,7 @@ plugins
 
 ## Next Steps
 
-- Configuration and tuning after the commands: see [Configuring the Server](/tutorials/java/config) and [Server Core Comparison](/wiki/compare#core-comparison)
+- Configuration and tuning after the commands: see [Configuring the Server](/tutorials/java/config) and [Server Core Comparison](/wiki/compare#Core%20comparison)
 - Automation with MCDR: see [The MCDR Server Manager](/tutorials/java/mcdr)
 - How to read what the performance commands report: see [Analysing Server Performance with spark](/tutorials/ops/spark)
 

@@ -294,7 +294,7 @@ plugins
 
 ## Bước tiếp theo
 
-- Cấu hình và tinh chỉnh sau khi nắm lệnh: xem [Cấu hình máy chủ](/tutorials/java/config) và [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ)
+- Cấu hình và tinh chỉnh sau khi nắm lệnh: xem [Cấu hình máy chủ](/tutorials/java/config) và [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7)
 - Dùng MCDR để vận hành tự động: xem [Trình quản lý máy chủ MCDR](/tutorials/java/mcdr)
 - Dữ liệu thấy từ các lệnh hiệu năng đọc thế nào: xem [Phân tích hiệu năng máy chủ bằng spark](/tutorials/ops/spark)
 

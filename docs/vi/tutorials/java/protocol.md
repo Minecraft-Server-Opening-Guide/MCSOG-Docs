@@ -87,7 +87,7 @@ Thứ tự ưu tiên khi chọn máy:
 
 1. **Chọn hệ điều hành**: xem [Chọn hệ điều hành](/tutorials/java/os) —— mở lâu dài ưu tiên Linux, chơi cục bộ với người quen thì Windows cũng đủ
 2. **Cài môi trường**: xem [Chuẩn bị môi trường (Windows và Linux)](/tutorials/java/environment) —— cài đúng Java, mở cổng, tạo thư mục
-3. **Chọn lõi**: xem [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ) —— mở máy chủ lần đầu thường chọn thẳng Paper
+3. **Chọn lõi**: xem [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7) —— mở máy chủ lần đầu thường chọn thẳng Paper
 :::note Tóm lại
 Đồng ý điều khoản đầy đủ, **xung nhịp đơn nhân ưu tiên hơn số nhân và RAM**, SSD và băng thông lên đạt chuẩn —— đủ ba điểm này, máy đó mở máy chủ ổn định được.
 :::

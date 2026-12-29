@@ -168,7 +168,7 @@ The conclusion: **to decide whether a client can join, look at the protocol firs
 
 The timeline gives you **dates and ordering**; the decision needs that plus "what your server currently runs". A workable order:
 
-1. **Check support ranges before checking new releases.** Which version does your core, your plugins and your mod loader each support? Write down the intersection; that is the ceiling you can reach. Version constraints are covered in [Server Core Comparison](/wiki/compare#core-comparison).
+1. **Check support ranges before checking new releases.** Which version does your core, your plugins and your mod loader each support? Write down the intersection; that is the ceiling you can reach. Version constraints are covered in [Server Core Comparison](/wiki/compare#Core%20comparison).
 2. **See how many revisions followed the target version.** A brand-new major version is often still settling; waiting for one or two revisions clearly lowers the risk.
 3. **See where your plugin ecosystem stands.** The core supporting a version does not mean your plugins do.
 4. **Back up, and verify the backup.** World format upgrades are essentially one-way, so rolling back the core without rolling back the world is not a rollback.
@@ -270,6 +270,6 @@ Bedrock entries record both the client version and the BDS build number, so when
 - Bedrock protocols and version choice: see [Protocol Versions and Version Choice](/tutorials/bedrock/protocol)
 - Java cross-version options: see [Cross-Version Compatibility](/tutorials/java/via)
 - Upgrades, downgrades and rollbacks: see [Updating and Maintaining the Server Core, Plugins and MCDR](/tutorials/ops/updates)
-- Version constraints for cores and loaders: see [Server Core Comparison](/wiki/compare#core-comparison) and [Choosing a Server Core](/tutorials/java/core)
+- Version constraints for cores and loaders: see [Server Core Comparison](/wiki/compare#Core%20comparison) and [Choosing a Server Core](/tutorials/java/core)
 
 > Command and version details follow the official documentation for the corresponding server software and the game.

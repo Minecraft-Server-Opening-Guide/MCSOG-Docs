@@ -83,7 +83,7 @@ Giống Java Edition, Bedrock Edition cũng có **phía proxy**: bản thân nó
 
 ## Bước tiếp theo
 
-Xem lại toàn bộ việc chọn: xem [Chọn lõi Bedrock Edition](/tutorials/bedrock/cores) và [So sánh lõi máy chủ](/wiki/compare#so-sánh-lõi-máy-chủ-bedrock).
+Xem lại toàn bộ việc chọn: xem [Chọn lõi Bedrock Edition](/tutorials/bedrock/cores) và [So sánh lõi máy chủ](/wiki/compare#So%20s%C3%A1nh%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7%20Bedrock).
 
 ---
 

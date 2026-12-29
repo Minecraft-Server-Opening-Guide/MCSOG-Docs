@@ -112,7 +112,7 @@ Giao thức và cấu hình → Hệ điều hành → Chuẩn bị môi trườ
    → Vận hành và quản lý → Proxy → Người chơi di động → Sao lưu → Chống gian lận → Tối ưu hiệu năng
 ```
 
-Cần xem lại mắt nào, lúc nào cũng có thể từ mục lục bên trái quay về chương tương ứng. Đối chiếu từng mục khi chọn lõi xem ở [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ).
+Cần xem lại mắt nào, lúc nào cũng có thể từ mục lục bên trái quay về chương tương ứng. Đối chiếu từng mục khi chọn lõi xem ở [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7).
 
 ---
 

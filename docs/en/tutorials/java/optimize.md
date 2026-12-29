@@ -112,7 +112,7 @@ Protocol and configuration → Operating system → Environment setup → Choosi
    → Operations and management → Proxies → Mobile players → Backups → Anti-cheat → Performance optimisation
 ```
 
-To revisit any link in the chain, go back to the matching chapter from the table of contents on the left. For a point-by-point comparison of cores, see [Server Core Comparison](/wiki/compare#core-comparison).
+To revisit any link in the chain, go back to the matching chapter from the table of contents on the left. For a point-by-point comparison of cores, see [Server Core Comparison](/wiki/compare#Core%20comparison).
 
 ---
 

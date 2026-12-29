@@ -81,4 +81,4 @@ Giống Java Edition (xem [JAVA] Quản lý vận hành), bổ sung hai điểm 
 
 ## Bước tiếp theo
 
-Tham khảo phía kỹ thuật: [BE] Câu hỏi thường gặp · [JAVA] Quản lý vận hành · [So sánh lõi máy chủ](/wiki/compare#đối-chiếu-lõi-máy-chủ)
+Tham khảo phía kỹ thuật: [BE] Câu hỏi thường gặp · [JAVA] Quản lý vận hành · [So sánh lõi máy chủ](/wiki/compare#%C4%90%E1%BB%91i%20chi%E1%BA%BFu%20l%C3%B5i%20m%C3%A1y%20ch%E1%BB%A7)
