@@ -4,7 +4,7 @@ slug: api
 updated: 2026-12-15
 ---
 
-MCSOG REST API v1 提供文档、资源下载、搜索、统计、时间线、贡献者、版本兼容信息、Feeds、Webhook、任务查询和管理接口。所有响应都是 JSON。
+MCSOG REST API v1 提供文档、资源下载、搜索、统计、时间线、贡献者、版本兼容信息、Feeds、Webhook、任务查询与管理接口，所有响应均为 JSON。
 
 - Base URL：`https://mcsog.ndpreforged.com`
 - OpenAPI：`GET /api/v1/openapi.json`、`GET /api/v1/openapi.yaml`（也可直接访问 `/api/openapi.yaml`）
@@ -12,11 +12,11 @@ MCSOG REST API v1 提供文档、资源下载、搜索、统计、时间线、�
 
 ## 鉴权
 
-公开只读接口允许匿名调用；携带 API Key 时按 Key 的 scope 校验并享受更高限速。
+公开只读接口支持匿名调用；携带 API Key 时，按 Key 的 scope 校验并提供更高限速。
 
 1. 登录站点，打开 **设置 → API**。
 2. 点击 **创建 API Key**，填写名称、权限和有效期（`30m`、`1d`、`7d`、`14d`、`30d`、`never`）。
-3. 明文 Key 只在创建/重置时显示一次，形如 `mcsog_ak_<48 位十六进制>`，请立即保存。
+3. 明文 Key 仅在创建或重置时显示一次，形如 `mcsog_ak_<48 位十六进制>`，请立即保存。
 
 > 创建弹窗只列出当前账号可用的权限；不可用的权限不会显示，服务端也会拒绝。
 
@@ -27,7 +27,7 @@ Authorization: Bearer mcsog_ak_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 Accept: application/json
 ```
 
-缺少 `Authorization` 的公开接口按匿名处理；带了无效、过期、禁用或格式错误的 Key 会直接返回 `401`，不会回退为匿名。`/api/v1/admin/*` 还接受通过站点编辑权限校验的管理员会话 Cookie；其他接口不使用 Cookie 鉴权。
+缺少 `Authorization` 的公开接口按匿名处理；携带无效、过期、禁用或格式错误的 Key 时直接返回 `401`，不回退为匿名。`/api/v1/admin/*` 还接受通过站点编辑权限校验的管理员会话 Cookie；其他接口不使用 Cookie 鉴权。
 
 ### Scope
 
@@ -83,7 +83,7 @@ Accept: application/json
 | 429 | `rate_limited` | 触发限速 |
 | 500 / 502 | `server_error` / `upstream_failed` / `storage_unavailable` | 服务端或上游暂时失败 |
 
-列表接口的 `data` 含 `items`、`total`、`nextOffset`；`nextOffset` 为 `null` 表示没有下一页。资源不存在与无权限的详情请求分别返回 `404`、`403`。
+列表接口的 `data` 含 `items`、`total`、`nextOffset`；`nextOffset` 为 `null` 表示无下一页。资源不存在与无权限的详情请求分别返回 `404` 与 `403`。
 
 ## 分页、限速与缓存
 
@@ -99,7 +99,7 @@ Accept: application/json
 | `admin_read` | 300 | 含 `admin:*` 的 Key 的 GET 请求、管理员会话 GET |
 | `admin_write` | 120 | 含 `admin:*` 的 Key 的非 GET 请求、管理员会话非 GET |
 
-超出限制返回 `429`，Body 的 `code` 为 `rate_limited`，响应头带 `Retry-After`（秒）。
+超出限制返回 `429`，响应体 `code` 为 `rate_limited`，响应头带 `Retry-After`（秒）。
 
 只读公开接口返回 `Cache-Control: public, max-age=…` 和 `ETag`（docs/downloads/search 300 秒，stats 60，timeline 3600，contributors 600，meta 600，feeds 300，OpenAPI 3600）。发送 `If-None-Match: "<etag>"` 可获得 `304`；错误与写响应为 `Cache-Control: no-store`。
 
@@ -152,7 +152,7 @@ curl -s "https://mcsog.ndpreforged.com/api/v1/docs/help/edit-mode?lang=zh"
 
 ## 资源下载
 
-资源数据来自站点爬虫维护的下载目录、文件库与实时上游，和网页下载页使用同一数据源；返回的下载链接直接指向官方源或镜像。
+资源数据来自站点爬虫维护的下载目录、文件库与实时上游，与网页下载页使用同一数据源；下载链接直接指向官方源或镜像。
 
 - `part`：`modrinth`、`mcdr`、`bedrock`、`beaddons`、`cores`、`tools`。
 - 资源列表条目字段：`id`、`slug`、`name`、`summary`、`icon`、`part`、`kind`、`edition`、`latestVersion`、`latestPublished`、`versions`、`loaders`、`platforms`、`tags`、`size`、`fileCount`、`downloads`、`updated`、`links`、`policy`。
@@ -179,7 +179,7 @@ curl -s "https://mcsog.ndpreforged.com/api/v1/downloads?part=modrinth&kind=plugi
 curl -s "https://mcsog.ndpreforged.com/api/v1/downloads/modrinth/veinminer?lang=zh"
 ```
 
-`data` 为 `{policy, part, item}`；`item` 在列表条目字段之外还有 `description`、`documentation`、`license`、`filesSource`、`files[]`（完整 DownloadFile 列表）以及带完整 `downloads[]` 的 `links`。跨 `part` 查找命中时，`data.part` 是实际所在目录。
+`data` 为 `{policy, part, item}`；`item` 除列表条目字段外，还含 `description`、`documentation`、`license`、`filesSource`、`files[]`（完整 DownloadFile 列表）及带完整 `downloads[]` 的 `links`。跨 `part` 查找命中时，`data.part` 为实际所在目录。
 
 ### GET /api/v1/downloads/{part}/{slug}/files
 
@@ -193,7 +193,7 @@ curl -s "https://mcsog.ndpreforged.com/api/v1/downloads/modrinth/veinminer/files
 
 ### GET /api/v1/search
 
-参数：`q`（必填，≤100 字符）、`type`（`all` 默认、`docs`、`tutorials`、`help`、`news`、`resources`）、`lang`、`limit`（1–50）、`offset`。
+参数：`q`（必填，最多 100 字符）、`type`（`all` 默认、`docs`、`tutorials`、`help`、`news`、`resources`）、`lang`、`limit`（1–50）、`offset`。
 
 ```bash
 curl -s "https://mcsog.ndpreforged.com/api/v1/search?q=server&type=all&lang=zh&limit=5"
@@ -235,7 +235,7 @@ curl -s "https://mcsog.ndpreforged.com/api/v1/meta/versions"
 
 ### GET /api/v1/feeds/json
 
-参数：`lang`。返回 `data`：`version`（JSON Feed 1.1）、`title`、`home_page_url`、`feed_url`、`description`、`language`、`items[]`、`total`。每个条目含 `id`、`url`、`title`、`content_text`、`date_modified`、`tags`，按更新时间倒序，最多 50 条。
+参数：`lang`。返回 `data`：`version`（JSON Feed 1.1）、`title`、`home_page_url`、`feed_url`、`description`、`language`、`items[]`、`total`。各条目含 `id`、`url`、`title`、`content_text`、`date_modified`、`tags`，按更新时间倒序，最多 50 条。
 
 ```bash
 curl -s "https://mcsog.ndpreforged.com/api/v1/feeds/json?lang=zh"
@@ -243,7 +243,7 @@ curl -s "https://mcsog.ndpreforged.com/api/v1/feeds/json?lang=zh"
 
 ## OpenAPI
 
-`GET /api/v1/openapi.json` 与 `GET /api/v1/openapi.yaml` 返回完整 OpenAPI 3.0.3 规范（`data` 为规范对象 / YAML 文本），包含全部参数、请求体与响应 Schema。可匿名访问。
+`GET /api/v1/openapi.json` 与 `GET /api/v1/openapi.yaml` 返回完整 OpenAPI 3.0.3 规范（`data` 为规范对象 / YAML 文本），包含全部参数、请求体与响应 Schema，可匿名访问。
 
 ```bash
 curl -s "https://mcsog.ndpreforged.com/api/v1/openapi.json" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['data']['info'])"
@@ -285,7 +285,7 @@ curl -s -H "Authorization: Bearer $MCSOG_API_KEY" \
 
 ### POST /api/v1/notify
 
-需要 `admin:notify` Bearer Key 或管理员站点会话。
+需要具备 `admin:notify` 权限的 Bearer Key 或管理员站点会话。
 
 ```bash
 curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
@@ -297,7 +297,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/notify" \
 
 ## 管理接口
 
-`/api/v1/admin/*` 是编辑后台的 JSON 网关：`GET` 需要对应功能区域的读取 scope（如 `admin:docs:read`），写请求需要对应区域的写入 scope（如 `admin:docs:write`）；也可使用通过编辑权限校验的管理员站点会话 Cookie。写请求支持可选 `Idempotency-Key`（24 小时内重放相同结果；同 Key 不同请求返回 `409 idempotency_key_reused`），响应头带 `X-Request-Id`。
+`/api/v1/admin/*` 是编辑后台的 JSON 网关：`GET` 需对应功能区域的读取 scope（如 `admin:docs:read`），写请求需对应区域的写入 scope（如 `admin:docs:write`），也可使用通过编辑权限校验的管理员站点会话 Cookie。写请求支持可选的 `Idempotency-Key`（24 小时内重放相同结果；同一 Key 用于不同请求时返回 `409 idempotency_key_reused`），响应头带 `X-Request-Id`。
 
 路由分组：`state`、`i18n`、`text`、`docs`（`source`、`preview`、增删改、`flag`、`order`、`conflicts`）、`themes`、`plugins`、`nav`、`footer`、`image`、`cover`、`blocks`、`ads`、`timeline`、`crawler`（`status`、`run`、`translate`、`stream`），以及 `POST /api/v1/notify`。各路由的请求体与响应字段以 `/api/v1/openapi.json` 为准。
 
@@ -314,7 +314,7 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/admin/docs/preview" \
 
 ## API Key 管理（站点会话）
 
-以下接口仅接受已登录站点的 Cookie 会话，只能管理当前账号自己的 Key（请求体和路径不能指定 uid）；他人的 Key 与不存在的 Key 都返回 `404`。
+以下接口仅接受已登录站点的 Cookie 会话，只能管理当前账号自己的 Key（请求体与路径均不能指定 uid）；他人的 Key 与不存在的 Key 均返回 `404`。
 
 | 方法与路径 | 请求体 | 说明 |
 | --- | --- | --- |
@@ -325,4 +325,4 @@ curl -s -X POST "https://mcsog.ndpreforged.com/api/v1/admin/docs/preview" \
 | `POST /api/v1/api-keys/{id}/toggle` | — | 启用 ↔ 禁用；已过期返回 `409` |
 | `DELETE /api/v1/api-keys/{id}` | — | 删除 |
 
-`status` 为 `active`、`disabled` 或 `expired`。`permissions` 只能从 `GET /api/v1/api-keys` 返回的 `data.permissions` 中选择，越权或不可用的 scope 会被服务端拒绝（`403`）。Key 权限修改后立即生效；被收回的权限在下次请求起不再可用。
+`status` 为 `active`、`disabled` 或 `expired`。`permissions` 只能从 `GET /api/v1/api-keys` 返回的 `data.permissions` 中选择，越权或不可用的 scope 将被服务端拒绝（`403`）。Key 权限修改后立即生效；被收回的权限自下次请求起不再可用。

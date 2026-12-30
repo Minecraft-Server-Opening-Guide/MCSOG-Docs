@@ -13,7 +13,7 @@ updated: 2026-11-27
 
 服务器启动后会在核心同级目录下释放文件
 
-下面以插件端（Paper / Purpur 这类）为例。
+以插件端（Paper / Purpur）为例。
 
 ## 一、文件夹
 
@@ -25,23 +25,23 @@ updated: 2026-11-27
 | `world_the_end/` | 末地数据 |
 | `logs/` | 运行日志 |
 | `crash-reports/` | 崩溃报告 |
-| `config/` | Paper 系的核心配置|
-| `libraries/` `versions/` `cache/` | 依赖库与缓存|
-| `mods/` | 仅**模组端**（Fabric / Forge）与混合端才有 | 
+| `config/` | Paper 系的核心配置 |
+| `libraries/` `versions/` `cache/` | 依赖库与缓存 |
+| `mods/` | 仅**模组端**（Fabric / Forge）与混合端才有 |
 
 ## 二、根目录的关键文件
 
 | 文件 | 作用 |
 | --- | --- |
 | `server.properties` | 服务器配置 |
-| `eula.txt` | 使用 |
+| `eula.txt` | EULA 许可标记 |
 | `<core>.jar` | 服务端核心 |
 | `ops.json` | OP（管理员）名单 |
 | `whitelist.json` | 白名单 |
 | `banned-players.json` / `banned-ips.json` | 封禁名单 |
-| `usercache.json` | 玩家名与 UUID 的缓存 |
-| `bukkit.yml` / `spigot.yml` | Bukkit / Spigot 层配置|
-| `purpur.yml` / `paper.yml` | 对应核心自己的配置|
+| `usercache.json` | 玩家名与 UUID 缓存 |
+| `bukkit.yml` / `spigot.yml` | Bukkit / Spigot 层配置 |
+| `purpur.yml` / `paper.yml` | 对应核心自己的配置 |
 | `commands.yml` | 命令别名与拦截映射 |
 | `permissions.yml` | 默认权限定义 |
 
@@ -60,12 +60,12 @@ updated: 2026-11-27
 | `advancements/` `stats/` | 成就与统计 |
 
 :::warn 不要编辑世界文件
-直接改 `region/` 里的文件极可能**损坏存档**。要改世界请用 `WorldEdit` 这类插件，或先停服再操作。
+直接改 `region/` 里的文件极可能**损坏存档**。要改世界请用 `WorldEdit` 等插件，或先停服再操作。
 :::
 
 ## 四、这套结构告诉你的三件事
 
-1. **备份**：`world*` 三个世界文件夹 + `plugins/` 里的配置 + `server.properties`，其余大多能自动重建。详见「备份与恢复」。
+1. **备份**：`world*` 三个世界文件夹、`plugins/` 里的配置与 `server.properties`，其余大多能自动重建。详见「备份与恢复」。
 2. **迁移**：把整个服务端目录拷到新机器，装好同版本 Java 即可。
 3. **故障排查**：先看 `logs/latest.log`，崩了再看 `crash-reports/`。
 
@@ -77,4 +77,4 @@ updated: 2026-11-27
 
 > 本篇部分内容参考自 [NitWikit（Cubic Wiki）](https://nitwikit.8aka.org/) 与 [其 GitHub 仓库](https://github.com/Cubic-Project/NitWikit)，已按本站结构重写；如与上游不一致以上游为准。
 
-> s 本文章部分由AI生成，已经人工校对
+> 部分内容由 AI 生成，已人工校对。

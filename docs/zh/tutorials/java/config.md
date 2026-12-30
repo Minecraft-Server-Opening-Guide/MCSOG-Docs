@@ -11,7 +11,7 @@ draft: false
 updated: 2026-11-27
 ---
 
-服务器第一次启动后，根目录会生成 `server.properties`。**改完必须重启服务端才生效** 。
+服务器第一次启动后，根目录会生成 `server.properties`。**修改后必须重启服务端才能生效。**
 
 ## 一、常用
 
@@ -25,25 +25,25 @@ updated: 2026-11-27
 | `gamemode` | `survival` | 新玩家默认模式：`survival`/`creative`/`adventure`/`spectator` |
 | `force-gamemode` | `false` | 设为 `true` 时，玩家每次进服都被强制改回默认模式 |
 | `pvp` | `true` | 是否允许玩家互相攻击 |
-| `allow-flight` | `false` | 生存模式是否允许飞行（装了飞行类插件建议开） |
+| `allow-flight` | `false` | 生存模式是否允许飞行（使用飞行类插件时建议开启） |
 | `spawn-protection` | `16` | 出生点保护半径，只有 OP 能在此范围内破坏/放置；`0` 为关闭 |
-| `allow-nether` | `true` | 是否允许前往下界（`false` 会禁用下界） |
+| `allow-nether` | `true` | 是否允许前往下界（`false` 时禁用下界） |
 | `generate-structures` | `true` | 新区块是否生成村庄等结构 |
 | `level-seed` | 空 | 世界种子，留空为随机 |
 | `enable-command-block` | `false` | 是否启用命令方块，**一般不建议开启**（见下） |
 | `white-list` | `false` | 是否启用白名单 |
 | `view-distance` | `10` | **视距**，最影响性能的选项之一 |
-| `simulation-distance` | `10` | **模拟距离**，决定多远范围内的实体/红石还在运算 |
+| `simulation-distance` | `10` | **模拟距离**，决定多大范围内的实体和红石仍在运算 |
 
 ### 关于视距与模拟距离
 
-这两个是**性能开销最大的旋钮**，比换核心更立竿见影：
+这两个选项对性能影响最大，调整效果往往比更换核心更直接：
 
-- `view-distance` 决定玩家能"看见"多远，调低能显著省带宽与 CPU，但远处会雾蒙蒙。
+- `view-distance` 决定玩家能“看见”多远，调低可显著减少带宽与 CPU 开销，但远处会出现雾化效果。
 - `simulation-distance` 决定多远的区块还在**运算**（刷怪、红石、作物生长）。调低它比调低视距省得更多，且不影响观感。
 
 :::tip 服务器卡先排查:
-很多"服务器卡"其实把 `simulation-distance` 从 10 降到 6 就能明显缓解。
+若服务器卡顿，将 `simulation-distance` 从 10 降到 6 往往就能明显缓解。
 :::
 
 ### 命令方块
@@ -55,15 +55,15 @@ updated: 2026-11-27
 - `online-mode=true`（默认）：会向 Mojang 校验账号，非正版客户端进不来。
 - `online-mode=false`：任何人可进，但**任何人都能冒用任意 ID**，也无法使用正版皮肤与 UUID 绑定。
 
-如果因为特殊原因必须用离线模式，通常还要配 `SkinsRestorer` 之类的皮肤插件来补回皮肤显示。
+如果因特殊原因必须使用离线模式，通常还需配置 `SkinsRestorer` 等皮肤插件，以恢复皮肤显示。
 
 :::warn 离线模式
-离线模式下账号没有任何保障：封禁可以换个 ID 绕过，管理员权限也更容易被冒用。如果确实需要请使用例如AuthMe之类的 **登陆插件**
+离线模式下账号没有任何保障：封禁后换个 ID 即可绕过，管理员权限也更易被冒用。确有需要时，请安装 AuthMe 等**登录插件**。
 :::
 
 ## 三、游戏规则（gamerule）
 
-难度、出生点保护这类在 `server.properties` 里改；而**游戏规则要用指令改**：
+难度、出生点保护等选项在 `server.properties` 中修改；**游戏规则则需通过指令修改**：
 
 ```
 /gamerule keepInventory true        死亡不掉落
@@ -79,11 +79,11 @@ updated: 2026-11-27
 1. **先停服**再改 `server.properties`（改世界相关配置时尤其要停，避免存档写入冲突）。
 2. 改完**先备份原文件**，出问题能立刻还原。
 3. 重启后看 `logs/latest.log` 确认没有配置报错。
-4. 插件配置在 `plugins/<plugin-name>/config.yml`，多数支持 `/<plugin-name> reload` 热重载——但**服务端自身的配置不支持**。
+4. 插件配置位于 `plugins/<plugin-name>/config.yml`，多数支持 `/<plugin-name> reload` 热重载，但**服务端自身的配置不支持**。
 
 ## 下一步
 
-配置完成后，把它部署到能被别人访问的环境：见 [部署到可访问环境](/tutorials/java/deploy)。
+配置完成后，即可部署到其他玩家能够访问的环境：见 [部署到可访问环境](/tutorials/java/deploy)。
 
 ---
 

@@ -11,13 +11,13 @@ draft: false
 updated: 2026-11-26
 ---
 
-这篇把 Windows 与 Linux 放在一起写。两边要做的是**同样四件事**：**确认 Java 版本 → 放行端口 → 建目录 → 装对 Java 并配好环境**。
+本篇同时介绍 Windows 与 Linux。两者的核心步骤相同：**确认 Java 版本 → 放行端口 → 创建目录 → 安装并配置 Java**。
 
-差异只在命令写法，所以每个小节里都给两套做法，**照着你自己的系统看那一半就行**。
+差异主要在于命令写法，因此每个小节均提供两套做法，**按自己的系统查看对应部分即可**。
 
 ## 第一步：先确认你要开的版本，再决定 Java
 
-**这一步做错，后面全白做。** Java 版本不匹配时服务端启动即崩，日志里会出现 `UnsupportedClassVersionError`。
+**此步出错会导致后续工作无法完成。** Java 版本不匹配时，服务端会在启动时崩溃，日志中出现 `UnsupportedClassVersionError`。
 
 | Minecraft Java 版 | 官方要求的 Java | 说明 |
 | --- | --- | --- |
@@ -80,16 +80,16 @@ sudo firewall-cmd --list-ports
 ```
 
 :::warn 用 Docker 部署时，系统防火墙无法管控容器
-如果你打算用 **Docker / Docker Compose** 部署服务端（见 [用 Docker 部署 Java 版](/tutorials/java/docker)），此时 **`ufw` 与 `firewalld` 对本节这些端口都不起作用**。
+如果打算使用 **Docker / Docker Compose** 部署服务端（见 [用 Docker 部署 Java 版](/tutorials/java/docker)），**`ufw` 与 `firewalld` 对上述端口均无法生效**。
 
-原因：Docker 启动时会自己往 `iptables` 写转发与 NAT 规则，并且把这些规则插在系统防火墙规则**之前**。所以即使你执行了 `sudo ufw deny 25565`，外部**照样能连上容器映射出来的端口**。这不是配置写错了，是 Docker 的既定行为。
+原因：Docker 启动时会自行向 `iptables` 写入转发与 NAT 规则，并将其置于系统防火墙规则**之前**。因此即使执行 `sudo ufw deny 25565`，外部**仍能连接容器映射出的端口**。这并非配置错误，而是 Docker 的既定行为。
 
 四条可行做法，**按推荐程度排序**：
 
-1. **端口只绑本机回环**（最安全、最简单）：`-p 127.0.0.1:25565:25565`，容器端口因此**完全不暴露到公网**；需要对外时再由宿主机的反向代理（Nginx `stream`、frp、加速器等）转发。
+1. **端口只绑定本机回环**（最安全、最简单）：`-p 127.0.0.1:25565:25565`，容器端口由此**完全不暴露到公网**；需要对外时，再由宿主机的反向代理（Nginx `stream`、frp、加速器等）转发。
 2. **用 [ufw-docker](https://github.com/chaifeng/ufw-docker) 脚本让 UFW 重新管得住容器**（**想让 UFW 继续当统一入口时选它**）：一条命令装好，之后就能用 `ufw route allow proto tcp from any to any port 25565` 放行容器端口、`ufw route delete allow …` 收回，**既不用禁用 Docker 的 iptables，也不用自己写 iptables 规则**。详见 [用 Docker 部署 Java 版 → 5.2 正确的四种做法](/tutorials/java/docker#52-正确的四种做法)。
 3. **用 `DOCKER-USER` 链手工写规则**：这是 Docker 专门留给用户的链，Docker 自己不会覆盖它，适合只做少量来源限制的场景。
-4. 在 `/etc/docker/daemon.json` 写 `"iptables": false` 后自行维护转发规则——**会同时失去端口映射能力（除非你自己配 NAT），不建议新手使用**。
+4. 在 `/etc/docker/daemon.json` 中写入 `"iptables": false` 后自行维护转发规则——**同时会失去端口映射能力（除非自行配置 NAT），不建议新手使用**。
 
 完整说明见 [用 Docker 部署 Java 版 → 网络与防火墙](/tutorials/java/docker#5-网络与防火墙最容易踩坑的一节)。
 :::
@@ -109,7 +109,7 @@ sudo ss -tlnp | grep 25565
 ## 第三步：创建目录
 
 :::warn 路径不要带中文和空格
-`C:\我的服务器\1.20 服务端\` 或 `/home/我的服务器/` 这类路径会让部分启动脚本、插件配置解析出错，报错信息往往还很难懂。**统一用纯英文、无空格的短路径。**
+`C:\我的服务器\1.20 服务端\` 或 `/home/我的服务器/` 这类路径可能导致部分启动脚本、插件配置解析出错，且报错信息通常难以理解。**请统一使用纯英文、无空格的短路径。**
 :::
 
 两边用**同一套结构**，将来从 Windows 迁到 Linux 只需整体拷过去：
@@ -132,7 +132,7 @@ mcserver/
 New-Item -ItemType Directory -Force -Path C:\mcserver\survival, C:\mcserver\backups
 ```
 
-**Linux**（用专用用户，不要用 root 跑服务端）：
+**Linux**（使用专用用户，不要以 root 运行服务端）：
 
 ```bash
 sudo useradd -r -m -d /opt/mcserver mcserver
@@ -228,7 +228,7 @@ which java
 
 ### 多版本共存
 
-**Windows** 没有 `update-alternatives`，最稳的做法是：装多个 JDK，不改系统默认，而是在每个服务端的启动脚本里写死 `java.exe` 的绝对路径。
+**Windows** 没有 `update-alternatives`。最稳妥的做法是安装多个 JDK，不修改系统默认版本，而在每个服务端的启动脚本中写死 `java.exe` 的绝对路径。
 
 `C:\mcserver\survival\start.bat`：
 
@@ -239,9 +239,9 @@ cd /d "%~dp0"
 pause
 ```
 
-- **路径一定要用双引号包住**——`Program Files` 里有空格，不加引号必然失败
+- **路径必须用双引号包裹**——`Program Files` 中有空格，不加引号必然失败
 - `cd /d "%~dp0"` 让工作目录固定为脚本所在目录
-- `pause` 让窗口在出错时**不要立刻关闭**，否则看不到报错
+- `pause` 可防止窗口在出错时**立即关闭**，否则看不到报错信息
 
 **Linux** 用 `update-alternatives` 切换，或在 `start.sh` 中写死路径：
 

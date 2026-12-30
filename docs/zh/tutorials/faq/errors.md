@@ -10,12 +10,10 @@ draft: false
 updated: 2026-12-29
 ---
 
-这一篇讲的是**报错怎么读、不兼容怎么定位**。它不打算穷举所有异常，而是给你一套判断顺序：先分清「插件抛了个异常但服务端还活着」和「服务端直接崩了」，再顺着堆栈找到根因，最后用最小化测试确认。
-
-不兼容是 Java 版服务端里最费时间的一类故障，因为它经常**不给明确提示**，或者给出的类名和真正的原因毫无关系。凡是本文没有把握的地方，都会写「以官方文档为准」，而不是编一个看起来合理的解释。
+排查 Java 版服务端报错时，先区分插件异常与服务端崩溃，再沿堆栈查找根因，最后用最小化测试验证。兼容性问题的报错不一定直接指出原因，不能仅凭异常中的类名判断。
 
 :::note
-AI赋能的日志诊断工具 [日志诊断](https://mcsog.ndpreforged.com/tools/crash)
+也可使用站点的 AI [日志诊断](https://mcsog.ndpreforged.com/tools/crash) 工具辅助排查。
 :::
 
 ## 1. 怎么读一份报错
@@ -51,7 +49,7 @@ Get-ChildItem crash-reports | Sort-Object LastWriteTime -Descending | Select-Obj
 
 ### 1.2 插件异常与致命崩溃的区别
 
-这两者要分开处理，否则很容易在一堆无关的红字里迷路。
+优先根据服务端是否继续运行来区分两类故障。
 
 | | 插件异常（多数情况） | 致命崩溃 |
 | --- | --- | --- |
@@ -73,7 +71,7 @@ java.lang.NullPointerException: Cannot invoke "java.lang.String.toLowerCase()" b
 [12:00:02 INFO]: Player Steve joined the game
 ```
 
-关键点是最后一行：**异常之后服务端照常处理了下一个事件**，说明它是被框架捕获的插件级错误。
+最后一行表明服务端在异常后仍能处理玩家加入事件。这是被框架捕获的插件异常，并非服务端崩溃。
 
 ### 1.3 Java 堆栈怎么读
 
@@ -104,7 +102,7 @@ Caused by: java.lang.ClassNotFoundException: com.example.lib.RequiredLib
 - `~[MyPlugin-1.2.3.jar:?]` 是来源标记，说明这个栈帧来自哪个 jar；`~[?:?]` 表示来源未知。
 
 :::tip 只看两行
-一份堆栈里真正有用的是**第一个异常的标题行**和**最后一个 `Caused by` 的标题行**。中间几十行 `at` 绝大多数是框架自己的调用链。找到这两行之后，再回头找**第一个 `at` 里出现的、属于你自己插件的包名**，那通常就是出问题的代码位置。
+先读第一条异常和最后一条 `Caused by` 的标题行，再在 `at` 栈帧中查找最先出现的插件包名，定位相关代码。
 :::
 
 行号是给作者定位代码用的：如果出错的是你自己的插件，行号可以直接对着源码看；如果是第三方插件，行号只能帮你判断「是哪个功能出的问题」，没有更多用处。
@@ -184,7 +182,7 @@ Caused by: java.lang.ClassNotFoundException: net.minecraft.server.v1_20_R1.Minec
 ```
 
 :::tip 不要一次换掉所有东西
-「把所有插件升到最新版」会让变量从 1 个变成 N 个，之后再想定位就得从头再来。**一次只动一个变量。**
+一次只调整一个变量。批量升级插件后，即使故障消失，也难以判断是哪项变更起了作用。
 :::
 
 ### 2.4 `/plugins` 的颜色与控制台
@@ -201,7 +199,7 @@ org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins
 [12:00:02 WARN]: [MyPlugin] Disabling MyPlugin v1.2.3
 ```
 
-用插件名搜日志，一般几秒钟就能看到原因。前置相关的细节见 [常用前置插件](/tutorials/java/plugin-deps)，插件安装与加载的基础见 [插件入门](/tutorials/java/plugins)。
+在日志中搜索插件名，定位加载失败的原因。依赖项见 [常用前置插件](/tutorials/java/plugin-deps)，安装与加载流程见 [插件入门](/tutorials/java/plugins)。
 
 ## 3. 核心不兼容
 
@@ -350,7 +348,7 @@ kill <PID>
 You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
 ```
 
-这不是崩溃，而是服务端的正常拒绝启动。把服务端目录下的 `eula.txt` 改成 `eula=true` 后重启即可。**只有在你确实阅读并同意 Minecraft EULA 的前提下才这么做**，协议原文以官方页面为准。
+这是因未同意协议而停止启动，并非崩溃。阅读并同意官方 Minecraft EULA 后，将服务端目录下的 `eula.txt` 设置为 `eula=true`，再重启服务端。
 
 ### 4.4 内存相关报错
 
@@ -466,7 +464,7 @@ Description: Ticking block entity
 
 ### 5.3 去求助时该给什么
 
-在群里或 issue 里问之前，把这些准备好。信息越全，别人越可能一眼看出问题：
+在群聊或 issue 中求助时，附上以下信息：
 
 - **完整的日志片段**：从第一个 `ERROR` 或 `Exception` 开始，到该异常结束，**包含所有 `Caused by`**。不要只截三行，也不要用手机拍屏幕。
 - **崩溃报告**：如果是崩溃，附上 `crash-reports/` 里对应的那份文件，它已经包含版本与环境信息。

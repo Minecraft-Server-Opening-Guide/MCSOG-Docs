@@ -8,12 +8,12 @@ auto: true
 
 # Minecraft 版本时间线（Java 版与基岩版）
 
-> 本页由站点爬虫自动生成并随每次爬取刷新。Java 版数据来自 [Mojang 官方版本清单](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)；基岩版数据来自站点维护的版本历史表。
+> 本页随站点爬取自动生成。Java 版数据取自 [Mojang 官方版本清单](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)，基岩版数据取自本站维护的版本历史表。
 >
 > 收录范围：Java 版 **921** 条（正式版 **103** 条），基岩版 **283** 条。
 
 
-看这张图能直接读出节奏变化：
+下图按年份统计 Java 版正式版发布数量：
 
 ```echarts
 {

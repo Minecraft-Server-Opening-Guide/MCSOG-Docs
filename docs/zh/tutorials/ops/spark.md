@@ -10,9 +10,9 @@ draft: false
 updated: 2026-12-29
 ---
 
-服务器"卡"是一个现象，不是一个原因。玩家说卡，可能是某个插件占满了主线程、可能是实体太多、可能是玩家在跑图导致区块实时生成，也可能是宿主机 CPU 被限流或超售。**spark 的价值在于把"卡"从一种感受变成一份可以指着看的证据**：哪条调用路径、哪个插件、占了多少百分比。
+服务器卡顿可能源于插件占用主线程、实体堆积、区块实时生成，或宿主机 CPU 限流和超售。**spark** 可用调用路径、插件和采样占比等数据帮助定位瓶颈。
 
-本篇只讲 spark 本身怎么用。调优方向见 [性能优化](/tutorials/java/optimize)，实体堆积见 [实体与掉落物堆积](/tutorials/faq/entity-lag)，崩溃与报错见 [[JAVA] 常见问题](/tutorials/faq/faq-java)。
+本文介绍 spark 的使用方法。调优见 [性能优化](/tutorials/java/optimize)，实体堆积见 [实体与掉落物堆积](/tutorials/faq/entity-lag)，崩溃与报错见 [[JAVA] 常见问题](/tutorials/faq/faq-java)。
 
 :::warn 命令以官方文档为准
 本文列出的命令与选项来自 spark 官方文档（spark.lucko.me/docs）与 PaperMC 文档，并已逐条核对。**spark 在不同平台、不同大版本上可用的子命令与选项略有差异**；动手前先用 `/spark` 或 Tab 补全确认你这一版支持哪些参数，不要凭记忆拼选项。
@@ -30,10 +30,10 @@ spark 是一个性能分析工具（profiler），官方把它定位为"面向 M
 | Memory Inspection（内存检查） | 堆里什么占得最多？GC 停顿多不多？ |
 | Health Reporting（健康度报告） | TPS、CPU、内存、磁盘的长期状态如何？ |
 
-它同时是一个网站：spark.lucko.me 既是官网，也是在线的报告查看器（viewer）。你在游戏里跑完一次采样，数据会上传，然后给你一个链接，用浏览器打开就能看调用树、火焰图等。
+采样完成后，spark 会上传数据并返回报告链接。用浏览器打开链接，即可在官网 spark.lucko.me 的在线查看器中查看调用树和火焰图等信息。
 
 :::note
-看不懂英文的Spark报告？快试试本站的中文Spark报告查看器 [Spark报告查看](https://mcsog.ndpreforged.com/tools/spark)
+也可使用本站的中文 [Spark报告查看](https://mcsog.ndpreforged.com/tools/spark) 工具。
 :::
 
 几点需要先建立的认知：
@@ -448,7 +448,7 @@ spark 是采样型分析器，开销比插桩小得多，但**不是零**：
 - **分配分析（`--alloc`）与 heapdump 更重**：前者需要 HotSpot 调试符号（Java 11 及以上通常自带），后者要写大文件并让 JVM 停顿。
 
 :::warn 不要让分析器一直跑
-采样是为了回答一个具体问题，采完就停。用 `--timeout` 让它自己停是最省心的做法。**在已经卡的服务器上长期挂着分析器，只会让情况更糟。**
+针对具体问题设置采样窗口，建议用 `--timeout` 自动结束。服务器已经卡顿时，不宜长时间运行分析器。
 :::
 
 ### 6.2 分享报告与隐私
@@ -492,7 +492,7 @@ spark 是采样型分析器，开销比插桩小得多，但**不是零**：
 
 ### 6.4 什么时候不该用 spark
 
-玩家只是延迟高时，先 `/spark ping`，那可能是网络路径问题；服务端起不来或崩溃时去看日志与崩溃报告，profiler 帮不上忙；TPS 正常但玩家仍说"卡"时，先确认是不是客户端渲染、视距或网络抖动，而不是盲目上分析器。
+只有网络延迟偏高时，先用 `/spark ping` 排查网络路径；服务端无法启动或已经崩溃时，先查日志与崩溃报告。若 TPS 正常但玩家仍感到卡顿，先检查客户端渲染、视距与网络抖动，再决定是否采样。
 
 配套阅读：[性能优化](/tutorials/java/optimize)（配置与 JVM 调优）、[实体与掉落物堆积](/tutorials/faq/entity-lag)（实体过多）、[系统安全加固](/tutorials/ops/system-security)（主机侧加固）、[备份与恢复](/tutorials/java/backup)（改动前的兜底）。
 

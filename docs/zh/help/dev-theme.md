@@ -22,7 +22,7 @@ theme/
     └── icons/               ← 可选。图标库
 ```
 
-支持增量替换（仅替换定义的部分[token.css]）
+支持增量替换：仅需提供要覆盖的 tokens.css 内容。
 
 ---
 
@@ -56,7 +56,7 @@ theme/
 
 ## 3. 样式文件与加载顺序
 
-放在 `css/` 下，按下面的顺序加载。这个顺序不能变，后面的文件依赖前面的。
+样式文件位于 `css/`，按下表顺序加载；后续文件依赖前置文件，请勿调整顺序。
 
 | 顺序 | 文件 | 职责 |
 |---|---|---|
@@ -83,7 +83,7 @@ theme/
 
 ## 4. 设计令牌
 
-`tokens.css` 里定义全部 CSS 变量，共 211 个。变量名统一前缀 `--mcsog-`。
+`tokens.css` 定义全部 CSS 变量，共 211 个，变量名统一以 `--mcsog-` 为前缀。
 
 主要分组：
 
@@ -101,8 +101,8 @@ theme/
 | 字号 | `--mcsog-fs-12` … `--mcsog-fs-24` | |
 | 动效 | `--mcsog-dur-fast` `--mcsog-ease-out` | 时长与缓动 |
 
-**深色模式**：`tokens.css` 里同时定义 `:root`（浅色）和 `[data-theme="dark"]`（深色）两套值。
-新主题必须两套都给，否则深色模式下会出现不可读的配色。
+**深色模式**：`tokens.css` 同时定义 `:root`（浅色）和 `[data-theme="dark"]`（深色）两套值。
+新主题必须同时提供，否则深色模式下会出现不可读的配色。
 
 最小可用主题示例：
 
@@ -122,7 +122,7 @@ theme/
 
 ## 5. 字体
 
-字体文件放 `fonts/`，`fonts.css` 里用**相对路径**引用：
+字体文件置于 `fonts/`，并在 `fonts.css` 中以**相对路径**引用：
 
 ```css
 @font-face {
@@ -133,8 +133,8 @@ theme/
 }
 ```
 
-`url('../fonts/...')` 这个写法是约定：服务端会把 `fonts.css` 内联进 HTML，
-并把 `../fonts/` 重写成该主题的实际地址。写绝对路径会让别的主题用不了自己的字体。
+`url('../fonts/...')` 是约定写法：服务端会将 `fonts.css` 内联进 HTML，
+并把 `../fonts/` 重写为该主题的实际地址。使用绝对路径会导致其他主题无法使用自己的字体。
 
 字体文件名建议带内容哈希（如 `MySans-Regular.a1b2c3d4.woff2`），便于长缓存。
 
@@ -142,9 +142,9 @@ theme/
 
 ## 6. 图标
 
-图标库是 SVG sprite，放 `icons/hmos.svg`，每个图标一个 `<symbol id="名字">`。
+图标库采用 SVG sprite，位于 `icons/hmos.svg`，每个图标对应一个 `<symbol id="名字">`。
 
-当前默认主题提供 39 个图标，常用 ID：
+默认主题提供 39 个图标，常用 ID 如下：
 
 ```
 home  search  clock  random  book-open  server  box  download  package
@@ -160,14 +160,14 @@ info  alert-circle  warn-triangle  sparkle  sun  moon  auto  contrast
 <svg class="mcsog-icon"><use href="/assets/theme/<主题ID>/icons/hmos.svg#名字"></use></svg>
 ```
 
-**新主题不必提供全部 39 个**，但用到的必须存在，否则那个位置会显示空白。
-不提供 `icons/hmos.svg` 时会退回站点共享的 `/assets/icons/hmos.svg`。
+**新主题无需提供全部 39 个图标**，但用到的图标必须存在，否则对应位置会显示空白。
+未提供 `icons/hmos.svg` 时，将回退至站点共享的 `/assets/icons/hmos.svg`。
 
 ---
 
 ## 7. 其他资源
 
-主题目录里可以放任意文件（图片、纹理等），按相对路径引用：
+主题目录可存放图片、纹理等任意资源，并按相对路径引用：
 
 ```
 theme/MyTheme/img/pattern.svg
@@ -177,27 +177,27 @@ theme/MyTheme/img/pattern.svg
 background-image: url('../img/pattern.svg');
 ```
 
-只允许通过 `/assets/theme/<主题ID>/...` 访问，路径不能跳出主题目录。
+资源仅可通过 `/assets/theme/<主题ID>/...` 访问，路径不得超出主题目录。
 
 ---
 
 ## 8. 加载与切换机制
 
-理解这几条能省很多调试时间：
+了解以下机制可减少调试时间：
 
-1. **选择存在 cookie `mcsog_theme`**，值是主题 ID，有效期一年。
-2. **未知或已删除的主题 ID 会自动退回 `Default`**，不会白屏。
-3. **文件地址是 `/assets/theme/<ID>/css/...`**，由 nginx 静态直出，不走 PHP。
-   缓存策略是 `immutable` + ETag，主题文件改了要改文件名或等缓存过期。
-4. **页面 HTML 有服务端缓存，缓存键包含主题 ID**，所以不同主题互不干扰。
-   改完主题若没生效，清一次缓存：`rm -f /www/wwwroot/mcsog/var/cache/shell-*.html*`
+1. **主题选择保存在 Cookie `mcsog_theme` 中**，值为主题 ID，有效期一年。
+2. **未知或已删除的主题 ID 会自动回退至 `Default`**，不会白屏。
+3. **文件地址为 `/assets/theme/<ID>/css/...`**，由 nginx 静态提供，不经过 PHP。
+   缓存策略为 `immutable` + ETag；主题文件变更后需修改文件名或等待缓存过期。
+4. **页面 HTML 采用服务端缓存，缓存键包含主题 ID**，不同主题互不干扰。
+   修改主题后若未生效，请清一次缓存：`rm -f /www/wwwroot/mcsog/var/cache/shell-*.html*`
 5. **`fonts.css` 会被内联**，图标 sprite 地址通过 `window.__MCSOG_BOOT__.theme.iconSprite` 下发。
 
 ---
 
 ## 9. 制作一个本地主题
 
-主题包就是一个文件夹，最少只要两个文件：`theme.json` 和 `css/tokens.css`。做好后直接在浏览器里导入预览，不用碰服务器。
+主题包即一个文件夹，最少只需 `theme.json` 与 `css/tokens.css`。完成后可直接在浏览器中导入预览，无需操作服务器。
 
 ### 9.1 最小可用的主题
 
@@ -226,7 +226,7 @@ MyTheme/
 }
 ```
 
-`css/tokens.css` 只写要改的变量，没写的沿用默认主题：
+`css/tokens.css` 只需填写要覆盖的变量，未填写的沿用默认主题：
 
 ```css
 :root {
@@ -236,11 +236,11 @@ MyTheme/
 }
 ```
 
-**关键规则**：`id` 必须和文件夹名完全一致，否则主题不会出现在列表里。
+**关键规则**：`id` 必须与文件夹名完全一致，否则主题不会出现在列表中。
 
 ### 9.2 能覆盖哪些文件
 
-主题只要提供同名文件，就叠在默认主题对应文件之上：
+提供同名文件即可覆盖默认主题的对应文件：
 
 ```
 MyTheme/
@@ -258,13 +258,13 @@ MyTheme/
     └── icon.svg        图标
 ```
 
-想改按钮就新建 `css/components.css` 写你的规则，不用复制另外九百条。**只换配色就只放 `tokens.css`**，其余删掉即可，不会被请求。
+要修改按钮样式，只需新建 `css/components.css` 并写入规则，无需复制其余数百条样式。**仅更换配色时只需保留 `tokens.css`**，可删除其余文件，不会被请求。
 
 ### 9.3 导入并预览
 
 **第一步：准备包**
 
-把主题文件夹打包成 zip，或者直接留着文件夹——两种都能导入。
+将主题文件夹打包为 zip，或直接保留文件夹，两种方式均可导入。
 
 ```
 MyTheme.zip          ← 整个文件夹压成 zip
@@ -273,11 +273,11 @@ MyTheme.zip          ← 整个文件夹压成 zip
         └── css/tokens.css
 ```
 
-压缩包里带一层同名文件夹没关系，导入时会自动剥掉。
+压缩包内可带一层同名文件夹，导入时会自动去除。
 
 **第二步：打开开发者选项**
 
-页脚的版本号（形如 `:3989115b31`）**连点 10 次**，会提示「已开启开发者模式」，此时 **设置** 页多出「开发者选项」标签。
+连续点击页脚版本号（形如 `:3989115b31`）**10 次**，会提示「已开启开发者模式」，随后 **设置** 页新增「开发者选项」标签。
 
 **第三步：导入**
 
@@ -286,7 +286,7 @@ MyTheme.zip          ← 整个文件夹压成 zip
 - 点 **「选择文件夹」** → 选 `MyTheme/` 整个目录
 - 或点 **「选择文件或 zip」** → 选 `MyTheme.zip`
 
-不区分主题和插件，导入时读清单自动判断：有 `theme.json` 就是主题包，有 `meta.json` 就是插件。
+导入时无需区分主题与插件，系统根据清单自动判断：含 `theme.json` 为主题包，含 `meta.json` 为插件。
 
 **第四步：启用**
 
@@ -301,7 +301,7 @@ v1.0.0  name
 
 **第五步：选中**
 
-进入 **设置 → 外观 → 主题设置**，会看到多出一张带橙色「本地」标记的卡片，点击后可以预览
+进入 **设置 → 外观 → 主题设置**，会出现一张带橙色「本地」标记的卡片，点击后可预览。
 
 ### 9.4 管理本地主题
 
@@ -313,7 +313,7 @@ v1.0.0  name
 | **更新** | 重新选择文件夹，用当前内容覆盖已导入的版本 |
 | **删除** | 从浏览器里彻底移除，同时停止使用 |
 
-> 文件夹导入模式下，改动主题文件后，用「更新」重新导入即可看到新效果，不用删除再重新加一遍。
+> 通过文件夹导入时，修改主题文件后使用「更新」重新导入即可生效，无需删除后重新添加。
 
 ### 9.5 本地主题的限制
 
@@ -326,19 +326,19 @@ v1.0.0  name
 
 ### 9.6 交给管理人员
 
-本地预览满意后，把主题文件夹交给站点管理员。管理员会把它放进仓库并部署，之后所有访客都能在外观设置里选到它。
+本地预览满意后，将主题文件夹交给站点管理员。管理员会将其放入仓库并部署，部署后所有访客均可在设置中选择。
 
-交给管理员时提供这两样就够：
+交给管理员时，提供以下两项即可：
 
 1. 主题文件夹（或 zip）
 2. 一句话说明这是什么主题
 
-本地导入的版本只在你自己浏览器里，管理员需要重新放一份到站点目录，这一步由管理员完成。
+本地导入的版本仅存在于你的浏览器中，管理员需重新放置一份到站点目录，由其完成部署。
 
 
 ### 9.7 消息组件
 
-消息（顶栏信封图标、下拉消息盒、消息页、设置页的插件通知区、发送消息工具）的样式同样走主题覆盖：`theme/Default/css/components.css` 先加载，主题自己的 `css/components.css` 后加载。组件里没有用固定颜色或 `!important` 压住主题令牌，换配色优先改 `tokens.css`；要改形状或尺寸，在主题的 `components.css` 里写同名选择器即可，不需要提高优先级。
+消息组件（顶栏信封图标、下拉消息盒、消息页、设置页的插件通知区域、发送消息工具）的样式同样支持主题覆盖：先加载 `theme/Default/css/components.css`，再加载主题自己的 `css/components.css`。这些组件未使用固定颜色或 `!important` 压制主题令牌，换配色优先修改 `tokens.css`；如需调整形状或尺寸，在主题的 `components.css` 中用同名选择器覆盖即可，无需提高优先级。
 
 | 位置 | 可覆盖的类名 |
 |---|---|
@@ -349,7 +349,7 @@ v1.0.0  name
 | 设置页插件通知 | `.mcsog-settings__plugin-notify`、`.mcsog-settings__plugin-empty` |
 | 发送消息工具 | `.mcsog-tool-messages` 及其 `__form` / `__input` / `__textarea` / `__result` |
 
-除通用令牌（`--mcsog-bg-card`、`--mcsog-text-1`…、`--mcsog-line-1`、`--mcsog-brand-lime`、`--mcsog-tint-lime`、`--mcsog-state-danger`、字号与圆角等）外，下拉盒还有自己的局部变量：
+除通用令牌（`--mcsog-bg-card`、`--mcsog-text-1`…、`--mcsog-line-1`、`--mcsog-brand-lime`、`--mcsog-tint-lime`、`--mcsog-state-danger`、字号与圆角等）外，下拉消息盒还提供局部变量：
 
 | 变量 | 默认 | 作用 |
 |---|---|---|
@@ -367,11 +367,11 @@ v1.0.0  name
 }
 ```
 
-展开/收起用 `.mcsog-is-open`、清空用 `.mcsog-is-clearing`、查看全部的离场用 `.mcsog-is-leaving` 做状态切换，过渡由 `--mcsog-dur-base`、`--mcsog-dur-fast`、`--mcsog-ease-out` 控制。主题若改这几个动效令牌，下拉盒、清空与查看全部的动画会一起变化；若要关闭动画，可覆盖这三个状态规则或直接设置 `transition: none`。
+展开 / 收起通过 `.mcsog-is-open`、清空通过 `.mcsog-is-clearing`、查看全部的离场通过 `.mcsog-is-leaving` 切换状态，过渡由 `--mcsog-dur-base`、`--mcsog-dur-fast`、`--mcsog-ease-out` 控制。主题修改这些动效令牌后，下拉盒、清空与查看全部的动画会同步变化；如需关闭动画，可覆盖对应状态规则或设置 `transition: none`。
 
 ## 10. 主题包注册 / 覆盖动效（motion.json）
 
-站点的 UI 增强动效（下拉菜单、弹窗、消息盒、选择器、复选框、开关、标签页、轻提示、按钮、底部导航）**可以由主题包改写**。最省事的方式是在主题根目录放一个可选的 `motion.json`，按「部分 → 字段」声明动效参数；站点会把它变成 `:root` 上的一组 CSS 变量，增强样式表（`Default/css/ui-enhance.css`，每套主题都会加载）用 `var(--mcsog-ue-…, 内置默认值)` 读取。**没写的字段保持默认主题的动效**，所以只声明想改的部分即可。
+站点的 UI 增强动效（下拉菜单、弹窗、消息盒、选择器、复选框、开关、标签页、轻提示、按钮、底部导航）**可由主题包改写**。最简便的方式是在主题根目录放置可选的 `motion.json`，按「部分 → 字段」声明参数；站点会将其转换为 `:root` 上的 CSS 变量，供增强样式表（`Default/css/ui-enhance.css`，每套主题均会加载）通过 `var(--mcsog-ue-…, 内置默认值)` 读取。**未声明的字段保持默认主题动效**，只需声明需要修改的部分。
 
 ### 10.1 文件位置
 
@@ -379,7 +379,7 @@ v1.0.0  name
 theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 ```
 
-本地导入的主题（开发者选项 → 本地主题包）同样支持：包里带 `motion.json` 时，在浏览器里预览也会立即套用，不需要部署。
+本地导入的主题（开发者选项 → 本地主题包）同样支持：包含 `motion.json` 时，浏览器预览会立即应用，无需部署。
 
 ### 10.2 格式
 
@@ -392,7 +392,7 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 }
 ```
 
-`version` 仅为记录，可省略；`parts` 也可省略，直接把部分名写在顶层。未知的部分或字段会被忽略，值不合法（类型不对）的字段也会被忽略并沿用默认，不会影响页面其它部分。
+`version` 仅作记录，可省略；`parts` 也可省略，此时将部分名直接写在顶层。未知部分或字段会被忽略；类型不合法时同样忽略并沿用默认值，不影响页面其余部分。
 
 ### 10.3 可覆盖的部分与字段
 
@@ -411,7 +411,7 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 
 | `glass` | 液态玻璃组件（官方 `GlassToaster` / `GlassTabBar` 及主题可调的光学参数）：toast 的 `tint` / `blur` / `darkBorderAlpha`；其余为折射 / 色散 / 磨砂配比 | `tint` `0.6`（0–1 色罩）· `blur` `10.25`（px，磨砂模糊）· `refraction` `1` · `dispersion` `0.12`（toast 默认按组件用 `0`，此处为统一变量）· `bendDepth` `0.7` · `bendCurve` `12` · `saturation` `1.5` · `frostMix` `0.89` · `frostEdge` `1.15` · `darkBorderAlpha` `0.22`（深色玻璃内缘线透明度，站点把上游 `.79` 降到 `.22`，避免深色堆叠露出亮白细线） |
 
-**取值类型**（不合法会被忽略）：
+**取值类型**（不合法时忽略）：
 
 | 类型 | 写法 | 示例 |
 |---|---|---|
@@ -443,7 +443,7 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 }
 ```
 
-效果：切到这个主题（cookie `mcsog_theme=MyTheme`）后，语言 / 用户 / 插件 / 顶栏更多菜单展开用 560ms 的过冲缓动、从 -16px / 0.92 缩放弹入（原先 0.44s、-8px、0.82），菜单项每项间隔 36ms 浮现；复选框按下缩到 0.78、勾选弹跳 420ms；轻提示入场 0.72s、离场 260ms。切回 `Default` 立即恢复默认动效，互不影响。
+效果：切换至该主题（Cookie `mcsog_theme=MyTheme`）后，语言、用户、插件与顶栏更多菜单以 560ms 过冲缓动展开，并从 -16px / 0.92 缩放进入（原为 0.44s、-8px、0.82），菜单项以 36ms 间隔依次出现；复选框按下缩至 0.78，勾选弹跳为 420ms；轻提示入场 0.72s、离场 260ms。切回 `Default` 后立即恢复默认动效，互不影响。
 
 ### 10.5 自定义关键帧（enter / leave / pop）
 
@@ -466,11 +466,11 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 }
 ```
 
-`enter` / `leave` 目前作用于顶栏「更多」菜单与插件菜单的 `animation`；语言切换、用户菜单、消息盒是 `transition` 驱动（没有独立关键帧名），用 `duration` / `easing` / `offset` / `scale` 调整。关键帧若没有定义，相应元素的入场动画不会播放（内容仍会正常显示）；用 `prefers-reduced-motion` 关闭动画的设置照常优先于这些值。
+`enter` / `leave` 目前作用于顶栏「更多」菜单与插件菜单的 `animation`；语言切换、用户菜单与消息盒由 `transition` 驱动（无独立关键帧名），应使用 `duration` / `easing` / `offset` / `scale` 调整。若未定义相应关键帧，元素的入场动画不会播放，但内容仍正常显示；`prefers-reduced-motion` 关闭动画的设置仍优先于这些值。
 
 ### 10.6 等价的 CSS 变量（进阶）
 
-`motion.json` 的每个字段就是一条 CSS 自定义属性，命名规则：`--mcsog-ue-<部分>-<字段>`，**部分名与字段名由驼峰转短横线**（`itemDuration` → `item-duration`，`bottomNav` → `bottom-nav`）：
+`motion.json` 的每个字段对应一条 CSS 自定义属性，命名规则为 `--mcsog-ue-<部分>-<字段>`，其中**部分名与字段名由驼峰转为短横线**（`itemDuration` → `item-duration`，`bottomNav` → `bottom-nav`）：
 
 ```
 --mcsog-ue-dropdown-duration: 560ms;
@@ -481,14 +481,14 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 --mcsog-ue-bottom-nav-goo-duration: 0.6s;
 ```
 
-非 `bottomNav` 的变量也可以直接写在主题的 `css/tokens.css` 里（`:root { … }`）；`bottomNav` 的覆盖规则只在主题带 `motion.json` 时激活（站点会在 `<html>` 上加 `data-mcsog-motion="1"`），避免误伤主题自己在 `motion.css` 里写的底栏动画。主题声明了 `motion.json` 后，站点会在 HTML 里输出：
+除 `bottomNav` 外的变量可直接写入主题的 `css/tokens.css`（`:root { … }`）；`bottomNav` 的覆盖规则仅在主题包含 `motion.json` 时生效（站点会在 `<html>` 上添加 `data-mcsog-motion="1"`），以免影响主题在 `motion.css` 中自行编写的底栏动画。声明 `motion.json` 后，站点会在 HTML 中输出：
 
 ```html
 <html … data-mcsog-motion="1">
 <style data-mcsog-motion="1">:root{--mcsog-ue-dropdown-duration:560ms;…}</style>
 ```
 
-`motion.json` 更新后，带 `?v=` 的页面 HTML 缓存键会随文件指纹（修改时间 + 大小）变化，无需手清 shell 缓存；主题自己的 CSS 文件仍是 immutable 长缓存，改 `@keyframes` 所在文件时请清一次 `var/cache/shell-*.html*` 或等缓存过期（本地主题预览无缓存，保存后重导入即可）。
+更新 `motion.json` 后，带 `?v=` 的页面 HTML 缓存键会随文件指纹（修改时间与大小）变化，无需手动清理 shell 缓存。主题的 CSS 文件仍采用 immutable 长缓存；修改 `@keyframes` 所在文件时，请清理一次 `var/cache/shell-*.html*` 或等待缓存过期（本地主题预览不缓存，保存后重新导入即可）。
 
 ### 10.7 主题包覆盖液态玻璃组件、下拉表面与设置控件
 
@@ -504,7 +504,7 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 | Spark 工具页开关 `.mcsog-spark-switch`（`label > input[type=checkbox] + .mcsog-spark-switch-slider`） | 同样改为官方 `GlassSwitch`：原生轨道 `.mcsog-spark-switch-slider` 隐藏（`.mcsog-ue-control-original`），保留 React 受控 `input` 作为状态与事件入口；点击玻璃开关时触发 `input.click()`，`input.checked` 变化自动同步回玻璃控件 | 保持站点原生开关（CSS 过渡走 `motion.json` 的 `switch.*`） |
 | 所有原生单滑块 `input[type="range"]`（底栏透明度 `#mcsog-ue-opacity-range`、命令生成器 `.mcsog-tool-input` 的 slider 字段等）及所有两点式 `.mcsog-preview__dual`（插件配置 `data-cfg-thumb=low/high`、投影预览工具 litematic 的 `[data-mcsog-preview-min]` / `[data-mcsog-preview-max]`、任意含两个 range 的同类容器） | 改为官方 `GlassSlider`（`@ui-sdk/vue/slider` + 透镜画布，默认光学参数 `restFrost 1` / `lensScale 1` / `refraction 37` / `dispersion 0.12` / `rimIntensity 0.55`；站点控件统一 `size:"sm"`（比原版 md 小一档：轨道 12→8px、轨道区 33.5→25px、圆头 49.5→33px）），强调色由 `--mcsog-ue-slider-accent` 决定；两点式渲染为上下两条 GlassSlider（下限 / 上限，插件配置读取原 `aria-label`，litematic 用 下限 / 上限 + 读数）。**方向：下限（low / min）那条的已填充段从滑块位置向右端铺（即从右往左、朝上限方向；GlassSlider 本地扩展 `fillFrom:"end"`），上限（high / max）保持从左端铺到滑块（`fillFrom:"start"`）；拖动态 / 聚焦态 / 无 WebGL 的 CSS 回退同样镜像。两种来源的数值与交互语义不变。**拖动回写隐藏原生 input 并派发 `input`（停手约 140ms 后补 `change`）；站点脚本程序化改 `min/max/step/value/disabled`（加载 / 清除 litematic、命令预设等）由 130ms 轮询同步回玻璃滑块；litematic 保留“拖过另一端会把另一端推着走”的原生行为，插件配置则钳在另一端 | 保持站点控件：原生 range（底栏透明度为上一轮的主题色定制 range：`appearance:none`、6px 轨道 + 主题绿填充 / 圆形滑块），两点式保持原 `.mcsog-preview__dual` |
 
-**主题可覆盖的变量与选择器**（写进 `theme/<ID>/css/ui-enhance.css`，它在默认主题同名文件之后加载；也可在 `css/tokens.css` 写同名变量）：
+**主题可覆盖的变量与选择器**（写入 `theme/<ID>/css/ui-enhance.css`，该文件在默认主题同名文件之后加载，也可在 `css/tokens.css` 中声明同名变量）：
 
 | 变量 / 选择器 | 默认 | 作用 |
 |---|---|---|
@@ -518,7 +518,7 @@ theme/<主题ID>/motion.json        ← 与 theme.json 同级、可选
 | `.mcsog-ue-cloud-tabs` / `.mcsog-ue-cloud-tabs__highlight` | 外壳 `--mcsog-bg-sunk` + `--mcsog-line-2` 内描边；高亮 `--mcsog-brand-lime` | 云同步备份周期的官方 `GlassTabs` 外观；选中文字 `--mcsog-on-lime`（回退 `#1B1B1B`） |
 | `motion.json` `glass.*` | 见 §10.3 | 写入 `:root` 的 `--mcsog-ue-glass-*`（`tint` `blur` `refraction` `dispersion` `bendDepth` `bendCurve` `saturation` `frostMix` `frostEdge` `darkBorderAlpha`），`Theme::motionStyle()` 输出 |
 
-示例：把开关 / 滑块的强调色换成品红、下拉实色卡片改深蓝灰、并压低深色 toast 边缘线：
+示例：将开关与滑块的强调色改为品红，下拉实色卡片改为深蓝灰，并降低深色 toast 边缘线透明度：
 
 ```css
 /* theme/MyTheme/css/ui-enhance.css */
@@ -534,16 +534,16 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 ```
 
 说明：
-- 主题切回 `Default` 后，上述变量与包装层都恢复默认；官方组件内部颜色（例如滑块白色透镜、`GlassSwitch` 的玻璃轨道）来自 vendor 内自带的亮 / 暗 token，`color` 由上面的强调色变量注入，**只替换主题色、不改变原版光学参数**。
-- 设置页开关 / 滑块只在 `html[data-mcsog-ui-enhance="1"][data-mcsog-ui-glass="1"]` 同时成立时被替换；液态玻璃关闭会销毁所有 `GlassSwitch` / `GlassSlider` 并还原站点原生控件；UI 增强关闭时连 `glass-controls.js` 都不会加载，站点 0 改动。
-- 旧的 `motion.json` `toast.*` / `switch.*` 仍用于 UI 增强关闭时的手写回退 / 原生开关过渡，不再驱动官方 `GlassToaster` / `GlassSwitch`。
-- 轻提示外观覆盖：现在原生 `#mcsog-lg-toast-host` 内是官方组件，主题可用 CSS 变量 `--mcsog-ue-glass-*` 或针对 `#mcsog-lg-toast-host [data-slot="toast"]` 的 CSS 覆盖；`ui-enhance.css` 的 `.mcsog-ue-toast__icon*` 控制图标颜色大小。
+- 主题切回 `Default` 后，上述变量与包装层均恢复默认。官方组件内部颜色（如滑块白色透镜、`GlassSwitch` 的玻璃轨道）来自 vendor 自带的亮 / 暗 token；`color` 由上述强调色变量注入，**仅替换主题色，不改变原版光学参数**。
+- 设置页开关与滑块仅在 `html[data-mcsog-ui-enhance="1"][data-mcsog-ui-glass="1"]` 同时成立时替换；关闭液态玻璃会销毁所有 `GlassSwitch` / `GlassSlider` 并还原站点原生控件；关闭 UI 增强时不会加载 `glass-controls.js`，站点无改动。
+- 旧版 `motion.json` 的 `toast.*` / `switch.*` 仍用于关闭 UI 增强时的手写回退与原生开关过渡，不再驱动官方 `GlassToaster` / `GlassSwitch`。
+- 轻提示外观覆盖：原生 `#mcsog-lg-toast-host` 内现为官方组件，主题可通过 CSS 变量 `--mcsog-ue-glass-*` 或针对 `#mcsog-lg-toast-host [data-slot="toast"]` 的 CSS 覆盖外观；`ui-enhance.css` 中的 `.mcsog-ue-toast__icon*` 控制图标颜色与大小。
 
 ---
 
 ### 10.8 屏蔽内置动效并使用自己的动画（off）
 
-如果主题想**完全不用**某一部分的 UI 增强动效、改用自己写的动画，就在该部分里写 `"off": true`：
+如主题希望**完全不使用**某部分的 UI 增强动效并改用自定义动画，可在该部分设置 `"off": true`：
 
 ```json
 {
@@ -557,7 +557,7 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 
 `off` 对全部动效部分生效（`dropdown` `msgbox` `dialog` `toast` `select` `checkbox` `switch` `tabs` `button` `bottomNav`）；`glass` 写 `"off": true` 表示**该主题屏蔽液态玻璃**：站点不再启用 WebGL 液态玻璃（底栏、toast、开关 / 滑块、GlassTabs 等全部回落为 CSS 磨砂样式，`<html>` 会带上 `data-mcsog-motion-off="glass"`）；不带 `off` 时 `glass.*` 仍是液态玻璃的光学参数。被标为 `off` 的部分，站点把该部分的动效变量一次性写成「无动效」值——时长 `0s`、缓动 `linear`、位移 `0px`、缩放 `1`、关键帧 `none`——内置的过渡 / 关键帧动画不再播放；同一部分里同时写了其它字段时，`off` 优先。
 
-`button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` 的悬停 / 按压反馈）除了上述中性值，站点还会在 `<html>` 上输出 `data-mcsog-motion-off="button"`，增强样式表里 button 的规则用 `:not([data-mcsog-motion-off~="button"])` 门控、**完全不再命中**，所以主题可以随便写自己的按钮动画，不必和增强规则比优先级：
+`button` 部分（`.mcsog-btn`、`.mcsog-icon-btn`、`.mcsog-locale-switch__toggle`、`.mcsog-user-menu__trigger` 的悬停 / 按压反馈）除上述中性值外，站点还会在 `<html>` 上输出 `data-mcsog-motion-off="button"`。增强样式表中 button 规则通过 `:not([data-mcsog-motion-off~="button"])` 门控，**不再命中**，因此主题可自由编写按钮动画，无需与增强规则比较优先级：
 
 ```css
 /* theme/MyTheme/css/motion.css */
@@ -565,9 +565,9 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 .mcsog-icon-btn:hover { transform: translateY(-2px) rotate(-3deg); }
 ```
 
-其它部分（`dropdown` `dialog` 等）的规则仍会命中但只给出恒等值（`transform: scale(1)` 等、时长为 0），主题要在自己的样式表里覆盖它们时，选择器请写成与增强规则相同或更高的优先级，例如 `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`。
+其他部分（`dropdown`、`dialog` 等）的规则仍会命中，但只给出恒等值（如 `transform: scale(1)`、时长为 0）。主题在自己的样式表中覆盖时，应使用与增强规则相同或更高的优先级，例如 `html[data-mcsog-ui-enhance="1"] .mcsog-tabs__ink { transition: none }`。
 
-本地导入的主题（开发者选项 → 本地主题包）在浏览器里预览时同样支持 `off`，切回 `Default` 或删除 `off` 后内置动效立即恢复。
+本地导入的主题（开发者选项 → 本地主题包）在浏览器预览时同样支持 `off`；切回 `Default` 或删除 `off` 后，内置动效立即恢复。
 
 ## 11. 调试
 
@@ -581,7 +581,7 @@ html[data-mcsog-ui-enhance="1"] .mcsog-ue-slider-host { max-width: 200px; }
 | 深色模式瞎眼 | `tokens.css` 只写了 `:root` | 补 `[data-theme="dark"]` |
 | 中文显示成方框 | 字体没覆盖中文字形 | 中文字体单独提供 `-subset` 文件并在 `unicode-range` 里声明 |
 
-查看某个主题的实际输出：
+查看某套主题的实际输出：
 
 ```bash
 curl -s -H "Cookie: mcsog_theme=MyTheme" https://mcsog.ndpreforged.com/ \
@@ -592,7 +592,7 @@ curl -s -H "Cookie: mcsog_theme=MyTheme" https://mcsog.ndpreforged.com/ \
 
 ## 12. 检查清单
 
-发布一个主题前逐条确认：
+发布主题前请逐项确认：
 
 - [ ] 文件夹名与 `theme.json` 的 `id` 一致
 - [ ] `name` 和 `description` 七种语言齐全

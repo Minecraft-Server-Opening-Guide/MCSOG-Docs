@@ -10,12 +10,10 @@ updated: 2026-10-04
 draft: false
 ---
 
-基岩版官方服务端是 **BDS**，它没有插件系统、目录结构简单，非常适合放进容器：镜像负责下载官方 BDS、接受 EULA、映射端口，你只需要维护一个卷和一个 `docker-compose.yml`。
-
-这一篇讲的是**在容器里跑 BDS**。BDS 本身的目录结构、内存特性与已知坑，见 [BDS 服务端](/tutorials/bedrock/bds)。
+本文介绍如何用 Docker Compose 部署官方基岩版服务端 **BDS**。镜像负责下载 BDS；在 Compose 配置中确认 EULA、映射端口并挂载数据卷。BDS 本身的目录结构、内存特性与已知问题见 [BDS 服务端](/tutorials/bedrock/bds)。
 
 :::warn 先记住一件事：基岩版是 UDP
-Java 版走 **TCP 25565**，基岩版走 **UDP 19132**（IPv6 为 `19133/udp`）。**只放行或只映射 TCP，表现是「服务器明明在跑，但谁也连不上」，而且不会有任何报错。** 这是基岩版开服最常见的坑，本文会反复强调。
+Java 版默认使用 **TCP 25565**，基岩版默认使用 **UDP 19132**（IPv6 为 `19133/udp`）。只放行或映射 TCP 时，服务端可能正常启动且不报错，但客户端无法连接。
 :::
 
 ## 1. 为什么要容器化
@@ -28,7 +26,7 @@ Java 版走 **TCP 25565**，基岩版走 **UDP 19132**（IPv6 为 `19133/udp`）
 | **删除干净** | 不要了就删容器与卷，宿主机上不留残留文件 |
 | **跨平台一致** | 官方 BDS 只提供 Windows 与 Linux 版；在 Windows 上用容器跑 Linux 版 BDS，操作方式与服务器上完全一致 |
 
-代价同样存在：
+容器化也有以下成本：
 
 | 代价 | 说明 |
 | --- | --- |
@@ -54,21 +52,21 @@ docker run --rm hello-world
 ```
 
 :::note Windows 上的两条路
-Windows 可以下载官方压缩包直接跑里面的 exe（下载页见 [Minecraft 官方 BDS 下载页](https://www.minecraft.net/en-us/download/server/bedrock)），也可以用本文的容器方案。容器方案的好处是**与 Linux 服务器上的操作完全一致**，将来迁移不用重学。
+在 Windows 上，可以从 [Minecraft 官方 BDS 下载页](https://www.minecraft.net/en-us/download/server/bedrock) 下载压缩包并直接运行 `.exe`，也可以采用本文的容器方案。后者与 Linux 上的部署方式一致，便于迁移。
 :::
 
 ## 3. 镜像：`itzg/minecraft-bedrock-server`
 
-社区里常用的基岩版镜像是 **`itzg/minecraft-bedrock-server`**（维护活跃，与 Java 版镜像同一作者生态）。
+本文使用维护活跃的社区镜像 **`itzg/minecraft-bedrock-server`**，它与同作者的 Java 版镜像属于同一生态。
 
 ```bash
 docker pull itzg/minecraft-bedrock-server
 ```
 
 :::note 它和官方下载包的关系
-官方的 [BDS 下载页](https://www.minecraft.net/en-us/download/server/bedrock) 提供压缩包，需要你自己解压、改配置、启动。**社区镜像做的事是：在容器启动时替你下载官方 BDS，并把环境变量写进 `server.properties` 等配置。**
+官方 [BDS 下载页](https://www.minecraft.net/en-us/download/server/bedrock) 提供压缩包，需手动解压、配置和启动。社区镜像在容器启动时自动下载官方 BDS，并将环境变量应用到 `server.properties` 等配置。
 
-所以：**镜像下载 BDS 的具体机制（下载地址、版本解析、缓存方式）以镜像官方文档为准**，不同镜像版本可能不同。想要完全自己控制，就用官方压缩包按 [BDS 服务端](/tutorials/bedrock/bds) 手动部署。
+下载地址、版本解析和缓存方式随镜像版本而异，以镜像文档为准。如需自行控制部署过程，请参照 [BDS 服务端](/tutorials/bedrock/bds) 使用官方压缩包部署。
 :::
 
 ## 4. 一份完整的 `docker-compose.yml`
@@ -127,14 +125,14 @@ Compose v2 **不需要**顶层 `version:` 字段。
 | `tty: true` | 分配伪终端，配合 `docker attach` 获得可交互的控制台 |
 | `restart: unless-stopped` | 崩溃或宿主机重启后自动拉起；手动 `docker compose stop` 后不会自动拉起 |
 
-`volumes` 里显式写 `name:` 是为了让卷名**可预测**（否则 Compose 会加项目名前缀），备份命令才不会指错卷。
+在 `volumes` 中显式设置 `name:`，可以避免 Compose 添加项目前缀，使备份命令始终指向预期的数据卷。
 
 :::note `EULA=TRUE` 是法律要求
 `EULA: "TRUE"` 表示**你已阅读并同意 [Minecraft 最终用户许可协议](https://aka.ms/MinecraftEULA)**。不设置这个变量，BDS 会启动后立刻退出，容器就会进入重启循环。
 :::
 
 :::tip 启动前先做一次「体检」
-每次改完 compose 文件先跑一次 `docker compose config`：端口、卷、环境变量会被展开打印出来，写错的地方会当场报错。**尤其是 `/udp`，漏写在这里就能看出来。**
+每次修改 Compose 文件后，先运行 `docker compose config` 校验配置，并检查展开后的端口、卷及环境变量，尤其要确认端口映射包含 `/udp`。
 :::
 
 ```bash
@@ -147,13 +145,13 @@ docker compose config
 docker compose up -d
 ```
 
-第一次启动要下载 BDS，耐心等：
+首次启动需要下载 BDS，可通过日志跟踪进度：
 
 ```bash
 docker compose logs -f
 ```
 
-看到 `[INFO] Server started.` 一类的日志就说明起来了。`Ctrl+C` 只退出日志跟随，不会停服。
+看到 `[INFO] Server started.` 等日志表示服务端已启动。`Ctrl+C` 只退出日志跟随，不会停止服务端。
 
 基岩版**没有 RCON**，所以没有 `rcon-cli` 可用，进控制台只能用 `attach`：
 
@@ -172,7 +170,7 @@ stop
 ```
 
 :::warn attach 的按键陷阱
-在 `docker attach` 里按 `Ctrl+C` 会把中断信号发给 BDS，**等于直接关服**（存档可能损坏）。正确退出是 `Ctrl+P` 再 `Ctrl+Q`（detach，容器继续运行）。需要真正关服时，输入 `stop` 指令并等待进程退出。
+在 `docker attach` 中按 `Ctrl+C` 会向 BDS 发送中断信号，可能损坏存档。要退出控制台并保持容器运行，依次按 `Ctrl+P` 和 `Ctrl+Q`；要停服，输入 `stop` 并等待进程退出。
 :::
 
 停止与删除：
@@ -190,7 +188,7 @@ docker compose down
 | `docker compose down -v` | 上面全部 **加上删除卷** | **全部丢失** |
 
 :::danger 不要随手加 `-v`
-`docker compose down -v` 会删掉 `/data` 卷，也就是世界存档一起没。只在确认要彻底重来、且已有可用备份时才用。
+`docker compose down -v` 会删除 `/data` 数据卷及其中的世界存档。仅在确认需要清空数据且已有可用备份时执行。
 :::
 
 ## 6. 本文示例用到的环境变量
@@ -238,12 +236,12 @@ BDS 的存档**全部在 `worlds/` 下**，每个世界一个子目录。`LEVEL_
 ```
 
 :::warn 改 `LEVEL_NAME` 等于换世界
-`LEVEL_NAME` 变了，BDS 会去找新名字的目录；找不到就**生成一个全新的空世界**，旧世界看起来「消失了」（其实还在卷里）。改这个名字之前先确认存档目录名。
+修改 `LEVEL_NAME` 后，BDS 会查找同名目录；若找不到，则生成新世界，旧存档仍保留在卷中。修改前先确认现有存档的目录名。
 :::
 
 ## 8. 备份与恢复
 
-备份对象是 `/data`，重点是 `/data/worlds/`。最稳的做法是**停服再打包**：
+备份应覆盖 `/data`，特别是 `/data/worlds/`。最稳妥的做法是停服后打包：
 
 ```bash
 mkdir -p backups
@@ -288,7 +286,7 @@ docker compose start
 ```
 
 :::warn 容器不是备份
-卷和容器在同一块磁盘上，误删卷、磁盘损坏、勒索软件会一起带走。至少保留一份**离线或异地**的副本，见 [备份与恢复](/tutorials/java/backup) 与 [异地备份](/tutorials/ops/offsite-backup)。**没验证过恢复的备份不算备份。**
+容器和卷位于同一块磁盘时，都可能因磁盘损坏或勒索软件而丢失，卷也可能被误删。至少保留一份离线或异地副本，并验证能否恢复，见 [备份与恢复](/tutorials/java/backup) 与 [异地备份](/tutorials/ops/offsite-backup)。
 :::
 
 ## 9. 更新镜像与 BDS 版本
@@ -298,7 +296,7 @@ docker compose pull
 docker compose up -d
 ```
 
-顺序依旧是：**先备份，再 pull，再 up**。
+更新顺序：先备份，再拉取镜像并启动容器。
 
 | 变更 | 会发生什么 | 注意事项 |
 | --- | --- | --- |
@@ -307,7 +305,7 @@ docker compose up -d
 | 不写 `VERSION` | 通常跟随最新 BDS | 方便，但**不可复现**；出问题时无法确定是版本变了还是配置变了 |
 
 :::note 版本不匹配是最常见的「连不上」
-基岩版客户端与 BDS 版本不匹配时，玩家通常**能看到服务器但进不去**。固定 `VERSION` 可以让每次重启都拿到同一版本；要跟随最新，就接受「某次重启后版本变了」这件事，并提前通知玩家。
+客户端与 BDS 版本不匹配时，玩家通常能看到服务器，却无法进入。固定 `VERSION` 可避免重启时意外变更版本；若选择跟随最新版，应提前通知玩家。
 :::
 
 ## 10. 附加内容：BDS 没有插件系统
@@ -348,7 +346,7 @@ docker compose restart
 
 ### 11.1 世界模拟是单线程的，别把 CPU 掐太死
 
-BDS 的生物运算与世界模拟基本是单线程的，**流畅度取决于单核性能**，地图越大越吃力。容器本身的开销很小，但**给容器设一个过低的 CPU 配额，会让服务端直接饿死**：表现为 TPS 掉、玩家卡顿、区块加载缓慢。
+BDS 的生物运算与世界模拟主要依赖单线程，地图越大，对单核性能的要求越高。容器本身开销较小，但 CPU 配额过低会导致 TPS 下降、玩家卡顿和区块加载缓慢。
 
 ```yaml
     cpus: "2.0"
@@ -364,7 +362,7 @@ BDS 的生物运算与世界模拟基本是单线程的，**流畅度取决于�
     mem_limit: "4g"
 ```
 
-`mem_limit` 是硬上限，**设得比实际需要还低，容器会被 OOM 杀掉**（表现是服务端毫无征兆地重启）。不确定就先不设上限，用 `docker stats` 观察实际占用后再定。
+`mem_limit` 是内存硬上限。上限低于实际需求时，容器可能因内存不足被终止，表现为服务端意外重启。需求不明时，可先通过 `docker stats` 观察实际占用，再设定上限。
 
 :::warn 不要强行清理内存
 BDS 的内存占用会随时间缓慢增长，**不要用工具强行清内存**：会导致玩家下载材质包/附加包时进度条卡住。**正确的处理方式是重启服务端**，这一点与 [BDS 服务端](/tutorials/bedrock/bds) 的说明一致。

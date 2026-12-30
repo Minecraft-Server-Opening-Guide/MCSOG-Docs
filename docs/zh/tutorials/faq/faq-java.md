@@ -10,7 +10,7 @@ updated: 2026-10-04
 draft: false
 ---
 
-这里汇总 Java 版开服各环节最常见的报错与坑，**按现象直接查**。每条都标注了出处章节，需要细节就点进去看。
+本文按现象汇总 Java 版开服的常见故障、处理方法和相关章节。
 
 ## 一、启动不起来
 
@@ -29,7 +29,7 @@ draft: false
 | 现象 | 原因 | 处理 | 出处 |
 | --- | --- | --- | --- |
 | 自己 `telnet` 通、别人连不上 | **只配了本机防火墙，云安全组没放行** | 到云控制台补入站规则 `TCP 25565` | [部署到可访问环境](/tutorials/java/deploy) |
-| 端口检测显示关闭 | 服务端**没启动**时端口不会监听 | 先把服务端跑起来再测 | [环境准备](/tutorials/java/environment) |
+| 端口检测显示关闭 | 服务端未启动，端口未监听 | 启动服务端后重新测试 | [环境准备](/tutorials/java/environment) |
 | 家里路由器映射了还是不通 | 大概率**没有公网 IPv4** | 对比路由器 WAN 口 IP 与"我的公网 IP"；不一致则需申请/改用云服务器/内网穿透 | [部署到可访问环境](/tutorials/java/deploy) |
 | **手机玩家连不上** | 只放行了 TCP | 基岩版/跨端需要额外放行 **UDP 19132** | [手机玩家支持](/tutorials/java/mobile) |
 
@@ -68,13 +68,13 @@ draft: false
 | 不知道卡在哪 | 用 **spark** 生成火焰图，看最宽的那条 | [性能优化](/tutorials/java/optimize) |
 | 玩家跑图就卡 | 做**世界预生成**（Chunky 一类） | [性能优化](/tutorials/java/optimize) |
 | 内存给了很大还是卡 | `-Xmx` 过大会让 GC 停顿变长 | 10 人内分 4~6GB 通常足够 | [开服协议与配置推荐](/tutorials/java/protocol) |
-| 单核很弱 | 调参数救不回来，**该换单核更强的机器** | [开服协议与配置推荐](/tutorials/java/protocol) |
+| 单核性能不足 | 调整参数仍无法满足需求时，更换单核性能更强的机器 | [开服协议与配置推荐](/tutorials/java/protocol) |
 
 ## 七、数据与安全
 
 | 现象 | 原因 / 处理 | 出处 |
 | --- | --- | --- |
-| 存档损坏 / 数据回滚 | 直接叉窗口关服导致 | 关服请用 `stop`；标准姿势：`save-all` → `save-off` → 备份 → `stop` | [常用服务端指令](/tutorials/java/commands) |
+| 存档损坏 / 数据回滚 | 直接关闭控制台窗口，未正常停服 | 使用 `stop` 停服；如需在停服前备份，按 `save-all` → `save-off` → 备份 → `stop` 操作 | [常用服务端指令](/tutorials/java/commands) |
 | 备份出来是坏的 | 边写边拷 | 热备需先 `save-off`；或停服再备 | [备份与恢复](/tutorials/java/backup) |
 | 被破坏了但查不到是谁 | **没装记录插件** | 早装 CoreProtect 一类，它只能记录**装上之后**的事 | [反作弊与防破坏](/tutorials/java/anticheat) |
 | 装了反作弊却误伤玩家 | 处罚开得太早 | 先跑**记录模式**观察；宁可漏判也别误伤 | [反作弊与防破坏](/tutorials/java/anticheat) |

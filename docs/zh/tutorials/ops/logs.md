@@ -10,58 +10,58 @@ updated: 2026-10-04
 draft: false
 ---
 
-**日志是排查问题的唯一证据，也是把服务器写满磁盘的头号嫌疑人。** 服务端、插件、代理、面板、systemd、Docker、nginx 都会往磁盘上写字，而它们默认几乎都不设上限。这一篇讲清楚：日志都在哪、怎么先量再治、logrotate 的正确写法、journald 与 Docker 的容量限制，以及一套可以照着做的维护清单。
+**日志既是排查问题的关键证据，也可能耗尽服务器磁盘。** 服务端、插件、代理、面板、systemd、Docker 与 nginx 都会持续写入磁盘，而它们大多默认不限制容量。本文说明日志的位置、先测量后治理的方法、logrotate 的正确配置、journald 与 Docker 的容量限制，以及可直接执行的维护清单。
 
-排查具体故障时怎么读日志，见 [监控与告警](/tutorials/ops/monitoring)；把日志和存档一起送出机房，见 [异地备份](/tutorials/ops/offsite-backup)。
+排查具体故障时的日志读法见 [监控与告警](/tutorials/ops/monitoring)；将日志和存档备份至机房之外的方案见 [异地备份](/tutorials/ops/offsite-backup)。
 
 ## 1. 一台 Minecraft 主机上到底有哪些日志
 
-先把"日志"这个词拆开。绝大多数"磁盘莫名其妙满了"的事故，元凶并不在 `logs/latest.log`。
+先分清“日志”的范围。多数“磁盘莫名写满”的事故，主要原因并不在 `logs/latest.log`。
 
 | 来源 | 典型路径 | 说明 |
 | --- | --- | --- |
 | 服务端主日志 | `logs/latest.log` | 当前正在写的日志，UTF-8，Linux 下 LF 行尾、Windows 下 CRLF |
 | 服务端历史日志 | `logs/YYYY-MM-DD-N.log.gz` | 核心自己轮转出来的旧日志，gzip 压缩 |
-| 崩溃报告 | `crash-reports/crash-YYYY-MM-DD_HH.MM.SS-server.txt` | 一次崩溃一个文件，堆栈很长，单个几百 KB 到几 MB |
+| 崩溃报告 | `crash-reports/crash-YYYY-MM-DD_HH.MM.SS-server.txt` | 每次崩溃生成一个文件，堆栈很长，单个文件数百 KB 至数 MB |
 | 插件日志 | `plugins/<插件>/logs/*.log`、`plugins/<插件>/*.log` | **位置因插件而异**，有的写在插件目录，有的直接写进服务端 `logs/` |
 | 代理端日志 | `<代理目录>/logs/latest.log` | Velocity / BungeeCord 有自己独立的工作目录与 `logs/` |
 | systemd 单元日志 | `journalctl -u minecraft.service` | 用 systemd 托管时，stdout/stderr 默认进 journal |
 | 系统日志 | `/var/log/syslog`、`/var/log/messages`、`/var/log/kern.log` | 发行版不同名字不同 |
 | 登录与安全日志 | `/var/log/auth.log`（Debian 系）、`/var/log/secure`（RHEL 系） | SSH 爆破痕迹都在这里，公网机器会长得很快 |
 | nginx 日志 | `/var/log/nginx/access.log`、`error.log` | 面板、地图、网页代理走 nginx 时必然有 |
-| 面板日志 | 面板自己的目录 | MCSManager、Pterodactyl 等面板各自写日志，还常常写数据库 |
+| 面板日志 | 面板自己的目录 | MCSManager、Pterodactyl 等面板各自写日志，也经常写入数据库 |
 | Docker 日志 | `/var/lib/docker/containers/<容器ID>/<容器ID>-json.log` | 默认 `json-file` 驱动，**默认不轮转** |
 | JVM 侧文件 | `logs/gc.log`、`hs_err_pid<pid>.log`、`*.jfr` | 开了 GC 日志、JFR 或 JVM 崩溃时产生，容易被忘记 |
 
 :::note 别忘了 JVM 自己写的东西
-`-Xlog:gc*:file=logs/gc.log:time,uptime,level,tags:filecount=5,filesize=10M` 这类启动参数会在 `logs/` 里再放一份 GC 日志；JVM 崩溃时还会在工作目录丢下 `hs_err_pid<pid>.log`。它们不在 Minecraft 的轮转体系里，要单独处理。
+`-Xlog:gc*:file=logs/gc.log:time,uptime,level,tags:filecount=5,filesize=10M` 这类启动参数会在 `logs/` 中额外生成一份 GC 日志；JVM 崩溃时还会在工作目录留下 `hs_err_pid<pid>.log`。这些文件不受 Minecraft 轮转机制管理，需要单独处理。
 :::
 
 ## 2. 日志为什么能把服务器写死
 
 日志增长有三种典型形态，第三种最危险：
 
-1. **正常增长**：玩家进进出出、插件按天写记录，慢慢变大。
-2. **突发增长**：公网机器被扫描、被压测、被刷连接，每个连接都可能写一行。
-3. **循环刷屏**：某个插件在 `onTick` 里抛异常，或者某个任务每秒失败一次——**每秒 20 行**，一天就是约 170 万行，按每行 150 字节算，**约 250 MB/天**，而且它不会自己停。
+1. **正常增长**：玩家进出、插件按日写入记录，文件逐渐增大。
+2. **突发增长**：公网主机遭到扫描、压测或连接刷量，每个连接都可能写入一行。
+3. **循环刷屏**：某个插件在 `onTick` 中抛出异常，或某项任务每秒失败一次——**每秒 20 行**，一天约 170 万行；按每行 150 字节计算，**约 250 MB/天**，且不会自行停止。
 
-磁盘写满不是"日志大了点"这么简单，它会连带摧毁别的东西：
+磁盘写满并非只是“日志大了点”，它还会连带影响其他组件：
 
 :::warn 磁盘写满的症状：存档、插件、面板一起出事
-- **存档保存失败**：日志里出现 `Failed to save chunk`、`java.io.IOException: No space left on device`，玩家掉线、区块回滚。
-- **插件写配置/数据库失败**：SQLite 报 `database or disk is full`，MySQL 报 `Disk full`，权限组、经济、领地数据可能半写坏。
-- **服务端在最糟的时刻死掉**：关服时 `level.dat` 写不进去，或者进程直接崩，重启后世界状态与最后一次成功保存之间出现断层。
-- **面板和 SSH 一起失灵**：面板写不了日志和 session，你连"上去看看"的入口都没有。
-- **inode 也可能被吃光**：`df -h` 显示还有空间，但 `df -i` 已经 100%，表现和磁盘满一样。
+- **存档保存失败**：日志出现 `Failed to save chunk`、`java.io.IOException: No space left on device`，可能导致玩家掉线、区块回滚。
+- **插件写入配置或数据库失败**：SQLite 报 `database or disk is full`，MySQL 报 `Disk full`，权限组、经济与领地数据可能只写入一部分而损坏。
+- **服务端在关键时刻崩溃**：关服时无法写入 `level.dat`，或进程直接退出，重启后世界状态与最后一次成功保存之间出现断层。
+- **面板与 SSH 同时不可用**：面板无法写入日志和 session，远程排查入口也会失效。
+- **inode 也可能耗尽**：`df -h` 显示仍有空间，但 `df -i` 已达 100%，表现与磁盘写满相同。
 :::
 
 :::tip 日志目录和存档目录尽量不要放在同一个分区
-如果条件允许，把 `logs/`（或整个日志挂载点）放到独立分区或独立盘上。这样即使日志失控，存档仍然写得进去，最坏情况只是丢日志而不是丢存档。
+如果条件允许，为 `logs/`（或整个日志挂载点）单独分配分区或磁盘。这样即使日志失控，存档仍可正常写入，最坏情况下仅损失日志而非存档。
 :::
 
 ## 3. 先量后治：四条命令看清现状
 
-动手之前先测量。以下命令都只读，不会破坏任何东西。
+动手前先测量。以下命令均为只读，不会破坏任何数据。
 
 ```bash
 # 1) 服务端日志目录有多大
@@ -81,9 +81,9 @@ find /opt/minecraft/server -type f -name '*.log*' -size +100M
 sudo du -x -h -d 1 /var | sort -h | tail -n 10
 ```
 
-读结果时注意三件事：
+查看结果时注意三点：
 
-- `du -sh` 看的是**当前占用**，`find ... -size +100M` 找的是**单个大文件**，两者结合才能区分"很多小文件"和"一个怪物文件"。
+- `du -sh` 反映**当前占用**，`find ... -size +100M` 查找**单个大文件**，两者结合才能区分“大量小文件”和“单个异常大文件”。
 - `df -i` 的 `IUse%` 到 100% 时，即使 `df -h` 显示有剩余空间，服务端一样写不进任何东西。
 - `journalctl --disk-usage` 的输出是 journal 目录的实际占用；它不受 `du -sh logs/` 影响，很容易被漏掉。
 
@@ -91,9 +91,9 @@ sudo du -x -h -d 1 /var | sort -h | tail -n 10
 
 服务端核心自己会做一层轮转：当前的 `latest.log` 被滚成带日期的 `YYYY-MM-DD-N.log.gz`，`N` 是当天的序号。
 
-**保留多少份、以及能不能配置，完全取决于核心。** 有的核心只留最近若干份且不提供开关，有的核心在配置文件里给了键值，键名和默认值各不相同。这里不做猜测：**请以你所使用核心的官方文档与配置文件为准**，在核心目录里搜 `log` 相关配置项，或者直接查核心文档的"日志"章节。
+**保留份数与可配置性完全取决于核心。** 部分核心只保留最近若干份且不提供开关，部分核心则在配置文件中提供相关键，键名与默认值各不相同。此处不作猜测：**请以所用核心的官方文档与配置为准**，在核心目录中搜索 `log` 相关配置项，或查阅核心文档的日志章节。
 
-如果核心不提供保留数量设置，就把它交给系统层的 logrotate 或清理脚本（下面几节）。另外注意：`crash-reports/` 里的崩溃报告**不参与**核心的日志轮转，崩溃循环时会无限堆积。
+如果核心不提供保留数量设置，可交由系统层的 logrotate 或清理脚本处理（见下文）。另需注意：`crash-reports/` 中的崩溃报告**不参与**核心日志轮转，崩溃循环时会不断堆积。
 
 ## 5. 用 logrotate 管住 logs/
 
@@ -128,7 +128,7 @@ logrotate 是 Linux 上管理日志轮转的标准工具，几乎所有发行版
 }
 ```
 
-把 `/opt/minecraft/server` 和 `minecraft` 换成你机器上的真实路径与用户名。第二个块里的通配符是安全的：轮转后的文件会变成 `*.log.1` 或 `*.log.1.gz`，不会再被 `*.log` 匹配到。
+将 `/opt/minecraft/server` 和 `minecraft` 替换为实际路径与用户名。第二个块中的通配符不会重复匹配轮转产物：轮转后的文件会变为 `*.log.1` 或 `*.log.1.gz`，不再被 `*.log` 匹配。
 
 ### 5.2 每条指令在做什么
 
@@ -145,23 +145,23 @@ logrotate 是 Linux 上管理日志轮转的标准工具，几乎所有发行版
 
 ### 5.3 为什么 copytruncate 对运行中的服务端很重要
 
-默认的轮转方式是 **rename**：logrotate 把 `latest.log` 改名成 `latest.log.1`，然后（按 `create` 指令）新建一个空的 `latest.log`。问题在于 **Java 进程在启动时已经拿到了那个文件的句柄**：改名之后，服务端仍然往"已经被改名的那个文件"里写，新的 `latest.log` 永远是空的，日志看起来"消失"了，直到服务端重启。
+默认轮转方式是 **rename**：logrotate 将 `latest.log` 改名为 `latest.log.1`，再按 `create` 指令新建一个空的 `latest.log`。问题在于 **Java 进程在启动时已持有原文件的句柄**：改名后，服务端仍向“已经改名的文件”写入，新的 `latest.log` 始终为空，日志看起来像“消失”了，直到服务端重启。
 
-`copytruncate` 换了一种做法：**先复制一份内容，再把原文件截断为 0 字节**。inode 没变，服务端继续往同一个文件句柄写，新日志自然出现在 `latest.log` 里，不需要重启服务端。
+`copytruncate` 采用另一种机制：**先复制一份内容，再将原文件截断为 0 字节**。inode 不变，服务端继续通过同一文件句柄写入，新日志会自然出现在 `latest.log` 中，无需重启服务端。
 
 它的代价必须说清楚：
 
-- 在"复制完成"和"截断"之间存在一个极短的时间窗，**这期间新写入的少量日志会丢失**（通常只有几行）。
+- 在“复制完成”与“截断”之间存在一个极短的时间窗，**此期间新写入的少量日志可能丢失**（通常只有几行）。
 - 因此 `copytruncate` 与 `create` 互斥（原文件不动，所以没有新建动作）。
-- 如果日志重要到一行都不能丢，正确做法是让服务端自己重开日志文件（多数核心没有这个信号接口），或者接受这几行的损失——对 Minecraft 服务端来说，这几行通常可以接受。
+- 如果日志重要到一行都不能丢，正确做法是让服务端自行重新打开日志文件（多数核心没有此类信号接口），或接受这几行的损失——对 Minecraft 服务端而言，这通常可以接受。
 
 :::tip 顺带一提：delaycompress 是为了配合 copytruncate
-有些程序在轮转后的一小段时间里仍然持有旧文件句柄并继续写入。`delaycompress` 让刚轮转出来的 `latest.log.1` 保持未压缩状态，避免"边写边压"导致归档损坏，下一次轮转再压。
+部分程序在轮转后的一小段时间内仍持有旧文件句柄并继续写入。`delaycompress` 让刚轮转生成的 `latest.log.1` 保持未压缩，避免“边写边压”导致归档损坏，待下次轮转时再压缩。
 :::
 
 ### 5.4 验证与排错
 
-改完配置后**先干跑，不要直接等第二天**：
+修改配置后**先执行试运行，不要直接等到次日**：
 
 ```bash
 # 干跑：只打印将要做什么，不实际改动文件
@@ -183,7 +183,7 @@ ls -lh /opt/minecraft/server/logs
 
 ## 6. systemd 与 journald 的容量上限
 
-用 systemd 托管服务端时，stdout/stderr 默认被 journald 收走。journald 有全局上限，配置在 `/etc/systemd/journald.conf`：
+用 systemd 托管服务端时，stdout/stderr 默认由 journald 收集。journald 设有全局上限，配置位于 `/etc/systemd/journald.conf`：
 
 ```ini
 # /etc/systemd/journald.conf
@@ -202,7 +202,7 @@ MaxRetentionSec=1month
 | `MaxRetentionSec=` | 条目最长保留多久，`0` 表示关闭时间维度的删除 |
 | `SystemKeepFree=` | 至少给别的用途留出多少空间；journald 取它与 `SystemMaxUse` 中更严格的一个 |
 
-改完要重启服务并手工回收一次：
+修改后需重启服务并手动回收一次：
 
 ```bash
 sudo systemctl restart systemd-journald
@@ -222,7 +222,7 @@ sudo journalctl --vacuum-files=20
 
 ## 7. Docker 容器日志轮转
 
-Docker 默认的 `json-file` 驱动**不做任何轮转**：容器跑得越久，`/var/lib/docker/containers/<ID>/<ID>-json.log` 越大，而且它是被 Docker 守护进程持有的文件句柄，直接 `rm` 不会立刻释放空间。
+Docker 默认的 `json-file` 驱动**不进行任何轮转**：容器运行越久，`/var/lib/docker/containers/<ID>/<ID>-json.log` 就越大；该文件由 Docker 守护进程持有，直接 `rm` 不会立即释放空间。
 
 单个容器启动时限制：
 
@@ -246,7 +246,7 @@ docker run -d --name mc \
 }
 ```
 
-改完需要重启守护进程，并且**已经存在的容器要重建才会生效**：
+修改后需重启守护进程，且**已有容器必须重建才会生效**：
 
 ```bash
 sudo systemctl restart docker
@@ -278,14 +278,14 @@ services:
 
 ## 8. nginx、面板与代理的日志
 
-- **nginx**：`/var/log/nginx/access.log` 与 `error.log`。发行版的 nginx 包**自带** logrotate 配置，通常已经轮转；如果面板被公网扫描，`access.log` 会异常膨胀，可以考虑把静态资源关掉访问日志，或单独为面板站点指定日志文件并加 `maxsize 200M`。
-- **面板**：面板自己的日志目录 + 数据库。面板日志通常不在你的 `logs/` 里，别以为清了 `logs/` 就万事大吉。
+- **nginx**：`/var/log/nginx/access.log` 与 `error.log`。发行版的 nginx 包**自带** logrotate 配置，通常已启用轮转；若面板遭到公网扫描，`access.log` 可能异常膨胀，可考虑对静态资源关闭访问日志，或单独为面板站点指定日志文件并增加 `maxsize 200M`。
+- **面板**：面板自身的日志目录和数据库。面板日志通常不在 `logs/` 中，不要以为清理 `logs/` 就已处理完毕。
 - **代理端**：Velocity / BungeeCord 各有独立工作目录与 `logs/`，需要**单独**加一份 logrotate 块或清理规则。
 - **反代与面板的访问日志里含有玩家 IP**：这类日志在集中化和外发时要按隐私数据处理，参考 [系统安全](/tutorials/ops/system-security)。
 
 ## 9. 把日志集中到一处（可选）
 
-单机排查够用，但机器一多、或者想要"机器挂了日志还在"，就需要集中化。
+单机排查时通常够用，但机器数量增多，或需要“机器宕机后日志仍在”，就应考虑集中化。
 
 **方式 A：rsyslog 转发**（传统 syslog 体系，简单直接）
 
@@ -295,7 +295,7 @@ services:
 *.* @@10.0.0.5:514
 ```
 
-接收端也要跑 rsyslog（并允许来自该主机的连接）。日志里有玩家名、IP 和可能的聊天内容，**只在可信网络里转发，或加 TLS/RELP**。
+接收端也需运行 rsyslog，并允许来自源主机的连接。日志包含玩家名、IP 及可能的聊天内容，**只应在可信网络中转发，或启用 TLS/RELP**。
 
 **方式 B：journald 转发**（systemd 体系）
 
@@ -306,15 +306,15 @@ ForwardToSyslog=yes
 ForwardToSocket=10.0.0.5:4444
 ```
 
-接收端用 `systemd-journal-remote` 收取。注意官方文档的提醒：**转发是同步进行的**，接收端慢会拖住 journald，进而拖住写日志的服务——生产环境慎用 `ForwardToConsole=`，同理也要评估 `ForwardToSocket=`。
+接收端使用 `systemd-journal-remote` 收取。需注意官方文档的提醒：**转发同步进行**，接收端过慢会拖住 journald，进而影响写日志的服务；生产环境应谨慎使用 `ForwardToConsole=`，启用 `ForwardToSocket=` 前也应评估其影响。
 
 **方式 C：定期搬运**（最省事，也最不容易出事）
 
-把 `logs/`、`crash-reports/` 用 `rsync` / `rclone` 每天同步到另一台机器或对象存储，保留若干天。它不实时，但不需要常驻服务，也不会影响服务端性能，具体做法见 [异地备份](/tutorials/ops/offsite-backup)。
+每天把 `logs/`、`crash-reports/` 用 `rsync` / `rclone` 同步到另一台机器或对象存储，并保留若干天。该方式并非实时，但无需常驻服务，也不会影响服务端性能，具体做法见 [异地备份](/tutorials/ops/offsite-backup)。
 
 ## 10. 高效检索日志
 
-日志动辄几个 GB，检索策略比命令本身更重要：**先用时间范围或文件名把范围缩小，再做文本匹配。**
+日志文件常达数 GB，检索策略比命令本身更关键：**先按时间范围或文件名缩小范围，再进行文本匹配。**
 
 | 目的 | 命令 |
 | --- | --- |
@@ -332,14 +332,14 @@ ForwardToSocket=10.0.0.5:4444
 
 几个实战习惯：
 
-- **别在 5 GB 的 `latest.log` 上直接 `grep`**：先 `tail -n 5000` 或按日期挑 `*.log.gz`，速度差一个数量级。
-- `zgrep` 直接读 `.gz`，不要先 `gunzip`——解压出来的文件会再占一份磁盘，在磁盘已经告急时尤其危险。
-- 用 `journalctl -o short-iso` 让时间戳带时区，跨机器比对时不会算错。
-- 定位到某个插件的刷屏后，**先处理根因**（关掉调试、升级插件、临时禁用），再清日志，否则清完还会长回来。
+- **不要直接在 5 GB 的 `latest.log` 上执行 `grep`**：先 `tail -n 5000`，或按日期选择 `*.log.gz`，速度可高出一个数量级。
+- `zgrep` 可直接读取 `.gz`，无需先 `gunzip`——解压产物会额外占用磁盘，在空间告急时尤其冒险。
+- 使用 `journalctl -o short-iso` 输出带时区的时间戳，跨机器比对时不易算错。
+- 定位插件刷屏后，**应先处理根因**（关闭调试、升级插件或临时禁用），再清理日志，否则日志仍会迅速增长。
 
 ## 11. 清理脚本与定时任务
 
-logrotate 管的是"轮转"，还需要一个脚本处理它管不到的东西：核心自己轮转出的 `.log.gz`、堆积的崩溃报告、以及体积告警。
+logrotate 负责轮转，仍需脚本处理其覆盖范围之外的内容：核心自行轮转生成的 `.log.gz`、堆积的崩溃报告以及体积告警。
 
 ```bash
 #!/usr/bin/env bash
@@ -409,7 +409,7 @@ journalctl -u mc-log-cleanup.service -n 50 --no-pager
 ```
 
 :::tip 清理脚本要"先删自己生成的，再报警"
-脚本不要一上来就 `rm -rf logs/*`：那是把证据一起删掉。正确的顺序是**按年龄删归档 → 控制崩溃报告数量 → 把异常大或异常新的文件报出来**。真正需要人看的，是"日志今天长了 3 GB"这件事本身。
+脚本不应直接执行 `rm -rf logs/*`，否则会连同排查证据一起删除。正确顺序是**按年龄删除归档 → 控制崩溃报告数量 → 报告异常大或异常新的文件**。真正需要人工判断的，是“日志今天增长了 3 GB”这一事实本身。
 :::
 
 ## 12. 维护清单

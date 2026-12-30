@@ -10,13 +10,13 @@ draft: false
 updated: 2026-11-15
 ---
 
-**NDPReforged（NDPR）** 是一套跨平台的 **Minecraft 服务器联合封禁系统**：多台服务器共用同一份封禁数据库，做到**统一封禁、实时同步**。它基于 RESTful API 构建，官方文档在 <https://ndpreforged.com/wiki.php>，官网与服主后台在 <https://ndpreforged.com/>。
+**NDPReforged（NDPR）** 是跨平台的 Minecraft 服务器联合封禁系统。接入的服务器通过 RESTful API 共享封禁数据库并实时同步。官方文档：<https://ndpreforged.com/wiki.php>；官网与服主后台：<https://ndpreforged.com/>。
 
 本篇按官方文档（当前版本 **2.1.0**，文档最后更新 2026-08-16）整理，所有配置项与默认值均以官方文档为准。
 
 ## 一、它解决什么问题
 
-单机封禁的痛点：你在 A 服封了某个破坏者，他去 B 服照样能玩；几个服主之间只能靠截图和口头通知。NDPR 把封禁数据放到云端，所有接入的服务器**共享同一份名单**。
+单服封禁不影响玩家加入其他服务器。NDPR 将封禁记录集中在云端，接入的服务器无需再靠截图或口头通知同步名单。
 
 官方给出的核心特性：
 
@@ -232,7 +232,7 @@ freeze_interval = 1
 1. **`fail_closed`：安全 vs 可用性**。默认 `false` —— 云端封禁库拉不下来时**放行**，服务器照常能用；改成 `true` 则**拒绝进服**，安全优先，但云端故障时玩家会被挡在门外。公开服与朋友服的选择可能相反。
 2. **`check_hwid`：反作弊 vs 隐私**。开启后会用**浏览器指纹采集**做机器验证（配套 `verify_timeout` 验证超时、`freeze_interval` 验证期间钉回坐标间隔、`check_interval` 免检天数）。这是**比 IP 更强的识别手段**，但也涉及玩家设备信息采集 —— 官方文档说明了用途，**你应当在服务器规则里向玩家说明**再开启。
 3. **`download_interval`**：默认 900 秒（15 分钟）同步一次。调太小会增加请求频率，调太大则封禁生效变慢；`0` 表示禁用自动更新（那就只能靠 `/ndpr d` 手动拉取）。
-4. **代理端优先**：如果是 Velocity/BungeeCord 架构，装在代理端一次即可覆盖全部子服，比逐子服安装更不容易漏。
+4. **代理端优先**：使用 Velocity 或 BungeeCord 时，优先在代理端安装，避免遗漏子服。
 
 ## 七、排错速查
 
@@ -253,4 +253,4 @@ freeze_interval = 1
 
 ---
 
-> 本篇内容与配置项默认值取自 [NDPReforged官方文档](https://ndpreforged.com/wiki.php)，版本 2.1.0）；官方更新后请以官方文档为准。
+> 本文依据 [NDPReforged官方文档](https://ndpreforged.com/wiki.php)（版本 2.1.0）整理；配置项和默认值以官方文档为准。
