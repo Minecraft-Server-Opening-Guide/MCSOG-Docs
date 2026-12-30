@@ -50,7 +50,7 @@ html.(<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=11750552
 
 阶段 0 至 3 解决「能开起来」，阶段 4 至 5 解决「能开得久」，阶段 6 至 8 帮助「出问题不慌、有人来玩」。不必严格按顺序，但**不要跳过阶段 0 与阶段 5**。
 
-### 三条最容易踩的坑
+### 三项常见错误
 
 1. **更新前没备份**：更新核心、插件或 MCDR 前先备份，并确认备份**确实可以恢复**。参见 [备份与恢复](/tutorials/java/backup) 与 [服务端、插件与 MCDR 的更新维护](/tutorials/ops/updates)。
 2. **没配好白名单和正版验证就公开地址**：`online-mode` 与白名单还没弄好就把 IP 发出去，等于把服务器交给陌生人。见 [配置服务端](/tutorials/java/config) 与 [网络安全基础](/tutorials/ops/network-security)。

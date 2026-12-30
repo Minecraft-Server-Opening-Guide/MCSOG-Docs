@@ -230,7 +230,7 @@ BDS 的内存管理与 Java 版不同：
 选 BDS 就是"官方、稳定、可调项少"；选第三方核心就是"插件多、可调项多、但不是官方实现"。想了解它们的取舍与上手，见 [第三方核心（Nukkit / PNX / PMMP）](/tutorials/bedrock/third-party) 与 [基岩版第三方核心上手](/tutorials/bedrock/third-party-setup)。
 :::
 
-## 8. 怎么测量
+## 8. 性能测量
 
 `spark` 支持多种 Java 版服务端和部分社区平台，但不支持官方 BDS。在 BDS 上应使用下面的监控和对比手段，而不是照搬 Java 版的火焰图、TPS 或 MSPT 分析流程。
 

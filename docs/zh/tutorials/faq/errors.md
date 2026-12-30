@@ -16,7 +16,7 @@ updated: 2026-12-29
 也可使用站点的 AI [日志诊断](https://mcsog.ndpreforged.com/tools/crash) 工具辅助排查。
 :::
 
-## 1. 怎么读一份报错
+## 1. 解读报错日志
 
 ### 1.1 日志都在哪
 
@@ -73,7 +73,7 @@ java.lang.NullPointerException: Cannot invoke "java.lang.String.toLowerCase()" b
 
 最后一行表明服务端在异常后仍能处理玩家加入事件。这是被框架捕获的插件异常，并非服务端崩溃。
 
-### 1.3 Java 堆栈怎么读
+### 1.3 解读 Java 堆栈
 
 一段带 `Caused by` 链的**示意**堆栈：
 
@@ -266,7 +266,7 @@ Missing or unsupported mandatory dependencies:
 
 模组在元数据里声明依赖：Fabric 在 `fabric.mod.json` 的 `depends`，Forge / NeoForge 在 `mods.toml` 的 `[[dependencies]]`。另外要分清**仅客户端**、**仅服务端**和**两端通用**的模组：把仅客户端的模组放进服务端 `mods/`，同样会报错。
 
-### 3.5 怎么诊断核心不兼容
+### 3.5 排查核心兼容性问题
 
 1. **读控制台里第一个提到类名、包名或模组 ID 的错误**。后面的错误大多是它的连锁反应。
 2. **看 `plugin.yml` 的 `api-version`**（Paper / Spigot 插件）。它是个**提示**：说明作者声明的目标 API 版本，但**不保证**能在你的核心上正常跑。字段缺失时，服务端通常按「老插件」处理并给出提示，具体行为以服务端官方文档为准。
