@@ -6,11 +6,9 @@
 
 ## 中文
 
-MCSOG 开服教程站的**公开文档仓库**，用于接收社区修订。
+这里是 MCSOG 开服教程站的**公开文档仓库**。欢迎社区参与修订，一起完善开服教程、版本百科与帮助文档。
 
-*线上站点每10分钟拉取一次仓库
-
-线上站点：<https://mcsog.ndpreforged.com>
+**线上站点：** <https://mcsog.ndpreforged.com>（每 10 分钟同步一次）
 
 ### 仓库结构
 
@@ -18,9 +16,9 @@ MCSOG 开服教程站的**公开文档仓库**，用于接收社区修订。
 MCSOG-Docs/
 ├── README.md              本文件
 ├── README_EN.md           英文说明
-├── docslist.json            教程导航 + 文档索引（仅教程）
+├── docslist.json            教程导航与文档索引（仅教程）
 └── docs/
-    ├── zh/                简体中文（内容源文）
+    ├── zh/                简体中文（原文）
     │   ├── tutorials/     开服教程正文
     │   │   ├── java/      Java 版开服
     │   │   ├── bedrock/   基岩版开服
@@ -36,11 +34,11 @@ MCSOG-Docs/
     └── vi/                Tiếng Việt
 ```
 
-除 `zh` 外，其余语言目录均采用与 `zh` 相同的 `tutorials/`、`wiki/`、`help/` 结构。
+各语言目录均沿用 `zh` 的结构，包含 `tutorials/`、`wiki/` 和 `help/`。
 
 ### docslist.json 结构
 
-`docslist.json` 只管理开服教程：顶层只有 `nav` 和 `docs`，不再使用旧的 `type → category → language` 结构。
+`docslist.json` 仅管理开服教程，顶层仅包含 `nav` 和 `docs`。旧版 `type → category → language` 结构已不再支持。
 
 - `nav`：与站点侧栏一致的教程导航项（教程总览、Java 版开服、基岩版开服、运维与安全、常见问题）
 - `docs`：教程文档索引，分类固定为 `java`、`be`、`ops`、`faq`（`be` 对应磁盘上的 `bedrock` 目录）
@@ -75,11 +73,13 @@ MCSOG-Docs/
 }
 ```
 
-每个文档条目必须包含 `path`、`slug`、`title`、`cat`、`updated`、`level`、`minute`、`order`；可选 `mc`、`tags`、`draft` 等字段。`order` 小的条目排在前面。
+每个文档条目必须包含 `path`、`slug`、`title`、`cat`、`updated`、`level`、`minute`、`order`；可选 `mc`、`tags`、`draft` 等字段。条目按 `order` 从小到大排列。
 
-新增、删除或重命名教程时，必须同步修改 `docslist.json`。网站会读取该文件；`help`、`wiki`、`news` 由文件系统扫描加载，不写入此文件。旧的完整 `docslist.json` 格式已不再支持。
+新增、删除或重命名教程时，必须同步更新 `docslist.json`。站点直接扫描 `help`、`wiki` 和 `news` 下的文件，这三类内容无需写入索引。
 
-站点每 10 分钟从本仓库同步文档和 `docslist.json`；如果私有仓库与公开仓库同时修改了 `docslist.json`，同步会保留本地版本，并将冲突交给站点内置的冲突管理处理，不会静默覆盖。 网页编辑器新增教程时会同步写入 Markdown 和 `docslist.json`，Git 推送走后台队列；队列中的 docslist 冲突也由内置冲突管理处理，不阻塞保存请求。
+站点每 10 分钟从本仓库同步文档和 `docslist.json`。如果公开仓库和私有仓库都修改了 `docslist.json`，同步会保留本地版本，并交由站点内置的冲突管理处理，不会直接覆盖。
+
+通过网页编辑器新增教程时，编辑器会同时写入 Markdown 和 `docslist.json`，并将 Git 推送交给后台队列。队列中的索引冲突也由同一机制处理，不影响保存。
 
 ### 路径约定
 
@@ -102,7 +102,7 @@ MCSOG-Docs/
 
 ### 正文扩展语法
 
-除了标准 Markdown，本站还支持一批正文增强语法。以下按类别列出全部可用写法。
+除标准 Markdown 外，站点还支持以下正文扩展语法。
 
 #### 基础语法
 
@@ -329,7 +329,7 @@ html.csp=[example.com,*.example.org].L=640.H=360.(<div>...</div>)
 
 ### 同步规则
 
-本仓库是公开文档源，主仓库只做单向接收：
+本仓库是公开文档源，文档由本仓库单向同步至私有主仓库：
 
 ```text
 MCSOG-Docs/docs + docslist.json
@@ -339,19 +339,17 @@ MCSOG-Docs/docs + docslist.json
 站点 release
 ```
 
-- 公开仓新增/修改/删除文档，会同步到私有仓库
-- `docs/*/news/` 不在公开仓维护，也不会被公开仓删除私有仓 news
-- `docs/ad/` 不参与同步
-- 批量删除有保护：默认一次最多允许删除 5 个文件，超过会中止并告警
+- 公开仓库中的文档新增、修改和删除都会同步至私有仓库。
+- `docs/*/news/` 不在本仓库维护，同步也不会删除私有仓库中的新闻。
+- `docs/ad/` 不参与同步。
+- 为防止误删，默认每次同步最多允许删除 5 个文件；超出上限时，同步会中止并发出告警。
 
 ### 贡献流程
 
-1. Fork 本仓库
-2. 新建分支，修改 `docs/<locale>/**`（`zh` / `en` / `zh-TW` / `ja-JP` / `ru-RU` / `ar` / `vi`）
-3. 提交 Pull Request，说明**改了什么**与**为什么改**
-4. 维护者合并进 `main` 后自动生效：
-   - **10 分钟内**同步进主仓库
-   - **1 小时内**部署到线上站点
+1. Fork 本仓库。
+2. 新建分支，在相应的 `docs/<locale>/` 目录中修改文档（`zh` / `en` / `zh-TW` / `ja-JP` / `ru-RU` / `ar` / `vi`）。
+3. 提交 Pull Request，说明**改了什么**以及**为什么改**。
+4. 维护者将改动合并到 `main` 后，文档会在 **10 分钟内**同步到主仓库，并在 **1 小时内**部署到线上站点。
 
 ### 许可证
 

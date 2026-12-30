@@ -6,19 +6,17 @@
 
 ## English
 
-The **public documentation repository** for the MCSOG Minecraft server-hosting guide. Community contributions are welcome.
+This is the **public documentation repository** for MCSOG, a guide to setting up and running Minecraft servers. Community contributions to the tutorials, wiki, and help pages are welcome.
 
-*Online sites pull from the repository every 10 minutes.
-
-Live site: <https://mcsog.ndpreforged.com>
+**Live site:** <https://mcsog.ndpreforged.com> (syncs every 10 minutes).
 
 ### Repository layout
 
 ```
 MCSOG-Docs/
-├── README.md              this file
+├── README.md              Chinese README
 ├── README_EN.md           English README
-├── docslist.json          tutorial nav + document index (tutorials only)
+├── docslist.json          tutorial navigation and index
 └── docs/
     ├── zh/                Simplified Chinese (source of truth)
     │   ├── tutorials/     tutorials
@@ -27,7 +25,7 @@ MCSOG-Docs/
     │   │   ├── ops/       operations and security
     │   │   └── faq/       frequently asked questions
     │   ├── wiki/          wiki (version timeline, core comparison, commands)
-    │   ├── help/          help and policies
+    │   └── help/          help and policies
     ├── en/                English (mirrors the zh tree one to one)
     ├── zh-TW/             Traditional Chinese
     ├── ja-JP/             Japanese
@@ -36,7 +34,7 @@ MCSOG-Docs/
     └── vi/                Vietnamese
 ```
 
-All locales other than `zh` use the same `tutorials/`, `wiki/`, and `help/` layout as `zh`.
+Every locale follows the `zh` layout, with `tutorials/`, `wiki/`, and `help/` directories.
 
 ### docslist.json structure
 
@@ -77,9 +75,11 @@ All locales other than `zh` use the same `tutorials/`, `wiki/`, and `help/` layo
 
 Every document entry requires `path`, `slug`, `title`, `cat`, `updated`, `level`, `minute`, and `order`; optional fields include `mc`, `tags`, and `draft`. Entries are ordered by ascending `order`.
 
-Add, delete, or rename a tutorial together with its `docslist.json` entry. The site reads this file; `help`, `wiki`, and `news` are loaded by filesystem scan and are not written here. Legacy full-manifest format is no longer supported.
+When adding, deleting, or renaming a tutorial, update its `docslist.json` entry as well. The site discovers `help`, `wiki`, and `news` content directly from the filesystem, so do not list those pages in the index.
 
-The site syncs documents and `docslist.json` from this repository every 10 minutes. If both the private repository and the public repository changed `docslist.json`, the local version is kept and the conflict is handed to the site's built-in conflict manager instead of being silently overwritten. New tutorials created in the web editor write both Markdown and `docslist.json`; Git pushes run through the background queue, and docslist conflicts in that queue use the same built-in conflict manager without blocking the save request.
+The site syncs documents and `docslist.json` from this repository every 10 minutes. If both repositories change `docslist.json`, the sync preserves the local version and sends the conflict to the site's built-in conflict manager instead of overwriting it.
+
+When you add a tutorial in the web editor, it writes both the Markdown file and `docslist.json` and queues the Git push in the background. The same conflict manager handles index conflicts in the queue without blocking saves.
 
 ### Path conventions
 
@@ -103,13 +103,13 @@ The site syncs documents and `docslist.json` from this repository every 10 minut
 
 ### Content extensions
 
-Besides standard Markdown, the site supports a set of body enhancements. Everything available is listed below, by category.
+The site supports the following extensions alongside standard Markdown.
 
 #### Basics
 
 | Syntax | Result |
 | --- | --- |
-| `# Heading` | Levels 1-6, feeding the table of contents |
+| `# Heading` | Headings at levels 1–6, used to generate the table of contents |
 | `**bold**` / `*italic*` / `~~struck~~` | Inline styles |
 | `` `code` `` | Inline code |
 | `[text](url)` | Link |
@@ -328,7 +328,7 @@ Parameters:
 
 ### Sync rules
 
-This repository is the public source. The private main repository receives it one way:
+This repository is the public documentation source. Content syncs one way, from here to the private main repository:
 
 ```text
 MCSOG-Docs/docs + docslist.json
@@ -338,18 +338,17 @@ private main repository docs/ + docslist.json
 site release
 ```
 
-- Added/modified/deleted public documents are mirrored into the private repository.
-- `docs/*/news/` is not maintained here and is never deleted from the private repository by this mirror.
+- Document additions, edits, and deletions are mirrored to the private repository.
+- `docs/*/news/` is not maintained here, and the sync does not delete news from the private repository.
 - `docs/ad/` is not synced.
-- Destructive mirrors are guarded: more than five deletions abort the sync.
+- To prevent accidental data loss, the sync stops if more than five files would be deleted.
+
 ### Contributing
 
-1. Fork this repository
-2. Create a branch and edit `docs/<locale>/**` (`zh` / `en` / `zh-TW` / `ja-JP` / `ru-RU` / `ar` / `vi`)
-3. Open a pull request explaining **what** changed and **why**
-4. After the maintainers merge it into `main`, it takes effect automatically:
-   - synced into the main repository **within 10 minutes**
-   - deployed to the live site **within 2 hours**
+1. Fork this repository.
+2. Create a branch and edit the documentation in the relevant `docs/<locale>/` directory (`zh` / `en` / `zh-TW` / `ja-JP` / `ru-RU` / `ar` / `vi`).
+3. Open a pull request explaining **what** changed and **why**.
+4. After maintainers merge your changes into `main`, the updated docs are synced to the main repository **within 10 minutes** and deployed to the live site **within 2 hours**.
 
 ### Licence
 
